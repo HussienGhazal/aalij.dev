@@ -32,12 +32,13 @@ export default function ContactSection({
   profile,
   selectedProject,
   setSelectedProject,
+  selectedService,
+  setSelectedService,
   projects
 }) {
   const [clientName, setClientName] = useState('');
   const [replyChannel, setReplyChannel] = useState('whatsapp');
   const [clientContact, setClientContact] = useState('');
-  const [selectedService, setSelectedService] = useState('full');
   const [notes, setNotes] = useState('');
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [formFeedback, setFormFeedback] = useState(null); // { type: 'warn' | 'success', text: string }
@@ -46,17 +47,17 @@ export default function ContactSection({
   useEffect(() => {
     if (selectedProject) {
       if (selectedProject.category === 'mobile') setSelectedService('mobile');
-      else if (selectedProject.category === 'saas') setSelectedService('web');
+      else if (selectedProject.category === 'saas') setSelectedService('saas');
       else if (selectedProject.category === 'pos') setSelectedService('pos');
     }
-  }, [selectedProject]);
+  }, [selectedProject, setSelectedService]);
 
   const serviceOptions = [
+    { id: 'saas', label: t.contact.service_options.saas },
     { id: 'mobile', label: t.contact.service_options.mobile },
     { id: 'web', label: t.contact.service_options.web },
     { id: 'pos', label: t.contact.service_options.pos },
-    { id: 'cloud', label: t.contact.service_options.cloud },
-    { id: 'full', label: t.contact.service_options.full }
+    { id: 'cloud', label: t.contact.service_options.cloud }
   ];
 
   const getFormattedMessage = () => {

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { BRAND_DATA } from './data';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import SaasSection from './components/SaasSection';
 import ServicesSection from './components/ServicesSection';
 import ProjectsShowcase from './components/ProjectsShowcase';
 import ScreenshotLightbox from './components/ScreenshotLightbox';
@@ -27,6 +28,7 @@ export default function App() {
   const [activeLightboxProject, setActiveLightboxProject] = useState(null);
   const [lightboxInitialIndex, setLightboxInitialIndex] = useState(0);
   const [selectedInquiryProject, setSelectedInquiryProject] = useState(null);
+  const [selectedInquiryService, setSelectedInquiryService] = useState('saas');
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   const t = BRAND_DATA.i18n[lang];
@@ -73,6 +75,15 @@ export default function App() {
     }
   };
 
+  const handleSelectSaas = () => {
+    setSelectedInquiryProject(null);
+    setSelectedInquiryService('saas');
+    const contactElem = document.getElementById('contact');
+    if (contactElem) {
+      contactElem.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -85,6 +96,7 @@ export default function App() {
       {/* Main Content Landmarks */}
       <main className="flex-1">
         <Hero lang={lang} t={t} profile={profile} />
+        <SaasSection lang={lang} t={t} onSelectSaas={handleSelectSaas} />
         <ServicesSection lang={lang} t={t} />
         <ProjectsShowcase
           lang={lang}
@@ -99,6 +111,8 @@ export default function App() {
           profile={profile}
           selectedProject={selectedInquiryProject}
           setSelectedProject={setSelectedInquiryProject}
+          selectedService={selectedInquiryService}
+          setSelectedService={setSelectedInquiryService}
           projects={projects}
         />
       </main>
@@ -147,6 +161,9 @@ export default function App() {
               aria-label={t.footer.nav_title}
               className="flex flex-wrap items-center justify-center gap-4 text-xs text-slate-400"
             >
+              <a href="#saas" className="hover:text-emerald-400 transition-colors">
+                {t.nav.saas}
+              </a>
               <a href="#services" className="hover:text-emerald-400 transition-colors">
                 {t.nav.services}
               </a>

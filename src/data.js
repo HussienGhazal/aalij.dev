@@ -24,8 +24,9 @@ export const BRAND_DATA = {
 
   i18n: {
     ar: {
-      metaTitle: "aalij.dev | حسين غزال — تطوير تطبيقات Flutter والأنظمة السحابية المتكاملة",
+      metaTitle: "aalij.dev | حسين غزال — بناء تطبيقك أو نظامك بنظام SaaS حسب الطلب",
       nav: {
+        saas: "نظام SaaS",
         services: "الخدمات",
         workflow: "آلية العمل",
         projects: "دراسة الحالات",
@@ -33,38 +34,38 @@ export const BRAND_DATA = {
         cta: "ابدأ مشروعك"
       },
       hero: {
-        badge: "متاح لاستلام مشاريع جديدة — تطوير متكامل من الفكرة للإطلاق",
+        badge: "بناء منتجك الرقمي بنظام SaaS — تطبيق، برنامج، أو نظام متكامل حسب طلبك",
         title_prefix: "حسين غزال",
         title_tag: "aalij.dev",
-        title_highlight: "نحوّل أفكارك وعملياتك التجارية إلى تطبيقات ومنصات سحابية مستقرة وجاهزة للإنتاج.",
-        description: "أطوّر تطبيقات Flutter للموبايل والديسكتوب، أنظمة الويب والـ APIs ولوحات التحكم، مع تجهيز السيرفرات والبنية السحابية وربط نقاط البيع — لتحصل على نظام عملي موحّد يعالج احتياجات عملك ويزيد كفاءته دون تعقيد تقني.",
-        cta_primary: "ابدأ مشروعك الآن",
+        title_highlight: "نبني لك منتجك الرقمي بنظام SaaS — تطبيقاً، برنامجاً، أو نظاماً متكاملاً حسب طلبك.",
+        description: "بدلاً من الحلول المحدودة أو الأنظمة المنفصلة، أصمّم وأطوّر منظومتك الرقمية الخاصة بنمط البرمجيات السحابية (SaaS) لتجمع بين تطبيقات Flutter للموبايل والديسكتوب، أنظمة الويب والـ APIs ولوحات التحكم، وإدارة الخوادم — جاهزة للعمل الفوري، الاشتراكات، والتوسع.",
+        cta_primary: "اطلب بناء نظامك الآن",
         cta_secondary: "استعراض الأعمال والنتائج",
         trust_points: [
+          { value: "SaaS", label: "منظومة سحابية مخصصة لعملك أو كمنتج اشتراكي" },
           { value: "10+", label: "منظومة وتطبيق مكتمل وجاهز للإنتاج" },
           { value: "Flutter", label: "تطبيقات iOS و Android وديسكتوب بكود موحد" },
-          { value: "Web & API", label: "أنظمة Go و Laravel ولوحات تحكم" },
           { value: "100%", label: "تسليم منظم وتملّك كامل للكود والسيرفر" }
         ],
         blueprint: {
-          header: "خارطة تسليم مشروعك • aalij.dev",
+          header: "خارطة تسليم منتجك بنظام SaaS • aalij.dev",
           status: "جاهز للإطلاق",
           layers: [
             {
-              title: "تجربة المستخدم والتطبيقات",
-              sub: "تطبيقات Flutter (iOS / Android / Desktop) سريعة وتعمل دون انقطاع"
+              title: "منظومة SaaS السحابية حسب الطلب",
+              sub: "تطبيق أو برنامج أو نظام متكامل يخدم عملاءك أو فروعك باشتراكات وحسابات معزولة"
             },
             {
-              title: "النظام الخلفي ولوحات الإدارة",
-              sub: "خوادم Go و Laravel وواجهات React لإدارة العمليات والمبيعات والمالية"
+              title: "تطبيقات Flutter للموبايل والديسكتوب",
+              sub: "واجهات سريعة لـ iOS و Android و Windows تعمل حتى عند انقطاع الإنترنت"
             },
             {
-              title: "الأتمتة والربط مع العتاد",
-              sub: "نقاط بيع POS، طابعات حرارية صامتة، إشعارات فورية، وتقارير PDF"
+              title: "الأنظمة الخلفية، الـ APIs ولوحات الإدارة",
+              sub: "خوادم Go و Laravel وواجهات React لإدارة العمليات والمبيعات والمستخدمين"
             },
             {
-              title: "الاستضافة والأمان السحابي",
-              sub: "خوادم Linux VPS، حاويات Docker، نشر Coolify، ونسخ احتياطي آلي"
+              title: "السيرفرات، نقاط البيع، والأمان السحابي",
+              sub: "تجهيز VPS و Docker و Coolify، وربط الطابعات الصامتة والنسخ الاحتياطي الآلي"
             }
           ],
           footer_left: "إشراف هندسي مباشر من التحليل للدعم",
@@ -72,37 +73,70 @@ export const BRAND_DATA = {
         }
       },
       manifesto: {
-        tag: "لماذا aalij.dev؟ (المعالجة الهندسية للأعمال)",
-        quote: "الهدف من البرمجة ليس كتابة أكواد معقدة، بل معالجة مشكلات العمل الفعلية وبناء نظام واضح ومستقر يعتمد عليه فريقك وعملاؤك يومياً دون أعطال أو بطء.",
+        tag: "لماذا تبني منتجك بنظام SaaS؟",
+        quote: "النظام البرمجي الناجح اليوم ليس برنامجاً معزولاً على جهاز واحد، بل منظومة رقمية سحابية (SaaS) تصل لعملائك وفريقك من أي مكان، وتتوسع مع نمو مشروعك بأمان واستقرار.",
         author: "حسين غزال • مهندس برمجيات وأنظمة متكاملة"
+      },
+      saas: {
+        badge: "مفهوم SaaS ببساطة",
+        title: "ما هو نظام SaaS؟ وكيف يفيد تطبيقك أو برنامجك؟",
+        subtitle: "كلمة SaaS هي اختصار لـ (Software as a Service — البرمجيات كخدمة سحابية)، وهي الطريقة الحديثة لبناء أي تطبيق أو برنامج أو نظام إداري ليعمل مركزياً عبر الإنترنت بدلاً من التثبيت التقليدي المعقد على كل جهاز.",
+        unified_tag: "التسمية الشاملة حسب طلبك",
+        unified_label: "منظومتك الرقمية الخاصة بنظام SaaS (تطبيق • برنامج • نظام متكامل)",
+        unified_note: "سواء كنت تحتاج تطبيقاً على الهواتف، برنامجاً لإدارة المحلات والشركات، أو منصة ويب لبيع خدماتك للجمهور، يتم بناؤها لك كمنظومة SaaS موحدة مصممة على مقاس عملك.",
+        benefits: [
+          {
+            title: "وصول فوري من أي مكان وجهاز",
+            desc: "يفتح عملاؤك أو موظفوك النظام عبر المتصفح أو تطبيق الجوال أو الديسكتوب ببيانات متزامنة لحظياً دون الحاجة لإعدادات تقنية على أجهزتهم."
+          },
+          {
+            title: "مساحات معزولة لكل عميل أو فرع",
+            desc: "يدعم النظام تعدد المستأجرين (Multi-Tenant)؛ أي أن كل شركة أو فرع أو مشترك يملك بياناته وحساباته وصلاحياته الخاصة بأمان تام."
+          },
+          {
+            title: "جاهز للاشتراكات والعائد المتكرر",
+            desc: "يمكنك تحويل فكرتك إلى مشروع تجاري تبيع فيه النظام باشتراكات شهرية أو سنوية لعملائك، مع إدارة الباقات والصلاحيات تلقائياً."
+          },
+          {
+            title: "تحديث مركزي وصيانة أسهل",
+            desc: "عند إضافة أي ميزة جديدة أو تحسين أمني، يتم التحديث مرة واحدة على السيرفر ليصل لجميع المستخدمين فوراً ودون توقف العمل."
+          }
+        ],
+        examples_title: "ماذا يمكنني أن أبني لك بنظام SaaS؟",
+        examples: [
+          "منصة تجارية تبيعها للشركات أو أصحاب المحلات بنظام اشتراكات (B2B SaaS).",
+          "نظام إدارة موحد (ERP / POS) يربط فروعك ومخازنك وكاشيراتك من لوحة واحدة.",
+          "تطبيق خدمي أو متجر متعدد البائعين يجمع العملاء ومقدمي الخدمة والإدارة."
+        ],
+        cta_btn: "اطلب بناء نظام SaaS الخاص بك"
       },
       services: {
         badge: "الخدمات والحلول البرمجية",
         title: "حلول تقنية متكاملة مصممة لنمو أعمالك",
-        subtitle: "أقدّم حلولاً واضحة وعملية لأصحاب الأعمال والشركات الناشئة، تغطي التطبيق، النظام الخلفي، البنية السحابية، وربط الأجهزة تحت سقف واحد.",
+        subtitle: "أقدّم حلولاً واضحة وعملية لأصحاب الأعمال والشركات الناشئة، لبناء منتجك الرقمي بنظام SaaS من الواجهة وحتى السيرفر تحت سقف واحد.",
         deliverable_label: "المخرج النهائي:",
         items: [
+          {
+            id: "saas",
+            icon: "Server",
+            title: "بناء المنظومات والمنصات السحابية بنظام SaaS",
+            desc: "تحويل فكرتك — تطبيقاً، برنامجاً، أو نظام إدارة — إلى منصة SaaS متكاملة متعددة المستخدمين والفروع، مع إدارة الاشتراكات، الصلاحيات، ولوحات تحكم تفاعلية سريعة وآمنة بـ Go و Laravel و React.",
+            deliverable: "منظومة SaaS متكاملة (لوحة تحكم + API + عزل بيانات المشتركين)",
+            tags: ["SaaS Multi-Tenant", "Laravel", "Go (Golang)", "React", "PostgreSQL / MySQL"]
+          },
           {
             id: "mobile",
             icon: "Smartphone",
             title: "تطوير تطبيقات Flutter للموبايل والديسكتوب",
-            desc: "بناء تطبيقات احترافية لأنظمة iOS و Android و Windows بقاعدة كود موحدة تقلل التكلفة وتسرّع الإطلاق، مع واجهات عربية مريحة، ودعم العمل دون إنترنت ومزامنة البيانات عند عودة الاتصال.",
-            deliverable: "تطبيقات منشورة على المتاجر + واجهة كاشير وميدان سريعة",
-            tags: ["Flutter", "iOS & Android", "Desktop POS", "Offline SQLite", "BLoC / Riverpod"]
-          },
-          {
-            id: "web",
-            icon: "Server",
-            title: "تطوير أنظمة الويب، الـ APIs ولوحات التحكم",
-            desc: "تطوير منصات SaaS، أنظمة إدارة المبيعات والمخزون والمحاسبة (ERP/CRM)، وواجهات برمجة التطبيقات (APIs) الآمنة بـ Go و Laravel و React لإدارة كل تفاصيل مشروعك من لوحة تحكم واحدة لحظياً.",
-            deliverable: "لوحة تحكم إدارية + API سريع ومحصّن + قاعدة بيانات منظمة",
-            tags: ["Laravel", "Go (Golang)", "React", "PostgreSQL / MySQL", "REST APIs"]
+            desc: "بناء تطبيقات احترافية لأنظمة iOS و Android و Windows مرتبطة بمنظومتك السحابية بكود موحد يقلل التكلفة ويسرّع الإطلاق، مع واجهات عربية مريحة ودعم العمل دون إنترنت والمزامنة التلقائية.",
+            deliverable: "تطبيقات منشورة على المتاجر + واجهات تشغيل سريعة",
+            tags: ["Flutter", "iOS & Android", "Desktop Apps", "Offline SQLite", "BLoC / Riverpod"]
           },
           {
             id: "pos",
             icon: "Printer",
             title: "أنظمة نقاط البيع وربط العتاد والطباعة الصامتة",
-            desc: "حلول مخصصة للمتاجر والمطاعم ومراكز الطباعة والمكتبات تربط النظام السحابي بالطابعات الحرارية وقارئات الباركود عبر جسور برمجية ذكية لطباعة الفواتير فوراً دون نوافذ المتصفح المزعجة.",
+            desc: "حلول كاشير ذكية للمتاجر والمطاعم ومراكز الطباعة والمكتبات تربط النظام السحابي بالطابعات الحرارية وقارئات الباركود عبر جسور برمجية لطباعة الفواتير فوراً دون نوافذ المتصفح المزعجة.",
             deliverable: "كاشير مستقر حتى عند انقطاع النت + طباعة فورية صامتة",
             tags: ["POS Systems", "Python / CUPS Bridge", "ESC/POS", "Barcode Scanners", "KDS"]
           },
@@ -110,8 +144,8 @@ export const BRAND_DATA = {
             id: "cloud",
             icon: "Cloud",
             title: "إدارة السيرفرات والبنية التحتية السحابية",
-            desc: "تجهيز وتأمين خوادم Linux VPS، بناء حاويات Docker، إعداد النشر التلقائي عبر Coolify، ربط الدومينات وشهادات SSL، وأتمتة النسخ الاحتياطي لضمان بقاء مشروعك متاحاً وآمناً 24/7.",
-            deliverable: "بيئة إنتاج مستقرة ومؤمّنة مع نشر سهل وقابلية توسع",
+            desc: "تجهيز وتأمين خوادم Linux VPS لتشغيل أنظمة SaaS بكفاءة عالية، بناء حاويات Docker، إعداد النشر عبر Coolify، ربط الدومينات وشهادات SSL، وأتمتة النسخ الاحتياطي 24/7.",
+            deliverable: "بيئة إنتاج مستقرة ومؤمّنة جاهزة لاستقبال العملاء",
             tags: ["Linux VPS", "Docker", "Coolify", "Nginx / Traefik", "SSL & Backups"]
           }
         ]
@@ -192,11 +226,11 @@ export const BRAND_DATA = {
         contact_value_email_placeholder: "name@company.com",
         service_label: "نوع المشروع المطلوب",
         service_options: {
+          saas: "منظومة رقمية بنظام SaaS (تطبيق / برنامج / نظام حسب طلبك)",
           mobile: "تطبيق موبايل / ديسكتوب (Flutter)",
           web: "نظام ويب / لوحة تحكم / API",
           pos: "نظام نقاط بيع (POS) وربط طابعات",
-          cloud: "إعداد سيرفر سحابي / Docker / Coolify",
-          full: "منظومة متكاملة (تطبيق + لوحة + سيرفر)"
+          cloud: "إعداد سيرفر سحابي / Docker / Coolify"
         },
         ref_label: "مشروع مرجعي من المعرض (اختياري)",
         ref_placeholder: "اختر مشروعاً مشابهاً لطلبك (اختياري)...",
@@ -216,8 +250,9 @@ export const BRAND_DATA = {
       }
     },
     en: {
-      metaTitle: "aalij.dev | Hussien Ghazal — Production Flutter Apps & Full-Spectrum Systems",
+      metaTitle: "aalij.dev | Hussien Ghazal — Custom SaaS Apps, Software & Integrated Systems",
       nav: {
+        saas: "SaaS Model",
         services: "Services",
         workflow: "How We Work",
         projects: "Case Studies",
@@ -225,38 +260,38 @@ export const BRAND_DATA = {
         cta: "Start Project"
       },
       hero: {
-        badge: "Available for New Projects — End-to-End Engineering to Production",
+        badge: "Custom SaaS Digital Products — App, Software, or System Built to Order",
         title_prefix: "Hussien Ghazal",
         title_tag: "aalij.dev",
-        title_highlight: "Turning Business Ideas & Operations into Reliable, Production-Ready Apps and Cloud Systems.",
-        description: "I architect and build cross-platform Flutter mobile & desktop apps, scalable web platforms, admin dashboards, and APIs—paired with cloud server setup and POS hardware integration so your business runs on one dependable system.",
-        cta_primary: "Start Your Project",
+        title_highlight: "We Build Your Custom SaaS Digital Product—App, Software, or Integrated System.",
+        description: "Whether you need a mobile app, desktop software, or business management platform, I engineer it as a modern cloud-ready SaaS ecosystem combining Flutter apps, fast web dashboards & APIs, and hardened cloud infrastructure—ready for users, subscriptions, and growth.",
+        cta_primary: "Build Your SaaS System",
         cta_secondary: "View Work & Results",
         trust_points: [
+          { value: "SaaS", label: "Scalable Cloud App, Software or System on Demand" },
           { value: "10+", label: "Completed Production-Ready Systems" },
           { value: "Flutter", label: "Unified iOS, Android & Desktop Apps" },
-          { value: "Web & API", label: "Go, Laravel & React Admin Platforms" },
           { value: "100%", label: "Structured Delivery & Full Code Ownership" }
         ],
         blueprint: {
-          header: "Project Delivery Blueprint • aalij.dev",
+          header: "Your SaaS Product Blueprint • aalij.dev",
           status: "PRODUCTION READY",
           layers: [
             {
-              title: "Client Apps & Interfaces",
-              sub: "Smooth Flutter mobile & desktop apps with offline resilience"
+              title: "Custom SaaS Ecosystem",
+              sub: "Your app, software, or system serving subscribers or branches with isolated accounts"
             },
             {
-              title: "Backend, APIs & Dashboards",
-              sub: "Fast Go, Laravel & React portals for sales, inventory & accounting"
+              title: "Flutter Mobile & Desktop Apps",
+              sub: "Smooth iOS, Android & Windows interfaces with offline resilience"
             },
             {
-              title: "POS & Hardware Integration",
-              sub: "Barcode scanners, silent thermal receipt printing & PDF generation"
+              title: "Backend, APIs & Admin Dashboards",
+              sub: "Fast Go, Laravel & React portals for sales, billing & operations"
             },
             {
-              title: "Cloud Servers & Deployment",
-              sub: "Hardened Linux VPS, Docker, Coolify pipelines & automated backups"
+              title: "POS Hardware & Cloud Infrastructure",
+              sub: "Silent thermal printing, Linux VPS, Docker, Coolify & automated backups"
             }
           ],
           footer_left: "Direct engineering ownership from scoping to support",
@@ -264,31 +299,64 @@ export const BRAND_DATA = {
         }
       },
       manifesto: {
-        tag: "WHY AALIJ.DEV",
-        quote: "Great software isn't about complex jargon—it's about solving real operational bottlenecks and giving your team and customers a fast, dependable system every single day.",
+        tag: "WHY BUILD AS A SAAS?",
+        quote: "Modern business software shouldn't be locked to a single computer—a well-engineered SaaS digital product reaches your clients and branches anywhere and scales reliably as you grow.",
         author: "Hussien Ghazal • Software Engineer & Systems Architect"
+      },
+      saas: {
+        badge: "SAAS EXPLAINED SIMPLY",
+        title: "What Is a SaaS System? And Why Build Your Product This Way?",
+        subtitle: "SaaS stands for Software as a Service—the modern way to build any app, software, or business system so it runs centrally in the cloud. Your customers or branches log in securely online without complex installation on every device.",
+        unified_tag: "THE UNIFIED SOLUTION",
+        unified_label: "Your Custom SaaS Digital Product (App • Software • Integrated System)",
+        unified_note: "Whether you need a customer mobile app, business management software, or an enterprise portal, we engineer it as one cohesive SaaS ecosystem tailored to your workflow.",
+        benefits: [
+          {
+            title: "Access Anywhere, Any Device",
+            desc: "Your users or team connect via web browser, mobile app, or desktop with live synced data—zero manual setup per machine."
+          },
+          {
+            title: "Isolated Multi-Tenant Security",
+            desc: "Every subscribing company, branch, or customer gets completely isolated data, accounts, and permissions inside one platform."
+          },
+          {
+            title: "Built for Subscriptions & Scale",
+            desc: "Monetize your product through monthly or yearly subscription plans, or manage growing branches from one central hub."
+          },
+          {
+            title: "Instant Central Updates",
+            desc: "New features and security patches deploy once on the cloud server and become available to every user immediately."
+          }
+        ],
+        examples_title: "What We Can Build for You as a SaaS:",
+        examples: [
+          "A subscription-based B2B/B2C platform you sell to businesses or consumers.",
+          "A unified ERP & POS system linking all your branches, stock, and cashiers.",
+          "An on-demand service app or multi-vendor marketplace with central dispatch."
+        ],
+        cta_btn: "Request Your Custom SaaS System"
       },
       services: {
         badge: "CORE SERVICES",
         title: "End-to-End Software Engineering Built for Growth",
-        subtitle: "Clear, practical software solutions tailored for founders, startups, and established businesses—from mobile screens to cloud servers.",
+        subtitle: "Clear, practical software solutions tailored for founders, startups, and businesses—building your SaaS digital product from UI to cloud servers.",
         deliverable_label: "Deliverable:",
         items: [
+          {
+            id: "saas",
+            icon: "Server",
+            title: "Custom SaaS Ecosystems & Cloud Platforms",
+            desc: "Transforming your app, software, or business platform into a multi-tenant SaaS with isolated accounts, subscription management, secure APIs, and responsive dashboards built with Go, Laravel, and React.",
+            deliverable: "Full SaaS platform (Admin dashboard + API + tenant isolation)",
+            tags: ["SaaS Multi-Tenant", "Laravel", "Go (Golang)", "React", "PostgreSQL / MySQL"]
+          },
           {
             id: "mobile",
             icon: "Smartphone",
             title: "Flutter Mobile & Desktop Apps",
-            desc: "Production iOS, Android, and Windows apps built from a single codebase to lower costs and ship faster, with native RTL/LTR support, offline storage, and real-time sync.",
+            desc: "Production iOS, Android, and Windows apps connected to your SaaS cloud from a single codebase to lower costs and ship faster, with native RTL/LTR support and offline sync.",
             deliverable: "Store-ready mobile apps + fast desktop cashier terminals",
-            tags: ["Flutter", "iOS & Android", "Desktop POS", "Offline SQLite", "BLoC / Riverpod"]
-          },
-          {
-            id: "web",
-            icon: "Server",
-            title: "Web Systems, APIs & Admin Dashboards",
-            desc: "Multi-tenant SaaS platforms, ERP/CRM systems, and secure REST APIs engineered with Go, Laravel, and React so you can manage orders, teams, and finances in real time.",
-            deliverable: "Control panel + fast secured API + clean relational database",
-            tags: ["Laravel", "Go (Golang)", "React", "PostgreSQL / MySQL", "REST APIs"]
+            tags: ["Flutter", "iOS & Android", "Desktop Apps", "Offline SQLite", "BLoC / Riverpod"]
           },
           {
             id: "pos",
@@ -302,8 +370,8 @@ export const BRAND_DATA = {
             id: "cloud",
             icon: "Cloud",
             title: "Cloud Servers & Infrastructure (DevOps)",
-            desc: "Linux VPS provisioning and hardening, Docker containerization, Coolify CI/CD pipelines, custom domain & SSL routing, and automated database backups for 24/7 reliability.",
-            deliverable: "Hardened production server with effortless deployment & scaling",
+            desc: "Linux VPS provisioning and hardening for SaaS workloads, Docker containerization, Coolify CI/CD pipelines, SSL routing, and automated database backups for 24/7 reliability.",
+            deliverable: "Hardened production server ready for live customers",
             tags: ["Linux VPS", "Docker", "Coolify", "Nginx / Traefik", "SSL & Backups"]
           }
         ]
@@ -384,11 +452,11 @@ export const BRAND_DATA = {
         contact_value_email_placeholder: "name@company.com",
         service_label: "Project Type",
         service_options: {
+          saas: "Custom SaaS Digital Product (App / Software / System)",
           mobile: "Mobile / Desktop App (Flutter)",
           web: "Web Platform / Dashboard / API",
           pos: "POS System & Printer Integration",
-          cloud: "Cloud Server / Docker / Coolify Setup",
-          full: "Full Ecosystem (App + Dashboard + Server)"
+          cloud: "Cloud Server / Docker / Coolify Setup"
         },
         ref_label: "Reference Project from Portfolio (Optional)",
         ref_placeholder: "Select a similar reference project (optional)...",
