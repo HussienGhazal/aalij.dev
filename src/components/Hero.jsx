@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 
 export default function Hero({ lang, t, profile }) {
-  const layerIcons = [Smartphone, Server, Printer, Cloud];
+  const layerIcons = [Cloud, Smartphone, Server, Printer];
 
   return (
     <section

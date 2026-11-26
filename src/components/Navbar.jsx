@@ -18,6 +18,7 @@ export default function Navbar({ lang, setLang, t, profile }) {
   };
 
   const navLinks = [
+    { href: '#saas', label: t.nav.saas },
     { href: '#services', label: t.nav.services },
     { href: '#workflow', label: t.nav.workflow },
     { href: '#projects', label: t.nav.projects },
@@ -55,7 +56,7 @@ export default function Navbar({ lang, setLang, t, profile }) {
                 </span>
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
               </div>
-              <span className="text-[11px] text-slate-400 font-medium tracking-wide">
+              <span className="text-[11px] text-slate-400 font-medium tracking-wide whitespace-nowrap">
                 {lang === 'ar' ? 'حسين غزال • هندسة برمجية متكاملة' : 'Hussien Ghazal • Systems Engineering'}
               </span>
             </div>
@@ -64,13 +65,13 @@ export default function Navbar({ lang, setLang, t, profile }) {
           {/* Desktop Navigation Links */}
           <nav
             aria-label={lang === 'ar' ? 'التنقل الرئيسي' : 'Primary navigation'}
-            className="hidden md:flex items-center gap-1 lg:gap-2 px-3 py-1.5 rounded-full bg-[#111520]/80 border border-white/[0.06] backdrop-blur-md"
+            className="hidden lg:flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#111520]/80 border border-white/[0.06] backdrop-blur-md"
           >
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="px-4 py-1.5 text-sm font-medium text-slate-300 hover:text-white hover:bg-white/[0.05] rounded-full transition-all duration-200"
+                className="whitespace-nowrap px-3.5 py-1.5 text-xs xl:text-sm font-medium text-slate-300 hover:text-white hover:bg-white/[0.05] rounded-full transition-all duration-200"
               >
                 {link.label}
               </a>
@@ -78,11 +79,11 @@ export default function Navbar({ lang, setLang, t, profile }) {
           </nav>
 
           {/* Actions: Lang Toggle + Start Project CTA */}
-          <div className="hidden md:flex items-center gap-2.5">
+          <div className="hidden lg:flex items-center gap-2.5 shrink-0">
             <button
               type="button"
               onClick={toggleLanguage}
-              className="flex items-center gap-2 px-3 py-2 text-xs font-semibold rounded-lg bg-[#111520] border border-white/[0.08] text-slate-300 hover:text-emerald-400 hover:border-emerald-500/40 transition-all duration-200"
+              className="flex items-center gap-2 px-3 py-2 text-xs font-semibold rounded-lg bg-[#111520] border border-white/[0.08] text-slate-300 hover:text-emerald-400 hover:border-emerald-500/40 transition-all duration-200 whitespace-nowrap"
               title={lang === 'ar' ? 'Switch to English' : 'التحويل إلى العربية'}
               aria-label="Switch Language"
             >
@@ -94,7 +95,7 @@ export default function Navbar({ lang, setLang, t, profile }) {
               href={profile.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-lg bg-[#111520] border border-white/[0.08] text-emerald-400 hover:border-emerald-500/40 hover:bg-[#161B29] transition-colors"
+              className="p-2 rounded-lg bg-[#111520] border border-white/[0.08] text-emerald-400 hover:border-emerald-500/40 hover:bg-[#161B29] transition-colors shrink-0"
               title={lang === 'ar' ? 'مراسلة واتساب مباشرة' : 'Direct WhatsApp Chat'}
               aria-label="WhatsApp"
             >
@@ -103,15 +104,15 @@ export default function Navbar({ lang, setLang, t, profile }) {
 
             <a
               href="#contact"
-              className="flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-bold rounded-lg bg-emerald-500 text-slate-950 hover:bg-emerald-400 active:scale-95 transition-all duration-200 shadow-glow-emerald"
+              className="flex items-center gap-2 px-4 py-2 text-xs xl:text-sm font-bold rounded-lg bg-emerald-500 text-slate-950 hover:bg-emerald-400 active:scale-95 transition-all duration-200 shadow-glow-emerald whitespace-nowrap"
             >
               <span>{t.nav.cta}</span>
-              <ArrowUpRight className="w-4 h-4 rtl:-scale-x-100" />
+              <ArrowUpRight className="w-4 h-4 rtl:-scale-x-100 shrink-0" />
             </a>
           </div>
 
-          {/* Mobile Menu Button & Mobile Lang Toggle */}
-          <div className="flex md:hidden items-center gap-2">
+          {/* Mobile / Tablet Menu Button & Lang Toggle */}
+          <div className="flex lg:hidden items-center gap-2">
             <button
               type="button"
               onClick={toggleLanguage}
@@ -135,9 +136,9 @@ export default function Navbar({ lang, setLang, t, profile }) {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile / Tablet Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#090B10]/95 backdrop-blur-2xl border-b border-white/[0.08] px-4 pt-3 pb-6">
+        <div className="lg:hidden bg-[#090B10]/95 backdrop-blur-2xl border-b border-white/[0.08] px-4 pt-3 pb-6">
           <nav aria-label={lang === 'ar' ? 'قائمة الجوال' : 'Mobile navigation'} className="flex flex-col gap-2">
             {navLinks.map((link) => (
               <a
