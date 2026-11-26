@@ -560,6 +560,22 @@ export const BRAND_DATA = {
       stack: ["Laravel", "Livewire", "Python CUPS Bridge", "MySQL", "Linux CUPS", "Tailwind CSS"],
       screenshots: [
         {
+          src: "/images/projects/fadi-library/dashboard_erp.png",
+          fit: "cover",
+          caption: {
+            ar: "لوحة المؤشرات والتحكم الشاملة — متابعة المبيعات اليومية، أوامر ورشة الطباعة، والمخزون الحرج",
+            en: "Executive ERP Dashboard — Live tracking of daily sales, print workshop orders & critical stock alerts"
+          }
+        },
+        {
+          src: "/images/projects/fadi-library/pos_terminal.png",
+          fit: "cover",
+          caption: {
+            ar: "شاشة نقطة البيع السريعة (POS) — مسح الباركود، كتالوج المحاضرات والقرطاسية، وسلة الدفع الفوري",
+            en: "High-Speed POS Terminal — Barcode scanning, catalog search, and instant cashier checkout"
+          }
+        },
+        {
           src: "/images/projects/fadi-library/erd_schema.png",
           fit: "contain",
           caption: {
@@ -704,29 +720,54 @@ export const BRAND_DATA = {
       id: "car-inspection",
       category: "mobile",
       categories: ["mobile", "saas"],
-      live: false,
+      live: true,
       title: {
-        ar: "نظام الفحص الفني للسيارات وإصدار التقارير (Car Inspection)",
-        en: "Automotive Field Inspection & PDF Report System"
+        ar: "منصة الفحص الفني للسيارات وإصدار التقارير (Car Inspection SaaS)",
+        en: "Car Inspection SaaS & Certified PDF Platform"
       },
       clientTag: {
-        ar: "تطبيق فحص Flutter + خادم Go + تقارير PDF",
-        en: "Flutter App + Go Backend + Certified PDF"
+        ar: "منصة ويب SaaS (Go + React) + تطبيق Flutter + تقارير PDF",
+        en: "SaaS Web Platform (Go + React) + Flutter App + PDF"
       },
       problem: {
-        ar: "اعتماد مراكز فحص السيارات على استمارات ورقية بطيئة وصعوبة توثيق صور الأعطال وإصدار تقرير فني منسّق وموثوق للعميل فور انتهاء الفحص.",
-        en: "Vehicle inspection centers relied on slow paper checklists and struggled to compile defect photos into clean, shareable technical certificates on the spot."
+        ar: "اعتماد مراكز فحص السيارات على استمارات ورقية بطيئة وصعوبة توثيق فحص الهيكل والداينو وإصدار تقرير فني منسّق وموثوق للعميل فور انتهاء الفحص.",
+        en: "Vehicle inspection centers relied on slow paper checklists and struggled to capture body diagrams, dyno tests, and clean shareable PDF certificates on the spot."
       },
       solution: {
-        ar: "بناء تطبيق فحص ميداني بـ Flutter مع خادم خلفي بلغة Go وقاعدة SQLite/MySQL، يتيح تسجيل نتائج فحص المحرك والهيكل وإرفاق الصور وتوليد تقرير PDF منسّق مباشرة للمعاينة والمشاركة.",
-        en: "Developed a Flutter inspection client paired with a Go backend that captures multi-point mechanical & body checkups with photos and compiles structured PDF reports on the fly."
+        ar: "بناء منصة فحص فني متكاملة (خادم Go عالي الأداء + واجهة React وتطبيق Flutter) تضم مخطط هيكل تفاعلي للسيارة، اختبارات الداينو Dyno، محرر قوالب ديناميكي، وأرشفة وتوليد تقارير PDF معتمدة.",
+        en: "Engineered a complete inspection SaaS (Go backend + React PWA + Flutter client) featuring an interactive vehicle body diagram, Dyno test gauges, custom package template builder, and certified PDF generation."
       },
       outcome: {
-        ar: "تحويل عملية الفحص إلى مسار رقمي منظم ينتج تقارير فنية احترافية جاهزة للإرسال الفوري للعميل عبر الهاتف والويب.",
-        en: "Digitized the vehicle examination workflow into a fast, paperless pipeline outputting branded PDF inspection certificates immediately."
+        ar: "تحويل عملية الفحص إلى مسار رقمي منظم يضم أكثر من 126 بند فحص وأرشيف تقارير متكامل، وينتج تقارير فنية احترافية جاهزة للطباعة والمشاركة الفورية.",
+        en: "Digitized vehicle examinations into a 126+ checkpoint workflow with full archive search and instant print-ready technical inspection certificates."
       },
-      stack: ["Flutter", "Go (Golang)", "React", "Dart PDF", "Docker", "SQLite / MySQL"],
-      screenshots: []
+      stack: ["Go (Golang)", "React", "Flutter", "Dart PDF", "Docker", "SQLite / MySQL"],
+      screenshots: [
+        {
+          src: "/images/projects/car-inspection/body_inspection.png",
+          fit: "cover",
+          caption: {
+            ar: "مخطط فحص الهيكل الخارجي والدهان (السمكرة) التفاعلي لتوثيق حالة كل جزء من المركبة بدقة",
+            en: "Interactive Exterior Body & Paint Inspection Diagram for pinpointing each vehicle panel's condition"
+          }
+        },
+        {
+          src: "/images/projects/car-inspection/dyno_inspection.png",
+          fit: "cover",
+          caption: {
+            ar: "وحدة فحص قوة المحرك (Dyno Test) مع عداد قياس تفاعلي لمقارنة القوة المقاسة بالقوة الأصلية",
+            en: "Dyno Engine Power Testing Module with live gauge comparing measured vs factory horsepower"
+          }
+        },
+        {
+          src: "/images/projects/car-inspection/templates_builder.png",
+          fit: "cover",
+          caption: {
+            ar: "محرر قوالب الفحص الديناميكية — إنشاء وتخصيص باقات الفحص والبنود والخيارات المتعددة بكل مرونة",
+            en: "Dynamic Inspection Template Builder — Configure packages, checkpoints, and multi-choice options"
+          }
+        }
+      ]
     },
     {
       id: "safanur",
