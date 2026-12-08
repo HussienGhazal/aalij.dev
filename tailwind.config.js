@@ -8,48 +8,36 @@ export default {
   theme: {
     extend: {
       colors: {
-        dark: {
-          950: '#06080C',
-          900: '#090B10', // Ground
-          850: '#0D1118',
-          800: '#111520', // Surfaces / Cards
-          750: '#161B29',
-          700: '#1C2335', // Borders
-          600: '#2A344D'
+        canvas: 'rgb(var(--canvas) / <alpha-value>)',
+        surface: 'rgb(var(--surface) / <alpha-value>)',
+        elevated: 'rgb(var(--elevated) / <alpha-value>)',
+        ink: {
+          DEFAULT: 'rgb(var(--ink) / <alpha-value>)',
+          secondary: 'rgb(var(--ink-secondary) / <alpha-value>)',
+          muted: 'rgb(var(--ink-muted) / <alpha-value>)',
         },
-        emerald: {
-          400: '#34D399',
-          500: '#10B981', // Primary accent
-          600: '#059669',
-          700: '#047857',
+        cure: {
+          DEFAULT: 'rgb(var(--cure) / <alpha-value>)',
+          ink: 'rgb(var(--cure-ink) / <alpha-value>)',
         },
-        brand: {
-          ground: '#090B10',
-          surface: '#111520',
-          card: '#0D1118',
-          cardHover: '#131926',
-          border: 'rgba(255, 255, 255, 0.08)',
-          borderSubtle: '#1C2335',
-          borderHover: 'rgba(16, 185, 129, 0.35)',
-          emerald: '#10B981',
-          emeraldDark: '#059669',
-          emeraldMuted: 'rgba(16, 185, 129, 0.12)',
-          cyan: '#06B6D4',
-          slateMuted: '#94A3B8',
-          slateDim: '#64748B'
-        }
+        symptom: {
+          DEFAULT: 'rgb(var(--symptom) / <alpha-value>)',
+        },
+        line: {
+          DEFAULT: 'rgb(var(--ink) / 0.11)',
+          strong: 'rgb(var(--ink) / 0.22)',
+        },
       },
       fontFamily: {
-        ar: ['Cairo', 'sans-serif'],
-        en: ['Inter', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace'],
+        ar: ['"IBM Plex Sans Arabic"', 'system-ui', '-apple-system', 'sans-serif'],
+        en: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
       },
       boxShadow: {
-        'glow-emerald': '0 0 30px -5px rgba(16, 185, 129, 0.15)',
-        'glow-subtle': '0 0 40px -10px rgba(16, 185, 129, 0.08)',
-        'card': '0 8px 24px -4px rgba(0, 0, 0, 0.45)',
-      }
+        'editorial': '0 1px 2px rgb(20 21 23 / 0.04), 0 8px 24px -12px rgb(20 21 23 / 0.10)',
+        'editorial-lg': '0 12px 36px -14px rgb(20 21 23 / 0.16)',
+      },
     },
   },
   plugins: [],
-}
+};

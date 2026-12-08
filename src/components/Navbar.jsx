@@ -1,179 +1,307 @@
-import React, { useState, useEffect } from 'react';
-import { Globe, ArrowUpRight, Menu, X, Terminal, MessageSquare } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Globe, ArrowUpRight, Menu, X, Sun, Moon, MessageSquare } from 'lucide-react';
 
-export default function Navbar({ lang, setLang, t, profile }) {
+export function AalijLogoMark({ className = 'w-8 h-8' }) {
+  return (
+    <svg
+      viewBox="0 0 40 40"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+    >
+      <rect
+        x="1"
+        y="1"
+        width="38"
+        height="38"
+        rx="10"
+        className="fill-surface stroke-line-strong"
+        strokeWidth="1.25"
+      />
+      <path
+        d="M20 9.5V30.5M9.5 20H30.5"
+        className="stroke-cure"
+        strokeWidth="3.2"
+        strokeLinecap="round"
+      />
+      <circle
+        cx="20"
+        cy="20"
+        r="4.2"
+        className="fill-surface stroke-cure"
+        strokeWidth="2.2"
+      />
+      <circle cx="30" cy="10" r="2.7" className="fill-symptom" />
+    </svg>
+  );
+}
+
+export default function Navbar({ lang, setLang, theme, toggleTheme, t, profile }) {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const drawerRef = useRef(null);
+  const sheetRef = useRef(null);
+  const pressedOutsideRef = useRef(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 18);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const toggleLanguage = () => {
-    setLang((prev) => (prev === 'ar' ? 'en' : 'ar'));
+  const openDrawer = () => {
+    const dlg = drawerRef.current;
+    if (dlg && !dlg.open) {
+      dlg.showModal();
+      setDrawerOpen(true);
+    }
+  };
+
+  const closeDrawer = () => {
+    const dlg = drawerRef.current;
+    if (dlg && dlg.open) {
+      dlg.close();
+    }
+    setDrawerOpen(false);
+  };
+
+  const handleDrawerCloseEvent = () => {
+    setDrawerOpen(false);
+  };
+
+  const handleDrawerLinkClick = (href) => {
+    closeDrawer();
+    const target = document.querySelector(href);
+    if (target) {
+      requestAnimationFrame(() => {
+        target.scrollIntoView({ behavior: 'smooth' });
+      });
+    }
+  };
+
+  const isOutsideSheet = (e) => {
+    const sheet = sheetRef.current;
+    if (!sheet) return false;
+    const rect = sheet.getBoundingClientRect();
+    return (
+      e.clientX < rect.left ||
+      e.clientX > rect.right ||
+      e.clientY < rect.top ||
+      e.clientY > rect.bottom
+    );
   };
 
   const navLinks = [
-    { href: '#saas', label: t.nav.saas },
-    { href: '#services', label: t.nav.services },
-    { href: '#workflow', label: t.nav.workflow },
+    { href: '#philosophy', label: t.nav.philosophy },
     { href: '#projects', label: t.nav.projects },
+    { href: '#services', label: t.nav.services },
     { href: '#contact', label: t.nav.contact }
   ];
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        scrolled
-          ? 'bg-[#090B10]/90 backdrop-blur-xl border-b border-white/[0.08] shadow-2xl py-3'
-          : 'bg-transparent py-5'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-4">
-          {/* Brand Identity / Logo */}
-          <a
-            href="#"
-            className="group flex items-center gap-3 select-none focus:outline-none"
-            aria-label="aalij.dev home"
-          >
-            <div className="w-10 h-10 rounded-xl bg-[#111520] border border-emerald-500/30 flex items-center justify-center text-emerald-400 group-hover:border-emerald-400 transition-colors shadow-glow-subtle">
-              <Terminal className="w-5 h-5 text-emerald-400 group-hover:scale-110 transition-transform duration-300" />
-            </div>
-            <div className="flex flex-col">
-              <div className="flex items-center gap-1.5">
-                <span
-                  dir="ltr"
-                  className="inline-flex items-center font-mono-code font-bold text-lg tracking-tight text-white group-hover:text-emerald-300 transition-colors"
-                >
-                  <span className="text-emerald-400">&lt;</span>
-                  <span>aalij.dev</span>
-                  <span className="text-emerald-400">/&gt;</span>
+    <>
+      <header
+        className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${
+          scrolled
+            ? 'bg-canvas/95 backdrop-blur-md border-b border-line py-3 shadow-editorial'
+            : 'bg-canvas/75 backdrop-blur-sm border-b border-line py-4'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between gap-4">
+            {/* Editorial Brand Mark */}
+            <a
+              href="#"
+              className="group flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-cure rounded-lg"
+              aria-label={lang === 'ar' ? 'عالِج — الصفحة الرئيسية' : 'Aalij Studio — Home'}
+            >
+              <AalijLogoMark className="w-9 h-9 shrink-0 transition-transform duration-300 group-hover:scale-105" />
+              <div className="flex flex-col leading-tight">
+                <div className="flex items-center gap-2">
+                  <span className="text-base sm:text-lg font-bold tracking-tight text-ink">
+                    {lang === 'ar' ? 'عالِج' : 'Aalij'}
+                  </span>
+                  <span className="text-ink-muted/50 text-xs">/</span>
+                  <span className="font-mono-code text-xs sm:text-sm font-medium text-cure">
+                    aalij.dev
+                  </span>
+                </div>
+                <span className="text-[11px] text-ink-muted font-medium hidden sm:block">
+                  {profile.subtitle[lang]}
                 </span>
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
               </div>
-              <span className="text-[11px] text-slate-400 font-medium tracking-wide whitespace-nowrap">
-                {lang === 'ar' ? 'حسين غزال • هندسة برمجية متكاملة' : 'Hussien Ghazal • Systems Engineering'}
-              </span>
-            </div>
-          </a>
+            </a>
 
-          {/* Desktop Navigation Links */}
-          <nav
-            aria-label={lang === 'ar' ? 'التنقل الرئيسي' : 'Primary navigation'}
-            className="hidden lg:flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#111520]/80 border border-white/[0.06] backdrop-blur-md"
-          >
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="whitespace-nowrap px-3.5 py-1.5 text-xs xl:text-sm font-medium text-slate-300 hover:text-white hover:bg-white/[0.05] rounded-full transition-all duration-200"
+            {/* Desktop Navigation */}
+            <nav
+              aria-label={lang === 'ar' ? 'التنقل الرئيسي' : 'Primary navigation'}
+              className="hidden lg:flex items-center gap-1"
+            >
+              {navLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="whitespace-nowrap px-3.5 py-2 text-sm font-medium text-ink-secondary hover:text-ink rounded-lg hover:bg-elevated/70 transition-colors"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+
+            {/* Desktop Utility & Primary CTA */}
+            <div className="hidden lg:flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={toggleTheme}
+                className="p-2.5 rounded-lg border border-line bg-surface text-ink-secondary hover:text-ink hover:border-line-strong transition-colors"
+                title={theme === 'dark' ? t.nav.themeLight : t.nav.themeDark}
+                aria-label={theme === 'dark' ? t.nav.themeLight : t.nav.themeDark}
               >
-                {link.label}
-              </a>
-            ))}
-          </nav>
+                {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+              </button>
 
-          {/* Actions: Lang Toggle + Start Project CTA */}
-          <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => setLang((prev) => (prev === 'ar' ? 'en' : 'ar'))}
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-line bg-surface text-ink-secondary hover:text-ink hover:border-line-strong transition-colors"
+                aria-label={lang === 'ar' ? 'Switch to English' : 'التحويل إلى العربية'}
+              >
+                <Globe className="w-3.5 h-3.5 text-cure" />
+                <span className="font-mono-code">{lang === 'ar' ? 'EN' : 'عربي'}</span>
+              </button>
+
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg bg-cure text-cure-ink hover:opacity-90 active:scale-[0.98] transition-all"
+              >
+                <span>{t.nav.cta}</span>
+                <ArrowUpRight className="w-4 h-4 rtl:-scale-x-100 shrink-0" />
+              </a>
+            </div>
+
+            {/* Mobile Controls */}
+            <div className="flex lg:hidden items-center gap-1.5">
+              <button
+                type="button"
+                onClick={toggleTheme}
+                className="p-2 rounded-lg border border-line bg-surface text-ink-secondary hover:text-ink transition-colors"
+                aria-label={theme === 'dark' ? t.nav.themeLight : t.nav.themeDark}
+              >
+                {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setLang((prev) => (prev === 'ar' ? 'en' : 'ar'))}
+                className="px-2.5 py-2 text-xs font-semibold rounded-lg border border-line bg-surface text-ink-secondary hover:text-ink flex items-center gap-1"
+                aria-label="Switch Language"
+              >
+                <Globe className="w-3.5 h-3.5 text-cure" />
+                <span className="font-mono-code">{lang === 'ar' ? 'EN' : 'ع'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={openDrawer}
+                className="p-2 rounded-lg border border-line bg-surface text-ink hover:border-line-strong transition-colors"
+                aria-label={lang === 'ar' ? 'فتح القائمة' : 'Open menu'}
+                aria-expanded={drawerOpen}
+                aria-controls="mobile-nav-drawer"
+              >
+                <Menu className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Native <dialog> Mobile Navigation Drawer */}
+      <dialog
+        id="mobile-nav-drawer"
+        ref={drawerRef}
+        onClose={handleDrawerCloseEvent}
+        onPointerDown={(e) => {
+          pressedOutsideRef.current = isOutsideSheet(e);
+        }}
+        onPointerUp={(e) => {
+          if (pressedOutsideRef.current && isOutsideSheet(e)) {
+            closeDrawer();
+          }
+          pressedOutsideRef.current = false;
+        }}
+        aria-label={lang === 'ar' ? 'قائمة التنقل' : 'Navigation menu'}
+        className="mobile-drawer m-0 p-0 max-w-none max-h-none w-full h-full bg-transparent border-0"
+      >
+        <div
+          ref={sheetRef}
+          className="drawer-sheet w-full max-w-sm ms-auto bg-canvas border-s border-line h-[100svh] flex flex-col justify-between p-6 shadow-editorial-lg"
+        >
+          <div>
+            <div className="flex items-center justify-between pb-5 border-b border-line">
+              <div className="flex items-center gap-2.5">
+                <AalijLogoMark className="w-8 h-8" />
+                <div>
+                  <span className="text-base font-bold text-ink block">
+                    {lang === 'ar' ? 'فريق عالِج' : 'Aalij Studio'}
+                  </span>
+                  <span className="font-mono-code text-[11px] text-cure">aalij.dev</span>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                autoFocus
+                onClick={closeDrawer}
+                className="p-2 rounded-lg border border-line bg-surface text-ink-secondary hover:text-ink"
+                aria-label={lang === 'ar' ? 'إغلاق القائمة' : 'Close menu'}
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <nav aria-label={lang === 'ar' ? 'روابط التنقل' : 'Mobile links'} className="mt-6 flex flex-col gap-1.5">
+              {navLinks.map((link, idx) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleDrawerLinkClick(link.href);
+                  }}
+                  className="flex items-center justify-between px-4 py-3.5 rounded-xl text-base font-semibold text-ink hover:bg-surface border border-transparent hover:border-line transition-colors"
+                >
+                  <span>{link.label}</span>
+                  <span className="font-mono-code text-xs text-ink-muted">0{idx + 1}</span>
+                </a>
+              ))}
+            </nav>
+          </div>
+
+          <div className="pt-5 border-t border-line space-y-2.5">
             <button
               type="button"
-              onClick={toggleLanguage}
-              className="flex items-center gap-2 px-3 py-2 text-xs font-semibold rounded-lg bg-[#111520] border border-white/[0.08] text-slate-300 hover:text-emerald-400 hover:border-emerald-500/40 transition-all duration-200 whitespace-nowrap"
-              title={lang === 'ar' ? 'Switch to English' : 'التحويل إلى العربية'}
-              aria-label="Switch Language"
+              onClick={() => handleDrawerLinkClick('#contact')}
+              className="flex items-center justify-center gap-2 w-full py-3.5 text-sm font-semibold rounded-xl bg-cure text-cure-ink hover:opacity-90 transition-opacity"
             >
-              <Globe className="w-3.5 h-3.5 text-emerald-400" />
-              <span className="font-mono-code">{lang === 'ar' ? 'EN' : 'عربي'}</span>
+              <span>{t.nav.cta}</span>
+              <ArrowUpRight className="w-4 h-4 rtl:-scale-x-100" />
             </button>
 
             <a
               href={profile.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-lg bg-[#111520] border border-white/[0.08] text-emerald-400 hover:border-emerald-500/40 hover:bg-[#161B29] transition-colors shrink-0"
-              title={lang === 'ar' ? 'مراسلة واتساب مباشرة' : 'Direct WhatsApp Chat'}
-              aria-label="WhatsApp"
+              onClick={closeDrawer}
+              className="flex items-center justify-center gap-2 w-full py-3 text-sm font-medium rounded-xl border border-line bg-surface text-ink hover:border-line-strong transition-colors"
             >
-              <MessageSquare className="w-4 h-4" />
-            </a>
-
-            <a
-              href="#contact"
-              className="flex items-center gap-2 px-4 py-2 text-xs xl:text-sm font-bold rounded-lg bg-emerald-500 text-slate-950 hover:bg-emerald-400 active:scale-95 transition-all duration-200 shadow-glow-emerald whitespace-nowrap"
-            >
-              <span>{t.nav.cta}</span>
-              <ArrowUpRight className="w-4 h-4 rtl:-scale-x-100 shrink-0" />
+              <MessageSquare className="w-4 h-4 text-cure" />
+              <span dir="ltr" className="font-mono-code text-xs">
+                {profile.phone}
+              </span>
             </a>
           </div>
-
-          {/* Mobile / Tablet Menu Button & Lang Toggle */}
-          <div className="flex lg:hidden items-center gap-2">
-            <button
-              type="button"
-              onClick={toggleLanguage}
-              className="p-2 text-xs font-semibold rounded-lg bg-[#111520] border border-white/[0.08] text-emerald-400 flex items-center gap-1"
-              aria-label="Switch Language"
-            >
-              <Globe className="w-3.5 h-3.5" />
-              <span className="font-mono-code">{lang === 'ar' ? 'EN' : 'ع'}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg bg-[#111520] border border-white/[0.08] text-slate-300 hover:text-white focus:outline-none"
-              aria-label="Toggle Navigation Menu"
-              aria-expanded={mobileMenuOpen}
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
         </div>
-      </div>
-
-      {/* Mobile / Tablet Drawer */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#090B10]/95 backdrop-blur-2xl border-b border-white/[0.08] px-4 pt-3 pb-6">
-          <nav aria-label={lang === 'ar' ? 'قائمة الجوال' : 'Mobile navigation'} className="flex flex-col gap-2">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-4 py-2.5 text-base font-medium text-slate-200 hover:bg-white/[0.05] rounded-lg transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
-
-            <div className="pt-3 border-t border-white/[0.06] mt-2 grid grid-cols-1 gap-2">
-              <a
-                href="#contact"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-center gap-2 w-full py-3 text-sm font-bold rounded-lg bg-emerald-500 text-slate-950 hover:bg-emerald-400 transition-colors shadow-glow-emerald"
-              >
-                <span>{t.nav.cta}</span>
-                <ArrowUpRight className="w-4 h-4 rtl:-scale-x-100" />
-              </a>
-              <a
-                href={profile.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-center gap-2 w-full py-2.5 text-sm font-semibold rounded-lg bg-[#111520] border border-white/[0.08] text-emerald-400 hover:border-emerald-500/40 transition-colors"
-              >
-                <MessageSquare className="w-4 h-4" />
-                <span dir="ltr">{profile.phone}</span>
-              </a>
-            </div>
-          </nav>
-        </div>
-      )}
-    </header>
+      </dialog>
+    </>
   );
 }
