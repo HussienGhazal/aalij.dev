@@ -117,7 +117,7 @@ export default function ProjectsShowcase({
                   {/* Meta Row */}
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                     <span className="font-mono-code font-semibold text-cure">
-                      CASE {project.caseNumber}
+                      {t.projects.case_prefix} {project.caseNumber}
                     </span>
                     <span className="text-ink-muted font-medium">
                       {project.sector[lang]}

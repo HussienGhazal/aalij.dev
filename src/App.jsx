@@ -25,18 +25,27 @@ const GitHubIcon = ({ className = 'w-4 h-4' }) => (
 
 export default function App() {
   const [lang, setLang] = useState('ar');
-  const [theme, setTheme] = useState(() => {
+  const [themeOverride, setThemeOverride] = useState(() => {
     try {
-      return localStorage.getItem('aalij-theme') === 'dark' ? 'dark' : 'light';
+      const saved = localStorage.getItem('aalij-theme');
+      return saved === 'dark' || saved === 'light' ? saved : null;
     } catch {
-      return 'light';
+      return null;
     }
+  });
+  const [systemTheme, setSystemTheme] = useState(() => {
+    if (typeof window !== 'undefined' && window.matchMedia) {
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    return 'light';
   });
   const [activeCaseModal, setActiveCaseModal] = useState(null);
   const [modalInitialIndex, setModalInitialIndex] = useState(0);
   const [selectedInquiryProject, setSelectedInquiryProject] = useState(null);
   const [selectedInquiryService, setSelectedInquiryService] = useState('saas');
   const [showScrollTop, setShowScrollTop] = useState(false);
+
+  const resolvedTheme = themeOverride || systemTheme;
 
   const t = BRAND_DATA.i18n[lang];
   const profile = BRAND_DATA.studio;
@@ -56,17 +65,26 @@ export default function App() {
     }
   }, [lang, t.metaTitle]);
 
-  // Sync Light/Dark theme class and persist preference
+  // Listen to OS/browser dark-light changes automatically
   useEffect(() => {
-    if (theme === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    const handleChange = (e) => {
+      setSystemTheme(e.matches ? 'dark' : 'light');
+    };
+    setSystemTheme(mediaQuery.matches ? 'dark' : 'light');
+    if (mediaQuery.addEventListener) {
+      mediaQuery.addEventListener('change', handleChange);
+      return () => mediaQuery.removeEventListener('change', handleChange);
     }
-    try {
-      localStorage.setItem('aalij-theme', theme);
-    } catch {}
-  }, [theme]);
+    mediaQuery.addListener(handleChange);
+    return () => mediaQuery.removeListener(handleChange);
+  }, []);
+
+  // Sync resolved theme class on <html> without forcing localStorage on mount
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', resolvedTheme === 'dark');
+  }, [resolvedTheme]);
 
   useEffect(() => {
     const checkScroll = () => setShowScrollTop(window.scrollY > 420);
@@ -75,7 +93,11 @@ export default function App() {
   }, []);
 
   const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+    const next = resolvedTheme === 'dark' ? 'light' : 'dark';
+    setThemeOverride(next);
+    try {
+      localStorage.setItem('aalij-theme', next);
+    } catch {}
   };
 
   const handleOpenCaseModal = (project, initialIndex = 0) => {
@@ -109,7 +131,7 @@ export default function App() {
       <Navbar
         lang={lang}
         setLang={setLang}
-        theme={theme}
+        theme={resolvedTheme}
         toggleTheme={toggleTheme}
         t={t}
         profile={profile}

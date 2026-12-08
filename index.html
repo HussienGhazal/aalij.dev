@@ -3,54 +3,61 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href="https://aalij.dev/" />
 
-    <!-- Prevent theme flash before hydration -->
+    <!-- Automatic OS Dark/Light detection with manual override support -->
     <script>
       (function () {
         try {
-          if (localStorage.getItem('aalij-theme') === 'dark') {
+          var saved = localStorage.getItem('aalij-theme');
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
             document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
           }
         } catch (e) {}
       })();
     </script>
 
     <!-- Primary SEO Meta Tags -->
-    <title>aalij.dev | عالِج — نشخّص المشكلة ونبتكر لها العلاج الرقمي</title>
-    <meta name="title" content="aalij.dev | عالِج — نشخّص المشكلة ونبتكر لها العلاج الرقمي" />
+    <title>aalij.dev | فريق عالِج — نكتشف المشكلة ونبتكر لها الحل</title>
+    <meta name="title" content="aalij.dev | فريق عالِج — نكتشف المشكلة ونبتكر لها الحل" />
     <meta
       name="description"
-      content="فريق عالِج الهندسي (aalij.dev) — لا نبني برمجيات جاهزة فحسب، بل نغوص في تفاصيل عملك لنرصد الخلل الجذري ونبتكر له العلاج الرقمي الأدق: تطبيقات، أنظمة سحابية، ونقاط بيع."
+      content="فريق عالِج (aalij.dev) — نفهم تحديات عملك اليومية، نحدّد سبب المشكلة الحقيقي، ونبني لك تطبيقاً أو نظام إدارة أونلاين أو كاشير يريّح شغلك ويزيد أرباحك."
     />
     <meta name="author" content="فريق عالِج | aalij.dev" />
     <meta name="robots" content="index, follow" />
     <meta
       name="keywords"
-      content="aalij.dev, عالِج, فريق هندسة برمجيات, تشخيص مشاكل الأعمال, بناء أنظمة SaaS, تطوير تطبيقات, أنظمة نقاط البيع, حلول برمجية مخصصة"
+      content="aalij.dev, عالِج, تصميم تطبيقات, أنظمة إدارة أونلاين, نظام كاشير, حلول أعمال, تطوير مواقع وتطبيقات"
     />
 
     <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="aalij.dev — عالِج" />
+    <meta property="og:site_name" content="aalij.dev — فريق عالِج" />
     <meta property="og:locale" content="ar_SY" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:url" content="https://aalij.dev/" />
-    <meta property="og:title" content="aalij.dev | عالِج — نكتشف العِلّة ونبتكر العلاج الرقمي" />
+    <meta property="og:title" content="aalij.dev | فريق عالِج — نوجد المشكلة ونبتكر الحل" />
     <meta
       property="og:description"
-      content="فريق هندسي متكامل يكتشف الأعطال التشغيلية في الأعمال التجارية ويصمّم لها أنظمة وتطبيقات سحابية تُعالج الجذر لا العَرَض."
+      content="فريق متكامل يكتشف العقبات اليومية في المشاريع التجارية ويصمّم لها تطبيقات وأنظمة سهلة الاستخدام تحلّ المشكلة من جذورها."
     />
     <meta property="og:image" content="https://aalij.dev/favicon.svg" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://aalij.dev/" />
-    <meta name="twitter:title" content="aalij.dev | عالِج — تشخيص هندسي وعلاج رقمي متكامل" />
+    <meta name="twitter:title" content="aalij.dev | فريق عالِج — حلول رقمية على مقاس عملك" />
     <meta
       name="twitter:description"
-      content="نرصد الخلل حيث يعتاده الآخرون، نشخّص جذوره، ثم نصمّم له العلاج الرقمي الأدق."
+      content="نكتشف سبب المشكلة في شغلك ونبتكر لها الحل الرقمي الأبسط والأقوى."
     />
     <meta name="twitter:image" content="https://aalij.dev/favicon.svg" />
 
@@ -64,11 +71,11 @@
         "@context": "https://schema.org",
         "@type": "Organization",
         "name": "فريق عالِج — aalij.dev",
-        "alternateName": "Aalij Engineering Studio",
+        "alternateName": "Aalij Studio",
         "url": "https://aalij.dev/",
         "email": "mailto:hussien.ghazal98@gmail.com",
         "telephone": "+963949359837",
-        "description": "فريق هندسة برمجيات وتصميم أنظمة متكاملة متخصص في تشخيص المشكلات التشغيلية وبناء الحلول الرقمية السحابية وتطبيقات الجوال ونقاط البيع.",
+        "description": "فريق متكامل لتطوير التطبيقات وأنظمة الإدارة السحابية وحلول نقاط البيع المصممة خصيصاً لحل مشكلات الأعمال اليومية.",
         "areaServed": "Worldwide",
         "availableLanguage": ["Arabic", "English"]
       }

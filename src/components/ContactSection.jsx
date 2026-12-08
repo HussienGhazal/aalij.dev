@@ -64,28 +64,28 @@ export default function ContactSection({
     const serviceLabel =
       serviceOptions.find((s) => s.id === selectedService)?.label || selectedService;
     const refTitle = selectedProject
-      ? `CASE ${selectedProject.caseNumber} — ${selectedProject.title[lang]}`
+      ? `${t.projects.case_prefix} ${selectedProject.caseNumber} — ${selectedProject.title[lang]}`
       : null;
     const channelText =
       replyChannel === 'whatsapp' ? t.contact.channel_whatsapp : t.contact.channel_email;
 
     if (lang === 'ar') {
       return `السلام عليكم فريق عالِج،
-أرغب بطلب جلسة تشخيص ومقترح هندسي عبر aalij.dev:
+أرغب في استشارة حول مشروع عبر aalij.dev:
 
-• الاسم / المؤسسة: ${clientName.trim()}
-• وسيلة الرد المفضلة: ${channelText}${clientContact.trim() ? ` (${clientContact.trim()})` : ''}
-• المسار المطلوب: ${serviceLabel}${refTitle ? `\n• حالة مرجعية: ${refTitle}` : ''}
+• الاسم / المشروع: ${clientName.trim()}
+• طريقة الرد المفضلة: ${channelText}${clientContact.trim() ? ` (${clientContact.trim()})` : ''}
+• الخدمة المطلوبة: ${serviceLabel}${refTitle ? `\n• مثال مشابه: ${refTitle}` : ''}
 • وصف المشكلة أو الفكرة: ${notes.trim()}`;
     }
 
-    return `Hello Aalij Engineering Team,
-I would like to request a system diagnosis and proposal via aalij.dev:
+    return `Hello Aalij Team,
+I would like to discuss a project via aalij.dev:
 
-• Name / Organization: ${clientName.trim()}
-• Preferred Reply Channel: ${channelText}${clientContact.trim() ? ` (${clientContact.trim()})` : ''}
-• Cure Track: ${serviceLabel}${refTitle ? `\n• Reference Case: ${refTitle}` : ''}
-• Problem / Vision Brief: ${notes.trim()}`;
+• Name / Business: ${clientName.trim()}
+• Preferred Reply Method: ${channelText}${clientContact.trim() ? ` (${clientContact.trim()})` : ''}
+• Requested Service: ${serviceLabel}${refTitle ? `\n• Similar Example: ${refTitle}` : ''}
+• Problem / Idea Description: ${notes.trim()}`;
   };
 
   const dispatchInquiry = (via) => {
@@ -288,7 +288,7 @@ I would like to request a system diagnosis and proposal via aalij.dev:
                       {t.contact.ref_attached_label}
                     </span>
                     <span className="font-bold text-ink truncate block">
-                      CASE {selectedProject.caseNumber} — {selectedProject.title[lang]}
+                      {t.projects.case_prefix} {selectedProject.caseNumber} — {selectedProject.title[lang]}
                     </span>
                   </div>
                   <button
@@ -425,7 +425,7 @@ I would like to request a system diagnosis and proposal via aalij.dev:
                   <option value="">{t.contact.ref_placeholder}</option>
                   {projects.map((proj) => (
                     <option key={proj.id} value={proj.id}>
-                      CASE {proj.caseNumber} — {proj.title[lang]}
+                      {t.projects.case_prefix} {proj.caseNumber} — {proj.title[lang]}
                     </option>
                   ))}
                 </select>

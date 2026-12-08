@@ -1,4 +1,4 @@
-// Centralized bilingual editorial data & NDA-safe diagnostic case files for Aalij Studio (aalij.dev)
+// Bilingual editorial content & privacy-safe real-world solutions for Aalij Studio (aalij.dev)
 
 export const BRAND_DATA = {
   studio: {
@@ -7,8 +7,8 @@ export const BRAND_DATA = {
       en: "Aalij Studio"
     },
     subtitle: {
-      ar: "تشخيص هندسي وعلاج رقمي متكامل",
-      en: "Systems Diagnosis & Digital Engineering"
+      ar: "نحل مشاكل عملك ببساطة وذكاء",
+      en: "Turning Business Headaches into Simple Software"
     },
     brandDomain: "aalij.dev",
     email: "hussien.ghazal98@gmail.com",
@@ -17,491 +17,495 @@ export const BRAND_DATA = {
     linkedinUrl: "https://www.linkedin.com/in/hussien-ghazal-548813286",
     githubUrl: "https://github.com/HussienGhazal",
     location: {
-      ar: "نعمل عن بُعد مع الشركات وروّاد الأعمال في العالم العربي وخارجه",
-      en: "Operating remotely with businesses and founders across MENA and worldwide"
+      ar: "نعمل عن بُعد مع أصحاب الأعمال والشركات في العالم العربي وخارجه",
+      en: "Working remotely with business owners and companies across MENA and worldwide"
     }
   },
 
   i18n: {
     ar: {
-      metaTitle: "aalij.dev | فريق عالِج — نشخّص المشكلة ونبتكر لها العلاج الرقمي",
+      metaTitle: "aalij.dev | فريق عالِج — نكتشف المشكلة ونبتكر لها الحل",
       nav: {
-        philosophy: "المنهجية",
-        projects: "سِجل الحالات",
-        services: "القدرات",
-        contact: "ابدأ التشخيص",
-        cta: "اطلب تشخيصاً",
-        themeLight: "الوضع الفاتح",
-        themeDark: "الوضع الداكن"
+        philosophy: "كيف نعمل",
+        projects: "أعمالنا وحلولنا",
+        services: "خدماتنا",
+        contact: "تواصل معنا",
+        cta: "ابدأ مشروعك",
+        themeLight: "الوضع النهاري",
+        themeDark: "الوضع الليلي"
       },
       hero: {
-        kicker: "فريق عالِج الهندسي • aalij.dev",
-        title_line: "نكتشفُ العِلّة في جذور العمل، ونبتكرُ لها العلاجَ الرقميّ الأدق.",
+        kicker: "فريق عالِج • aalij.dev",
+        title_line: "نوجدُ المشكلة من جذورها… ونبتكرُ لها العلاج الذي يُريح عملك.",
         subtitle:
-          "نحن فريقٌ هندسيٌّ متكامل؛ لا نبدأ بكتابة الشيفرة قبل أن نفهم أين ينزف وقتك وأرباحك. نرصد الخلل حيث يعتاده الآخرون، نُشخّص سببه الحقيقي، ثم نصمّم له منظومةً سحابيةً أو تطبيقاً يعالج الجذر لا العَرَض.",
-        cta_primary: "اطلب جلسة تشخيص لعملك",
-        cta_secondary: "تصفّح سِجل الحالات المُعالَجة",
+          "نحن فريقٌ متكامل؛ لا نبدأ بصنع البرامج قبل أن نفهم كيف يسير شغلك يومياً وأين يضيع وقتك ومالك. نكتشف العقبات التي اعتدتَ عليها، ونبتكر لك تطبيقاً أو نظاماً سهلاً يُنهي المشكلة من أصلها.",
+        cta_primary: "احكِ لنا مشكلتك الآن",
+        cta_secondary: "شاهد مشاكل حللناها",
         lens: {
-          header: "عدسة التشخيص التفاعلية",
-          sub: "اختر عَرَضاً شائعاً لترى كيف نشخّصه ونعالجه:",
-          symptom_label: "العَرَض الظاهر",
-          diagnosis_label: "التشخيص الجذري",
-          cure_label: "العلاج من عالِج",
+          header: "كيف نعالج مشاكل الشغل اليومية؟",
+          sub: "اختر مشكلة تمرّ بها يومياً وشاهد كيف نحلّها:",
+          symptom_label: "المشكلة اليومية",
+          diagnosis_label: "أين السبب الحقيقي؟",
+          cure_label: "الحل من فريق عالِج",
           cases: [
             {
               id: "fragmented",
-              tab: "تضارب الفروع",
-              symptom: "كل فرع يعمل بملفات وجداول منفصلة؛ الأرصدة تتضارب والمالك يكتشف الخطأ بعد فوات الأوان.",
-              diagnosis: "المشكلة ليست في الموظفين، بل في غياب نواة بيانات موحّدة وعزلٍ آمن للصلاحيات والعمليات المتزامنة.",
-              cure: "نبني منظومة SaaS مركزية متعددة المكاتب بعزلٍ تام لكل فرع وقفلٍ فوري يمنع التضارب اللحظي.",
-              outcome: "مزامنة فورية للأرصدة والعمليات دون أخطاء مزدوجة"
+              tab: "حسابات الفروع",
+              symptom: "كل فرع يسجّل حساباته في ملف أو دفتر مختلف؛ فتتضارب الأرقام ولا يكتشف صاحب العمل الخطأ إلا متأخراً.",
+              diagnosis: "المشكلة ليست تقصيراً من الموظفين، بل غياب مكان واحد واضح يجمع كل الفروع ويحمي كل حساب من التعديل المزدوج.",
+              cure: "نصمّم لك نظاماً موحّداً يعمل عبر الإنترنت، يفصل بيانات كل فرع بأمان ويمنع تداخل الحسابات في اللحظة نفسها.",
+              outcome: "حسابات دقيقة ومحدّثة لحظة بلحظة في جميع فروعك"
             },
             {
               id: "offline",
-              tab: "توقّف البيع",
-              symptom: "ينقطع الإنترنت في ساعة الذروة، فيتجمّد الكاشير، وتتراكم الطوابير، وتضيع فواتير أو تتكرر.",
-              diagnosis: "النظام يعتمد كلياً على السحابة في كل نقرة، دون قاعدة بيانات محلية ذكية تدير البيع الصامت.",
-              cure: "نصمّم تطبيق نقاط بيع يعمل محلياً 100% دون إنترنت، ويزامن كل الفواتير بذكاء فور عودة الشبكة.",
-              outcome: "استمرارية بيع صفرية التوقّف حتى في أسوأ ظروف الاتصال"
+              tab: "انقطاع الإنترنت",
+              symptom: "ينقطع الإنترنت في وقت الزحمة، فيتوقّف الكاشير عن البيع، وتتراكم الطوابير، وتضيع الفواتير.",
+              diagnosis: "البرنامج التقليدي يطلب موافقة الإنترنت عند كل فاتورة، بدل أن يحفظ المبيعات على الجهاز نفسه أولاً.",
+              cure: "نوفّر لك نظام كاشير يواصل البيع والطباعة بشكل طبيعي 100% بدون إنترنت، ويرفع الفواتير تلقائياً فور عودته.",
+              outcome: "شغل مستمر لا يتوقف أبداً مهما كانت حالة الشبكة"
             },
             {
               id: "manual",
-              tab: "تشتّت الطلبات",
-              symptom: "الطلبات تصل عبر رسائل متفرقة وأوراق مبعثرة، فتضيع العناوين وتتأخر الطابعات وتكثر الأخطاء.",
-              diagnosis: "غياب مسار رقمي موحّد يربط العميل بالمطبخ أو المخزن والطابعة والسائق في حلقة آلية واحدة.",
-              cure: "نربط تطبيقات الجوال ولوحة التحكم بجسور طباعة صامتة وخرائط دقيقة تحوّل الطلب للتنفيذ بضغطة واحدة.",
-              outcome: "تقليص زمن التنفيذ وإزالة التشتّت اليدوي بالكامل"
+              tab: "فوضى الطلبات",
+              symptom: "تصل الطلبات عبر رسائل متفرقة وأوراق مبعثرة، فتضيع عناوين الزبائن وتتأخر الطابعات وتكثر الأخطاء.",
+              diagnosis: "عدم وجود خط واضح يربط طلب الزبون مباشرة بالمطبخ أو المستودع والطابعة والمندوب.",
+              cure: "نربط تطبيق الزبائن ولوحة الإدارة والطابعات معاً في رحلة واحدة منظمة بضغطة زر.",
+              outcome: "تنفيذ أسرع للطلبات وراحة تامة لصاحب العمل والزبون"
             }
           ]
         },
         manifesto: {
-          quote: "البرمجة ليست غاية… بل علاجٌ مُصمَّم على مقاس المشكلة. نوجد المرض حيث يعتاده الآخرون، ثم نبتكر له العلاج الذي يصمد في الواقع.",
-          tag: "ميثاق فريق عالِج الهندسي"
+          quote:
+            "التقنية الناجحة هي التي تريحك من التعب، لا التي تزيد عملك تعقيداً. نعرف أين الألم في شغلك، ونصنع لك العلاج المناسب على مقاسه.",
+          tag: "رؤية فريق عالِج"
         },
         pillars: [
-          { value: "10+", label: "حالات تشغيلية مُعالَجة ميدانياً" },
-          { value: "360°", label: "فريق متكامل: تحليل، تصميم، برمجة، خوادم" },
-          { value: "SaaS", label: "بنية سحابية قابلة للنمو والاشتراكات" },
-          { value: "NDA", label: "حماية كاملة لأسرار وبيانات العملاء" }
+          { value: "10+", label: "مشاريع حقيقية حلّت مشاكل يومية" },
+          { value: "فريق واحد", label: "معك من الفكرة وحتى التشغيل والدعم" },
+          { value: "أونلاين", label: "شغلك معك من الجوال والكمبيوتر بأي مكان" },
+          { value: "خصوصية", label: "حماية كاملة لأسرار وبيانات عملك" }
         ]
       },
       philosophy: {
-        badge: "منهجية عالِج • من العَرَض إلى الشفاء",
-        title: "كل مشكلةٍ تشغيلية لها عَرَضٌ ظاهر وجذرٌ خفي؛ نُعالج الجذر لا العَرَض.",
+        badge: "كيف نشتغل معك؟",
+        title: "لا نضع مسكّناً مؤقتاً… نعالج المشكلة من أصلها.",
         subtitle:
-          "في عالم البرمجيات المعلّبة، تُفرض عليك قوالب جاهزة تُخفي الخلل ولا تحلّه. أما نحن في عالِج، فنبدأ من الميدان لنصوغ حلاً يلتئم تماماً مع طبيعة عملك.",
+          "البرامج الجاهزة تفرض عليك طريقة عمل قد لا تناسبك. أما نحن في فريق عالِج، فنفصّل لك الحل على مقاس مشروعك تماماً وبأبسط واجهة يفهمها أي موظف.",
         stages: [
           {
             number: "01",
-            title: "نرصد الخلل حيث يعتاده الآخرون",
-            desc: "نجلس مع فريقك ونراجع دورة العمل الفعلية لنكتشف الاختناقات الصامتة التي تستنزف الوقت والمال يومياً."
+            title: "نسمعك ونفهم شغلك على الواقع",
+            desc: "نستمع إلى يوميات عملك لنلتقط التفاصيل الصغيرة والأعطال التي تستهلك وقتك وأرباحك بصمت."
           },
           {
             number: "02",
-            title: "تشخيصٌ جذري قبل أي سطر كود",
-            desc: "نفرّق بين العَرَض الظاهر والسبب الحقيقي، ونضع وصفةً معماريةً واضحة النطاق والتكلفة قبل بدء التنفيذ."
+            title: "نرسم لك الحل بوضوح قبل البدء",
+            desc: "نحدّد السبب الحقيقي للمشكلة، ونتفق معك على شكل النظام، الخطوات، التكلفة، وموعد التسليم بكل شفافية."
           },
           {
             number: "03",
-            title: "ابتكار العلاج وبناؤه على دفعات",
-            desc: "نطوّر المنظومة—تطبيقاً، ويب، أو نقطة بيع—بنسخ تجريبية مستمرة تتيح لك اختبار الدواء على أرض الواقع خطوة بخطوة."
+            title: "نبني الحل وتجرّبه معنا أولاً بأول",
+            desc: "نسلّمك نسخاً تجريبية متتالية لتجرّبها بنفسك على شغلك الحقيقي وتتأكد أن كل زر يخدمك كما تريد."
           },
           {
             number: "04",
-            title: "التشغيل المستقر والتعافي المستمر",
-            desc: "ننشر الحل على خوادم مؤمّنة وندعم فريقك بعد الإطلاق لضمان ثبات الأداء وتوسّع المنظومة مع نمو شركتك."
+            title: "نُطلق النظام ونبقى بجانبك",
+            desc: "نشغّل النظام بشكل آمن على الإنترنت، ندرّب فريقك عليه، ونظل معك للدعم والتطوير مع توسّع مشروعك."
           }
         ],
         comparison: {
-          tag: "لماذا نصمّم علاجك كمنظومة SaaS سحابية؟",
-          title: "الفرق بين التسكين المؤقت والعلاج السحابي الجذري",
+          tag: "لماذا نفضّل أن يعمل برنامجك أونلاين؟",
+          title: "الفرق بين البرامج القديمة والأنظمة الحديثة (SaaS)",
           subtitle:
-            "سواء أردت بيع نظامك باشتراكات للعملاء أو توحيد فروع شركتك، فإن بناء الحل بنمط SaaS يمنح عملك مناعةً وتوسعاً لا توفرها البرامج التقليدية.",
-          legacy_title: "البرمجيات التقليدية المعزولة",
+            "سواء أردت استخدام النظام لإدارة فروعك أو بيعه باشتراكات شهرية لشركات أخرى، فإن تشغيله أونلاين يمنحك حرية وأماناً لا توفّره البرامج المحصورة بجهاز واحد.",
+          legacy_title: "البرامج التقليدية القديمة",
           legacy_items: [
-            "محصورة بجهاز واحد وتنقطع بمجرد تعطّله أو بعدك عن المكتب.",
-            "بيانات متناثرة بين الفروع تتطلب تجميعاً يدوياً عرضةً للأخطاء.",
-            "صعوبة بيعها كمنتج اشتراكي أو منح صلاحيات معزولة لكل عميل.",
-            "كل تعديل أو تحديث يحتاج تثبيتاً يدوياً ووقفاً للعمل."
+            "تعمل على جهاز واحد فقط وتضيع أعمالك لو تعطل الجهاز.",
+            "صعوبة متابعة الفروع أو المبيعات عندما تكون خارج المحل.",
+            "لا يمكنك بيعها بسهولة للآخرين كخدمة باشتراكات شهرية.",
+            "كل تعديل أو تحديث يحتاج زيارة فني وتوقيف العمل."
           ],
-          aalij_title: "علاج عالِج بنظام SaaS",
+          aalij_title: "الأنظمة الحديثة من فريق عالِج",
           aalij_items: [
-            "وصول آمن وفوري من الجوال والديسكتوب والمتصفح ببيانات متزامنة.",
-            "عزلٌ تام (Multi-Tenant) يحفظ بيانات وصلاحيات كل فرع أو مشترك.",
-            "جاهزة لتوليد عائد متكرر عبر خطط اشتراك مرنة وإدارة مركزية.",
-            "تحديثات مركزيّة فورية تصلك دون توقّف العمليات الميدانية."
+            "تتابع عملك لحظة بلحظة من هاتفك أو حاسوبك في أي مكان.",
+            "كل فرع أو عميل يملك حساباً مستقلاً ومحمياً داخل نظام واحد.",
+            "تستطيع تحويل فكرتك إلى مشروع يدرّ دخلاً من الاشتراكات.",
+            "أي ميزة أو تحسين جديد يصل للجميع تلقائياً دون توقّف الشغل."
           ],
-          cta_btn: "استشرنا لبناء منظومة SaaS الخاصة بك"
+          cta_btn: "اسألنا كيف نطبّق ذلك لمشروعك"
         }
       },
       projects: {
-        badge: "سِجل الحالات المُعالَجة • 10 ملفات ميدانية",
-        title: "مشاريع حقيقية بدأت بمشكلةٍ مؤرّقة وانتهت بعلاجٍ مستقر",
+        badge: "أعمال ومشاريع حقيقية • 10 حلول عملية",
+        title: "مشاكل حقيقية واجهت أصحاب أعمال… وكيف ابتكرنا لها الحل",
         subtitle:
-          "في كل حالة أدناه، نشرح كيف رصد فريقنا الخلل التشغيلي الخفي، وكيف شخّصه وابتكر له الحل البرمجي المناسب.",
+          "في كل مشروع أدناه، نعرض لك بوضوح كيف اكتشفنا أصل المشكلة التي كانت تُتعب العميل، وكيف بنينا له العلاج الذي حسّن عمله.",
         privacy_banner:
-          "حفاظاً على سرية أعمال شركائنا (NDA)، أخفينا في هذا السجل الأسماء التجارية والروابط الخاصة ومخططات قواعد البيانات الداخلية، واقتصرنا على توثيق المشكلة والعلاج والأثر.",
+          "احتراماً لخصوصية عملائنا وأسرار أعمالهم، أخفينا أسماء المحلات والشركات والروابط الخاصة، واكتفينا بشرح المشكلة التي كانت تواجههم وكيف حللناها لهم.",
+        case_prefix: "مشروع",
         filters: {
-          all: "جميع الحالات",
+          all: "الكل",
           mobile: "تطبيقات الجوال",
-          saas: "الويب والأنظمة السحابية",
-          pos: "نقاط البيع والعتاد"
+          saas: "أنظمة الإدارة والمواقع",
+          pos: "الكاشير ونقاط البيع"
         },
         labels: {
-          symptom: "كيف اكتشفنا المشكلة (العَرَض)",
-          diagnosis: "التشخيص الجذري",
-          cure: "العلاج المُبتكَر",
-          impact: "الأثر بعد العلاج",
-          capabilities: "أدوات العلاج الهندسية"
+          symptom: "المشكلة التي واجهوها",
+          diagnosis: "أين كان السبب؟",
+          cure: "كيف حللناها؟",
+          impact: "النتيجة على أرض الواقع",
+          capabilities: "أبرز مميزات الحل"
         },
-        privacy_tag: "خصوصية العميل محفوظة • NDA",
-        screens_count: "{count} شاشات موثّقة",
-        open_case: "قراءة ملف التشخيص",
-        request_similar: "اطلب علاجاً مشابهاً",
+        privacy_tag: "بيانات العميل محفوظة",
+        screens_count: "{count} شاشات",
+        open_case: "اقرأ القصة الكاملة",
+        request_similar: "أريد حلاً مشابهاً",
         modal: {
-          close: "إغلاق الملف",
+          close: "إغلاق",
           prev: "السابق",
           next: "التالي",
           slide_info: "شاشة {current} من {total}",
-          nda_note: "مخطط هندسي تجريدي يحفظ سرية بيانات العميل وبنيته الداخلية.",
-          cta_prompt: "هل يواجه مشروعك أعراضاً مشابهة لهذه الحالة؟",
-          cta_btn: "اطلب تشخيصاً لحالتك"
+          nda_note: "رسم توضيحي مبسّط لفكرة الحل يحفظ سرية بيانات العميل الحقيقية.",
+          cta_prompt: "هل تمرّ بمشكلة مشابهة في عملك؟",
+          cta_btn: "تحدّث معنا لنجد لك الحل"
         }
       },
       services: {
-        badge: "قدرات الفريق الهندسي",
-        title: "أربعة مساراتٍ علاجية تحت سقفٍ واحد",
+        badge: "خدماتنا",
+        title: "كيف نساعدك في تطوير عملك؟",
         subtitle:
-          "بدلاً من تشتيت مشروعك بين مصمم ومبرمج ومدير خوادم منفصلين، يجمع فريق عالِج التخصصات الأربع في خط إنتاج واحد متناغم.",
-        pain_label: "العِلّة التي نعالجها:",
-        deliverable_label: "العلاج المُسلَّم:",
+          "بدلاً من التعامل مع عدة أشخاص كلٌّ في وادٍ، فريق عالِج يجمع لك التصميم والتطبيقات ولوحات الإدارة والتشغيل السحابي في مكان واحد.",
+        pain_label: "المشكلة التي نحلها:",
+        deliverable_label: "ما تستلمه فعلياً:",
         items: [
           {
             number: "01",
             icon: "Server",
-            title: "المنصات السحابية والأنظمة متعددة المستأجرين (SaaS)",
-            painSolved: "تشتّت الفروع، غياب الرقابة المركزية، أو صعوبة تحويل الفكرة إلى منتج اشتراكي.",
-            desc: "نهندس منصات ويب ولوحات تحكم عالية الاعتمادية تفصل بيانات كل عميل أو فرع، مع إدارة دقيقة للصلاحيات والاشتراكات والتقارير الفورية.",
-            deliverable: "منصة سحابية متكاملة (لوحة إدارة + API + عزل بيانات المشتركين)",
-            tags: ["SaaS Multi-Tenant", "Go / Laravel", "React", "PostgreSQL / MySQL"]
+            title: "أنظمة إدارة الأعمال ومشاريع الاشتراكات أونلاين",
+            painSolved: "تشتّت الفروع، غياب التقارير الواضحة، أو الرغبة في إطلاق مشروع تبيعه باشتراكات.",
+            desc: "نبني لك منصة إلكترونية متكاملة تدير المبيعات، الموظفين، الفروع، أو المشتركين من لوحة تحكم واضحة وسريعة على الويب.",
+            deliverable: "منصة أونلاين متكاملة بحسابات مستقلة وصلاحيات لكل مستخدم",
+            tags: ["إدارة فروع", "نظام اشتراكات", "لوحة تحكم واضحة", "تقارير لحظية"]
           },
           {
             number: "02",
             icon: "Smartphone",
-            title: "تطبيقات الجوال والديسكتوب عبر Flutter",
-            painSolved: "تضاعف تكلفة بناء نسختين منفصلتين أو بطء الواجهات وضياع البيانات عند ضعف الشبكة.",
-            desc: "نطوّر تطبيقات سريعة لـ iOS و Android و Windows من شيفرة موحّدة مصممة للغة العربية أولاً، مع تخزين محلي ومزامنة تلقائية.",
-            deliverable: "تطبيقات جاهزة للنشر على المتاجر + واجهات ديسكتوب عملية",
-            tags: ["Flutter", "iOS & Android", "Desktop", "Offline SQLite", "RTL Native"]
+            title: "تطبيقات الجوال للآيفون والأندرويد والكمبيوتر",
+            painSolved: "صعوبة وصول الزبائن لخدماتك من هواتفهم أو بطء التطبيقات وتكلفتها العالية.",
+            desc: "نصمّم ونبرمج تطبيقات أنيقة وسلسة باللغة العربية تعمل على هواتف آيفون وأندرويد وأجهزة الكمبيوتر مع سرعة في الأداء.",
+            deliverable: "تطبيق جاهز للنشر على المتاجر الرسمية بواجهة عربية مريحة",
+            tags: ["آيفون وأندرويد", "تطبيقات كمبيوتر", "تصميم عربي سلس", "تنبيهات فورية"]
           },
           {
             number: "03",
             icon: "Printer",
-            title: "نقاط البيع الذكية وجسور الطباعة الصامتة",
-            painSolved: "طوابير الكاشير البطيئة، نوافذ طباعة المتصفح المزعجة، وتوقّف المحلات عند انقطاع الإنترنت.",
-            desc: "نصمّم أنظمة كاشير ومطبخ لمسية تتصل مباشرة بالطابعات الحرارية وقارئات الباركود عبر جسور برمجية تطبع الفاتورة بصمت خلال أجزاء من الثانية.",
-            deliverable: "كاشير مستقر يعمل دون نت + طباعة حرارية صامتة ومؤتمتة",
-            tags: ["Offline-First POS", "Silent Print Bridge", "ESC/POS", "KDS & Barcode"]
+            title: "أنظمة الكاشير ونقاط البيع والطباعة الفورية",
+            painSolved: "طوابير الزبائن البطيئة، خطوات الطباعة المزعجة، وتوقّف المحل عند انقطاع الإنترنت.",
+            desc: "نوفر كاشيراً عملياً للمتاجر والمطاعم والمكتبات يطبع الفاتورة تلقائياً بضغطة واحدة ويعمل حتى لو انقطع الإنترنت تماماً.",
+            deliverable: "كاشير لا يتوقف مع طباعة فورية وتلقائية للفواتير",
+            tags: ["يعمل بدون نت", "طباعة تلقائية فورية", "دعم الباركود", "شاشات لمس"]
           },
           {
             number: "04",
             icon: "Cloud",
-            title: "الخوادم السحابية واستقرار الإنتاج (DevOps)",
-            painSolved: "سقوط الأنظمة تحت الضغط، ضياع النسخ الاحتياطية، أو تعقيد إطلاق التحديثات الأمنية.",
-            desc: "نجهّز خوادم Linux VPS مؤمّنة وحاويات Docker مع نشر آلي وشهادات تشفير ونسخ احتياطي مجدول يعمل في صمت على مدار الساعة.",
-            deliverable: "بيئة إنتاج صلبة ومراقَبة جاهزة لاستقبال المستخدمين",
-            tags: ["Linux VPS", "Docker", "Coolify CI/CD", "SSL & Backups"]
+            title: "تشغيل النظام وحماية البيانات على مدار الساعة",
+            painSolved: "القلق من بطء الموقع، تعطّل الخدمة وقت الزحمة، أو ضياع بيانات العمل.",
+            desc: "نجهّز خوادم آمنة ومستقرة لاستضافة نظامك مع نسخ احتياطي يومي وتلقائي يحفظ بياناتك دون أي تدخل منك.",
+            deliverable: "تشغيل مستقر وآمن 24 ساعة مع نسخ احتياطي آلي يومي",
+            tags: ["استضافة مستقرة", "نسخ احتياطي يومي", "تشفير وحماية", "متابعة مستمرة"]
           }
         ]
       },
       contact: {
-        badge: "عيادة التشخيص الأولي",
-        title: "صفْ لنا الأعراض… وسنعود إليك بالتشخيص وخطة العلاج",
+        badge: "تواصل معنا",
+        title: "احكِ لنا عن المشكلة… ونقترح عليك الحل المناسب",
         subtitle:
-          "تواصل مباشرة مع فريق عالِج دون وسطاء. شاركنا التحدي الذي يواجه عملك أو الفكرة التي تريد بناءها لنقدّم لك تصوراً هندسياً واضحاً.",
-        channels_title: "قنوات التواصل مع الفريق",
-        channels_desc: "اختر القناة الأسرع لك للوصول المباشر إلى فريق الهندسة في عالِج:",
+          "تواصل مباشرة مع فريق عالِج. أخبرنا باختصار عن المشكلة التي تواجهها في عملك أو الفكرة التي تحلم بها، وسنردّ عليك بخطة واضحة وبسيطة.",
+        channels_title: "طرق التواصل المباشر",
+        channels_desc: "اختر الطريقة الأنسب لك للتحدث مباشرة مع فريقنا:",
         channel_whatsapp_title: "واتساب فريق عالِج",
-        channel_email_title: "البريد الإلكتروني الرسمي",
-        channel_linkedin_title: "LinkedIn • الملف الهندسي",
-        channel_github_title: "GitHub • المستودعات التقنية",
+        channel_email_title: "البريد الإلكتروني",
+        channel_linkedin_title: "صفحة الفريق المهنية",
+        channel_github_title: "معرض الأعمال البرمجية",
         nda_guarantee:
-          "نلتزم بسرية أفكارك وبيانات مؤسستك منذ الرسالة الأولى (NDA) — ولا نشارك تفاصيل أي مشروع دون إذن خطي.",
-        form_title: "بطاقة التشخيص الأولي",
-        form_desc: "أكمل الحقول الأساسية لنجهّز ملفك المبدئي ونرسله مباشرة عبر القناة التي تفضّلها.",
-        name_label: "الاسم أو اسم المؤسسة *",
-        name_placeholder: "مثال: شركة الأفق للتجارة",
-        channel_label: "طريقة الرد المفضلة",
+          "خصوصيتك خط أحمر — أفكارك وتفاصيل عملك تبقى في سرية تامة منذ اللحظة الأولى.",
+        form_title: "أرسل لنا تفاصيل مشروعك",
+        form_desc: "اكتب بياناتك المختصرة وسنجهّز رسالتك لإرسالها مباشرة عبر واتساب أو البريد.",
+        name_label: "اسمك أو اسم مشروعك *",
+        name_placeholder: "مثال: مؤسسة الأفق التجارية",
+        channel_label: "كيف تفضّل أن نردّ عليك؟",
         channel_whatsapp: "واتساب",
         channel_email: "بريد إلكتروني",
-        contact_value_whatsapp_label: "رقم الواتساب للتواصل (اختياري)",
+        contact_value_whatsapp_label: "رقم الواتساب الخاص بك (اختياري)",
         contact_value_whatsapp_placeholder: "+963 9XX XXX XXX",
         contact_value_email_label: "بريدك الإلكتروني (اختياري)",
         contact_value_email_placeholder: "name@company.com",
-        service_label: "طبيعة المسار المطلوب",
+        service_label: "ما الذي تحتاجه تقريباً؟",
         service_options: {
-          saas: "منظومة سحابية متكاملة (SaaS)",
-          mobile: "تطبيق جوال أو ديسكتوب (Flutter)",
-          web: "منصة ويب / لوحة تحكم / API",
-          pos: "نظام نقاط بيع (POS) وطباعة صامتة",
-          cloud: "تهيئة خوادم سحابية واستقرار الإنتاج"
+          saas: "نظام إدارة أونلاين أو مشروع اشتراكات",
+          mobile: "تطبيق هاتف للآيفون والأندرويد",
+          web: "موقع إلكتروني أو لوحة إدارة",
+          pos: "نظام كاشير ونقاط بيع للمحلات والمطاعم",
+          cloud: "تحسين أو حماية نظام موجود حالياً"
         },
-        ref_label: "حالة مشابهة من السجل (اختياري)",
-        ref_placeholder: "اختر حالة مرجعية إن وُجدت...",
-        notes_label: "وصف المشكلة أو الفكرة المطلوبة *",
-        notes_placeholder: "ما المشكلة التي تتكرر في عملك اليوم؟ أو ما النظام الذي ترغب بابتكاره؟",
-        btn_whatsapp: "إرسال التشخيص عبر واتساب",
-        btn_email: "إرسال التشخيص عبر البريد",
-        validation_error: "يرجى كتابة الاسم ووصف مختصر للمشكلة أو المشروع قبل الإرسال.",
-        dispatched_notice: "تم تجهيز بطاقة التشخيص وفتح قناة التواصل المختارة بنجاح.",
-        ref_attached_label: "حالة مرجعية مرفقة:"
+        ref_label: "هل أعجبك حلٌّ مشابه من أعمالنا؟ (اختياري)",
+        ref_placeholder: "اختر مشروعاً مشابهاً إن وُجد...",
+        notes_label: "اشرح لنا المشكلة أو الفكرة ببساطة *",
+        notes_placeholder: "ما أكثر شيء يُتعبك في الشغل اليوم؟ أو ما الفكرة التي تريد بناءها؟",
+        btn_whatsapp: "إرسال عبر واتساب",
+        btn_email: "إرسال عبر البريد الإلكتروني",
+        validation_error: "لطفاً اكتب اسمك ووصفاً مختصراً للمشكلة أو الفكرة قبل الإرسال.",
+        dispatched_notice: "تم تجهيز رسالتك وفتح نافذة التواصل المختارة بنجاح.",
+        ref_attached_label: "المشروع المشابه المختار:"
       },
       footer: {
-        brand_tag: "فريق عالِج الهندسي — تشخيصٌ دقيق وحلول برمجية تُعالج الجذر لا العَرَض",
-        nav_title: "خريطة الموقع",
+        brand_tag: "فريق عالِج — نوجد المشكلة من جذورها ونبتكر لها العلاج الرقمي",
+        nav_title: "روابط سريعة",
         rights: "جميع الحقوق محفوظة © {year} فريق عالِج (aalij.dev).",
-        motto: "نوجد المرض حيث يعتاده الآخرون، ونبتكر له العلاج الرقمي."
+        motto: "تقنية بسيطة ومصممة لتريح عملك."
       }
     },
 
     en: {
-      metaTitle: "aalij.dev | Aalij Studio — Diagnose the Root Problem, Engineer the Cure",
+      metaTitle: "aalij.dev | Aalij Studio — Spot the Problem, Craft the Simple Cure",
       nav: {
-        philosophy: "Methodology",
-        projects: "Case Files",
-        services: "Capabilities",
-        contact: "Start Diagnosis",
-        cta: "Book Diagnosis",
-        themeLight: "Light Theme",
-        themeDark: "Dark Theme"
+        philosophy: "How We Work",
+        projects: "Our Solutions",
+        services: "Services",
+        contact: "Contact Us",
+        cta: "Start a Project",
+        themeLight: "Light Mode",
+        themeDark: "Dark Mode"
       },
       hero: {
-        kicker: "Aalij Engineering Team • aalij.dev",
-        title_line: "We find the hidden flaw in your operations—and engineer its exact digital cure.",
+        kicker: "Aalij Team • aalij.dev",
+        title_line: "We find the root of the problem—and build the solution that makes work effortless.",
         subtitle:
-          "We are a multidisciplinary engineering team. Before writing a single line of code, we inspect where time, accuracy, and revenue leak—diagnosing the root cause to build cloud systems and apps that heal the business, not just patch the symptom.",
-        cta_primary: "Request a System Diagnosis",
-        cta_secondary: "Explore Treated Case Files",
+          "We are a unified product team. Before building anything, we listen to how your day-to-day business runs and pinpoint where time and money leak—then craft an intuitive app or online system that fixes the real issue.",
+        cta_primary: "Tell Us Your Problem",
+        cta_secondary: "See Problems We Solved",
         lens: {
-          header: "Interactive Diagnostic Lens",
-          sub: "Select a recurring business symptom to inspect our diagnosis and cure:",
-          symptom_label: "Surface Symptom",
-          diagnosis_label: "Root Diagnosis",
-          cure_label: "Aalij Digital Cure",
+          header: "How We Solve Everyday Business Headaches",
+          sub: "Pick a daily pain point to see how we uncover the cause and fix it:",
+          symptom_label: "The Daily Problem",
+          diagnosis_label: "What's Really Causing It",
+          cure_label: "Our Solution",
           cases: [
             {
               id: "fragmented",
-              tab: "Branch Drift",
-              symptom: "Each branch runs disconnected spreadsheets; balances clash and discrepancies surface too late.",
-              diagnosis: "The flaw isn't staff discipline—it's the lack of a single tenant-isolated ledger with concurrent locking.",
-              cure: "We engineer a unified multi-tenant SaaS core with strict branch isolation and atomic balance locks.",
-              outcome: "Zero conflicting ledgers across simultaneous desks"
+              tab: "Branch Mix-ups",
+              symptom: "Every branch tracks numbers in separate sheets; totals clash and owners spot mistakes too late.",
+              diagnosis: "Staff aren't the problem—there's simply no single shared system keeping every branch separated and synced.",
+              cure: "We build one secure online system where every branch has its own private space and numbers update live.",
+              outcome: "Accurate, up-to-the-minute numbers across every branch"
             },
             {
               id: "offline",
-              tab: "POS Freeze",
-              symptom: "Internet drops during rush hour, freezing checkout terminals and creating customer queues.",
-              diagnosis: "The checkout depends blindly on live cloud round-trips instead of an intelligent local-first engine.",
-              cure: "We build offline-first POS terminals that bill seamlessly without internet and reconcile safely on reconnect.",
-              outcome: "Uninterrupted checkout throughput regardless of connectivity"
+              tab: "Lost Internet",
+              symptom: "Wi-Fi drops during rush hour, freezing checkout screens and backing up customer lines.",
+              diagnosis: "Older web tools wait on the internet for every single receipt instead of saving sales on the spot.",
+              cure: "We build cashiers that keep selling and printing 100% offline, then sync smoothly when Wi-Fi returns.",
+              outcome: "Zero paused sales even when the connection drops"
             },
             {
               id: "manual",
               tab: "Order Chaos",
-              symptom: "Orders arrive via scattered messages and paper slips, delaying printers and losing delivery locations.",
-              diagnosis: "No unified pipeline connects the customer app, dispatch map, warehouse, and thermal printer.",
-              cure: "We unify mobile apps, dispatch portals, and silent cloud-printing bridges into one zero-friction flow.",
-              outcome: "Faster fulfillment with manual handoffs eliminated"
+              symptom: "Orders arrive via scattered chats and paper notes, delaying kitchen printers and losing delivery pins.",
+              diagnosis: "No clear digital line connects the customer, kitchen or warehouse, printer, and delivery driver.",
+              cure: "We connect customer apps, management screens, and automatic printers into one effortless flow.",
+              outcome: "Faster deliveries and calmer daily operations"
             }
           ]
         },
         manifesto: {
-          quote: "Code is never the goal—it is a precision cure tailored to the root ailment. We spot friction others treat as normal and engineer systems built to last.",
-          tag: "Aalij Engineering Charter"
+          quote:
+            "Great software should lift weight off your shoulders—never add complexity. We find where your business hurts and craft the exact remedy.",
+          tag: "The Aalij Promise"
         },
         pillars: [
-          { value: "10+", label: "Operational systems treated in production" },
-          { value: "360°", label: "One unified team: UX, apps, backend, cloud" },
-          { value: "SaaS", label: "Cloud architecture built for scale & subscriptions" },
-          { value: "NDA", label: "Strict protection of client identity & schemas" }
+          { value: "10+", label: "Real business headaches turned into working systems" },
+          { value: "One Team", label: "With you from first idea through daily support" },
+          { value: "Online", label: "Manage your business from phone or computer anywhere" },
+          { value: "Private", label: "Strict protection for your business secrets" }
         ]
       },
       philosophy: {
-        badge: "Aalij Methodology • From Symptom to Cure",
-        title: "Every operational bottleneck has a visible symptom and a hidden root. We cure the root.",
+        badge: "How We Work With You",
+        title: "No temporary bandages—we fix the root of the problem.",
         subtitle:
-          "Off-the-shelf software forces your team to work around broken workflows. At Aalij, we diagnose how your operation actually runs and craft software that fits seamlessly.",
+          "Ready-made templates force your team to change how they work. At Aalij, we tailor simple, clear software around your real workflow so anyone on your staff can use it right away.",
         stages: [
           {
             number: "01",
-            title: "Spot the Friction Others Normalize",
-            desc: "We shadow your actual workflow to uncover silent bottlenecks draining staff hours, inventory, and margin."
+            title: "We Listen & Spot Hidden Friction",
+            desc: "We look closely at your daily routine to find the quiet bottlenecks wasting your time and profit."
           },
           {
             number: "02",
-            title: "Root-Cause Diagnosis Before Code",
-            desc: "We separate surface symptoms from architectural flaws, locking in a transparent scope and plan upfront."
+            title: "Clear Plan Before Building",
+            desc: "We pinpoint the real cause and agree clearly on features, timeline, and budget before starting."
           },
           {
             number: "03",
-            title: "Iterative Cure & Live Calibration",
-            desc: "We ship working builds in steady milestones so your team tests the cure in real workflows early."
+            title: "Build & Test Together Step by Step",
+            desc: "You test working previews regularly in real scenarios so every button feels natural and useful."
           },
           {
             number: "04",
-            title: "Hardened Launch & Ongoing Care",
-            desc: "We deploy onto resilient cloud infrastructure with automated backups and continuous post-launch support."
+            title: "Smooth Launch & Ongoing Care",
+            desc: "We launch securely online, train your team, and stay by your side as your business grows."
           }
         ],
         comparison: {
-          tag: "Why We Architect Your Cure as a SaaS",
-          title: "Temporary Patches vs. Cloud-Native SaaS Healing",
+          tag: "Why Online Systems (SaaS) Win",
+          title: "Old Single-Computer Software vs. Modern Online Systems",
           subtitle:
-            "Whether you plan to sell subscriptions or unify your own branches, SaaS architecture gives your business immunity and scale that isolated software cannot match.",
-          legacy_title: "Isolated Legacy Software",
+            "Whether you want to run all your branches together or sell subscriptions to other businesses, working online gives you freedom and reliability old tools can't match.",
+          legacy_title: "Traditional Single-Device Tools",
           legacy_items: [
-            "Locked to a single machine—halted whenever hardware fails.",
-            "Fragmented branch records requiring error-prone manual merges.",
-            "Impossible to monetize cleanly through isolated client subscriptions.",
-            "Every update demands manual installs and operational downtime."
+            "Trapped on one computer—if it breaks, work stops.",
+            "Hard to monitor branches or sales when you are away.",
+            "Cannot easily be sold to customers on monthly plans.",
+            "Every update requires manual installation and downtime."
           ],
-          aalij_title: "Aalij SaaS Architecture",
+          aalij_title: "Modern Aalij Online Systems",
           aalij_items: [
-            "Instant, synced access across mobile, desktop, and browser.",
-            "Strict multi-tenant isolation protecting every branch or subscriber.",
-            "Built-in readiness for recurring plans, tiers, and central control.",
-            "One-click cloud updates deployed silently without stopping work."
+            "Check sales and operations live from phone or laptop anywhere.",
+            "Every branch or subscriber has its own private, safe workspace.",
+            "Ready to grow into a subscription-based business if you choose.",
+            "Improvements arrive automatically without stopping daily work."
           ],
-          cta_btn: "Consult Our Team on Your SaaS"
+          cta_btn: "Ask Us About Building Yours"
         }
       },
       projects: {
-        badge: "Treated Case Files • 10 Production Systems",
-        title: "Real Systems Born from Concrete Pains—Delivered as Dependable Cures",
+        badge: "Real Work • 10 Practical Solutions",
+        title: "Real Problems Business Owners Faced—And How We Solved Them",
         subtitle:
-          "Each file documents how our team uncovered the underlying operational bottleneck, diagnosed its root cause, and engineered the lasting solution.",
+          "Each project below shows how our team uncovered the real cause of a client's daily frustration and built a clear solution around it.",
         privacy_banner:
-          "To honor our partners' confidentiality (NDA), commercial names, private live domains, and internal database schemas are intentionally anonymized—preserving only the operational diagnosis, architecture, and outcome.",
+          "To respect our clients' privacy and business secrets, company names, private links, and internal layouts are kept confidential—focusing only on the problem solved and the result.",
+        case_prefix: "Project",
         filters: {
-          all: "All Cases",
+          all: "All",
           mobile: "Mobile Apps",
-          saas: "Web & Cloud SaaS",
-          pos: "POS & Hardware"
+          saas: "Online Systems & Web",
+          pos: "Cashier & POS"
         },
         labels: {
-          symptom: "How We Spotted the Problem (Symptom)",
-          diagnosis: "Root-Cause Diagnosis",
-          cure: "Engineered Cure",
-          impact: "Post-Treatment Impact",
-          capabilities: "Engineering Stack"
+          symptom: "The Problem They Faced",
+          diagnosis: "Where the Real Cause Was",
+          cure: "How We Solved It",
+          impact: "Real-World Result",
+          capabilities: "Key Solution Highlights"
         },
-        privacy_tag: "Client Privacy Protected • NDA",
-        screens_count: "{count} Verified Screens",
-        open_case: "Read Full Case File",
-        request_similar: "Request Similar Cure",
+        privacy_tag: "Client Privacy Protected",
+        screens_count: "{count} Screens",
+        open_case: "Read Full Story",
+        request_similar: "I Need Something Similar",
         modal: {
-          close: "Close Case File",
+          close: "Close",
           prev: "Previous",
           next: "Next",
           slide_info: "Screen {current} of {total}",
-          nda_note: "Abstracted architectural schematic protecting client identity and internal structure.",
-          cta_prompt: "Facing a similar operational bottleneck?",
-          cta_btn: "Request a Diagnosis"
+          nda_note: "Simplified visual diagram protecting the client's real business data.",
+          cta_prompt: "Facing a similar headache in your business?",
+          cta_btn: "Talk to Us for a Solution"
         }
       },
       services: {
-        badge: "Team Capabilities",
-        title: "Four Engineering Tracks Under One Roof",
+        badge: "Our Services",
+        title: "How We Help Your Business Grow",
         subtitle:
-          "No fragmented freelancers or handoff gaps—Aalij unites product analysis, mobile/web engineering, hardware bridges, and cloud DevOps into one cohesive team.",
-        pain_label: "Ailment We Cure:",
-        deliverable_label: "Delivered Cure:",
+          "No juggling disconnected freelancers—our team handles design, mobile apps, online dashboards, and hosting under one roof.",
+        pain_label: "Problem We Solve:",
+        deliverable_label: "What You Receive:",
         items: [
           {
             number: "01",
             icon: "Server",
-            title: "Multi-Tenant SaaS & Cloud Platforms",
-            painSolved: "Disconnected branches, blind spots in reporting, or inability to monetize via subscriptions.",
-            desc: "We architect resilient web platforms and admin portals with strict tenant isolation, granular role permissions, and real-time analytics.",
-            deliverable: "Complete SaaS ecosystem (Dashboard + API + Tenant Isolation)",
-            tags: ["SaaS Multi-Tenant", "Go / Laravel", "React", "PostgreSQL / MySQL"]
+            title: "Online Management & Subscription Platforms",
+            painSolved: "Scattered branches, unclear reports, or wanting to launch a subscription product.",
+            desc: "We build complete online dashboards to manage sales, staff, branches, or paying subscribers from one clear screen.",
+            deliverable: "A complete online platform with separate accounts & permissions",
+            tags: ["Branch Management", "Subscription Plans", "Clear Dashboard", "Live Reports"]
           },
           {
             number: "02",
             icon: "Smartphone",
-            title: "Cross-Platform Mobile & Desktop Apps (Flutter)",
-            painSolved: "Doubled costs maintaining separate native codebases or sluggish interfaces on weak networks.",
-            desc: "We craft responsive iOS, Android, and Windows apps from a unified codebase with native RTL/LTR polish and offline local caching.",
-            deliverable: "Store-ready mobile apps + high-speed desktop terminals",
-            tags: ["Flutter", "iOS & Android", "Desktop", "Offline SQLite", "RTL/LTR"]
+            title: "iPhone, Android & Desktop Apps",
+            painSolved: "Customers struggling to reach you on mobile, or slow clunky interfaces.",
+            desc: "We craft smooth, modern apps tailored for Arabic & English users across iOS, Android, and desktop computers.",
+            deliverable: "Store-ready mobile apps plus fast desktop interfaces",
+            tags: ["iPhone & Android", "Desktop Apps", "Smooth Arabic UI", "Instant Alerts"]
           },
           {
             number: "03",
             icon: "Printer",
-            title: "Offline-First POS & Silent Print Bridges",
-            painSolved: "Checkout bottlenecks, intrusive browser print dialogs, and halted sales when internet drops.",
-            desc: "We build touch-friendly cashier and kitchen systems paired with local background bridges for instant, silent thermal receipt printing.",
-            deliverable: "Zero-downtime offline cashier + silent thermal printing",
-            tags: ["Offline-First POS", "Silent Print Bridge", "ESC/POS", "KDS & Barcode"]
+            title: "Smart Cashiers (POS) & Automatic Printing",
+            painSolved: "Slow checkout queues, annoying print popups, and stopped sales without Wi-Fi.",
+            desc: "Touch-friendly cashier systems for shops and restaurants that print receipts instantly in one tap and keep working offline.",
+            deliverable: "Non-stop offline cashier with instant silent receipt printing",
+            tags: ["Works Offline", "One-Tap Printing", "Barcode Support", "Touchscreen Ready"]
           },
           {
             number: "04",
             icon: "Cloud",
-            title: "Cloud Infrastructure & Production DevOps",
-            painSolved: "Servers crashing under peak load, lost backups, or risky manual deployments.",
-            desc: "We harden Linux VPS nodes, containerize workloads with Docker, automate CI/CD pipelines, and enforce encrypted daily backups.",
-            deliverable: "Hardened 24/7 production environment ready for scale",
-            tags: ["Linux VPS", "Docker", "Coolify CI/CD", "SSL & Backups"]
+            title: "Safe Hosting & Automatic Daily Backups",
+            painSolved: "Worrying about slowdowns during peak hours or losing important business records.",
+            desc: "We set up reliable online hosting with encryption and automatic daily backups so your data stays safe around the clock.",
+            deliverable: "Dependable 24/7 online operation with automated backups",
+            tags: ["Reliable Hosting", "Daily Backups", "Data Security", "Ongoing Care"]
           }
         ]
       },
       contact: {
-        badge: "Initial Diagnosis Desk",
-        title: "Describe the Symptoms—We'll Return with a Diagnosis & Cure Plan",
+        badge: "Contact Us",
+        title: "Tell Us What's Slowing You Down—We'll Propose the Right Fix",
         subtitle:
-          "Connect directly with the Aalij engineering team. Share your operational bottleneck or product vision, and we will respond with a clear architectural roadmap.",
-        channels_title: "Direct Team Channels",
-        channels_desc: "Reach our engineering team through your preferred channel:",
+          "Reach the Aalij team directly. Share the daily problem you want solved or the app you want to build, and we'll reply with a clear plan.",
+        channels_title: "Direct Contact Channels",
+        channels_desc: "Choose the easiest way to reach our team directly:",
         channel_whatsapp_title: "Aalij Team WhatsApp",
-        channel_email_title: "Official Studio Email",
-        channel_linkedin_title: "LinkedIn • Engineering Profile",
-        channel_github_title: "GitHub • Technical Repositories",
+        channel_email_title: "Email Address",
+        channel_linkedin_title: "Professional Profile",
+        channel_github_title: "Code Portfolio",
         nda_guarantee:
-          "Your business concepts and operational details stay strictly confidential (NDA) from the very first message.",
-        form_title: "Initial Diagnosis Card",
-        form_desc: "Complete the required fields to generate and send a structured brief to our team.",
-        name_label: "Your Name or Organization *",
+          "Your ideas and business data stay strictly confidential from the very first message.",
+        form_title: "Send Your Project Details",
+        form_desc: "Fill in a few quick details and send your message straight via WhatsApp or Email.",
+        name_label: "Your Name or Business *",
         name_placeholder: "e.g., Horizon Trading Co.",
-        channel_label: "Preferred Reply Channel",
+        channel_label: "Preferred Reply Method",
         channel_whatsapp: "WhatsApp",
         channel_email: "Email",
         contact_value_whatsapp_label: "Your WhatsApp Number (Optional)",
         contact_value_whatsapp_placeholder: "+963 9XX XXX XXX",
         contact_value_email_label: "Your Email Address (Optional)",
         contact_value_email_placeholder: "name@company.com",
-        service_label: "Primary Cure Track",
+        service_label: "What Do You Need?",
         service_options: {
-          saas: "Custom Cloud SaaS Platform",
-          mobile: "Mobile / Desktop App (Flutter)",
-          web: "Web Platform / Admin Portal / API",
-          pos: "Offline POS & Silent Printing",
-          cloud: "Cloud Infrastructure & DevOps"
+          saas: "Online Management or Subscription System",
+          mobile: "iPhone & Android Mobile App",
+          web: "Website or Management Dashboard",
+          pos: "Shop / Restaurant Cashier (POS) & Printing",
+          cloud: "Improve or Secure an Existing System"
         },
-        ref_label: "Similar Case from Our Record (Optional)",
-        ref_placeholder: "Select a reference case if applicable...",
-        notes_label: "Describe the Problem or Vision *",
-        notes_placeholder: "What friction keeps recurring in your workflow, or what system do you need built?",
-        btn_whatsapp: "Send Brief via WhatsApp",
-        btn_email: "Send Brief via Email",
-        validation_error: "Please enter your name/organization and a brief description before sending.",
-        dispatched_notice: "Your diagnosis brief has been prepared and opened in your selected channel.",
-        ref_attached_label: "Attached reference case:"
+        ref_label: "Similar Project from Our Work (Optional)",
+        ref_placeholder: "Select a similar example if helpful...",
+        notes_label: "Briefly Describe the Problem or Idea *",
+        notes_placeholder: "What frustrates your workflow today, or what would you like us to build?",
+        btn_whatsapp: "Send via WhatsApp",
+        btn_email: "Send via Email",
+        validation_error: "Please enter your name and a short description before sending.",
+        dispatched_notice: "Your message is ready and opened in your chosen app.",
+        ref_attached_label: "Selected similar project:"
       },
       footer: {
-        brand_tag: "Aalij Studio — Precision systems diagnosis and digital cures that heal the root cause",
-        nav_title: "Navigation",
-        rights: "All rights reserved © {year} Aalij Engineering Team (aalij.dev).",
-        motto: "We find the ailment others normalize, and engineer its lasting cure."
+        brand_tag: "Aalij Team — Finding the root problem and building software that makes work easier",
+        nav_title: "Quick Links",
+        rights: "All rights reserved © {year} Aalij Team (aalij.dev).",
+        motto: "Simple, reliable software designed around real work."
       }
     }
   },
@@ -515,34 +519,35 @@ export const BRAND_DATA = {
       visualType: "logistics",
       isPrivateClient: true,
       sector: {
-        ar: "اللوجستيات والتوصيل",
-        en: "Logistics & Delivery"
+        ar: "خدمات التوصيل والطلبات",
+        en: "Delivery & Local Orders"
       },
       title: {
-        ar: "منظومة توصيل وطلبات متعددة المتاجر",
-        en: "Multi-Merchant Delivery & Dispatch Ecosystem"
+        ar: "منظومة توصيل وطلبات تربط المتاجر والزبائن والسائقين",
+        en: "Delivery Ecosystem Connecting Shops, Buyers & Drivers"
       },
       scopeTag: {
-        ar: "تطبيق عملاء + تطبيق سائقين + لوحة توزيع مركزية",
-        en: "Customer App + Courier App + Central Dispatch"
+        ar: "تطبيق للزبائن + تطبيق للسائقين + لوحة إدارة للمتاجر",
+        en: "Customer App + Driver App + Merchant Control"
       },
       symptom: {
-        ar: "تأخير متكرر في وصول الطلبات وشكاوى مستمرة من ضياع عناوين الزبائن وتقدير أجور التوصيل عشوائياً.",
-        en: "Frequent late deliveries, lost customer addresses, and inconsistent manual delivery fee quotes."
+        ar: "تأخير متكرر في وصول الطلبات وشكاوى من ضياع عناوين الزبائن واختلاف أجور التوصيل من سائق لآخر.",
+        en: "Late orders, lost customer addresses, and inconsistent delivery fees quoted by hand."
       },
       diagnosis: {
-        ar: "تشتّت الاتصال بين المتجر والعميل والسائق عبر رسائل هاتفية غير موثّقة، مع غياب تسعير جغرافي موحّد.",
-        en: "Fragmented phone/chat handoffs between merchants, clients, and couriers with zero distance-based pricing rules."
+        ar: "كان التواصل يتم باتصالات ورسائل متفرقة دون خريطة دقيقة أو نظام يحسب المسافة ويوصل الطلب لأقرب سائق.",
+        en: "Merchants, buyers, and drivers relied on messy phone calls with no shared map or distance pricing."
       },
       cure: {
-        ar: "بنينا 3 تطبيقات مترابطة بنواة برمجية موحّدة (تطبيق عملاء لنظامي الهاتف + تطبيق سائقين) مدعومة بتحديد المواقع على الخريطة وتسعير تلقائي حسب المسافة.",
-        en: "Engineered linked customer and courier mobile apps sharing a unified core module, interactive map pinning, and automated distance-based fee calculation."
+        ar: "صمّمنا تطبيقاً سهلاً للزبائن لتحديد مواقعهم على الخريطة، وتطبيقاً للسائقين يستقبل الطلبات فوراً ويحسب أجرة التوصيل بدقة.",
+        en: "Built an easy customer app with map pinning linked to a driver app that dispatches orders and calculates fair distance fees."
       },
       impact: {
-        ar: "تحوّل استقبال الطلبات وتوجيه السائقين إلى دورة رقمية متزامنة لحظياً من لحظة الطلب حتى التسليم.",
-        en: "Unified ordering and courier dispatch into one live-tracked pipeline from checkout to doorstep delivery."
+        ar: "أصبح كل طلب واضحاً من لحظة إرساله وحتى وصوله للباب مع تقليص الأخطاء والتأخير بشكل كبير.",
+        en: "Every order flows smoothly from checkout to doorstep with clear live tracking and fewer delays."
       },
-      capabilities: ["Flutter", "iOS & Android", "Maps & Geolocation", "Real-Time Push", "REST API"],
+      capabilities: ["تطبيق آيفون وأندرويد", "تطبيق للسائقين", "تحديد الموقع على الخريطة", "إشعارات فورية", "حساب أجرة التوصيل تلقائياً"],
+      capabilitiesEn: ["iOS & Android App", "Driver App", "Live Map Pinning", "Instant Alerts", "Auto Delivery Pricing"],
       screenshots: []
     },
     {
@@ -557,30 +562,31 @@ export const BRAND_DATA = {
         en: "Print & Stationery Centers"
       },
       title: {
-        ar: "منظومة إدارة مراكز الطباعة والطباعة الصامتة",
-        en: "Print Workshop ERP & Silent Cloud Printing"
+        ar: "نظام إدارة مراكز الطباعة والطباعة الفورية بدون نقرات",
+        en: "Print Shop Management & One-Click Instant Printing"
       },
       scopeTag: {
-        ar: "نظام ERP سحابي + جسر طباعة صامت بالعتاد",
-        en: "Cloud ERP + Local Silent Print Bridge"
+        ar: "كاشير سريع + إدارة المخزون والورق + طباعة تلقائية فورية",
+        en: "Fast Cashier + Stock Control + Silent Auto Printing"
       },
       symptom: {
-        ar: "ازدحام حاد عند الكاشير أوقات الذروة، وتسرّب في حسابات الورق والأحبار ونسب المؤلفين ومحافظ العملاء.",
-        en: "Severe counter bottlenecks during peak hours alongside untracked paper/ink waste and royalty accounting errors."
+        ar: "طوابير انتظار طويلة أمام الكاشير وقت الازدحام، وصعوبة ضبط استهلاك الورق والأحبار ومحافظ العملاء وحسابات الأساتذة.",
+        en: "Long lines at the counter during rush hours, plus lost track of paper/ink stock, student wallets, and royalties."
       },
       diagnosis: {
-        ar: "السبب الحقيقي كان نافذة الطباعة اليدوية في المتصفح التي تجبر الموظف على 4 نقرات لكل فاتورة، مع فصل تام بين المخزون وورشة الطباعة.",
-        en: "Browser print dialogs forced 4 manual clicks per order while inventory, wallets, and print workshop queues operated in silos."
+        ar: "كان الموظف يضطر لتأكيد نافذة الطباعة يدوياً 4 مرات لكل فاتورة، بينما كانت حسابات المستودع منفصلة تماماً عن الصندوق.",
+        en: "Staff clicked through manual print popups for every receipt while inventory and print rooms weren't connected."
       },
       cure: {
-        ar: "طوّرنا منظومة ERP مترابطة مع جسر محلي خفيف يستقبل أوامر السحابة ويوجهها مباشرة إلى الطابعات بصمت تام ودون أي نافذة حوار.",
-        en: "Built an integrated modular ERP paired with a local print daemon that routes cloud orders directly to physical printers with zero manual prompts."
+        ar: "ربطنا نظام المحاسبة والمستودع بأداة ذكية ترسل الفواتير وأوامر الطباعة مباشرة إلى الطابعات بصمت تام فور إتمام البيع.",
+        en: "Connected sales, wallets, and stock directly to printers so receipts and print jobs fire automatically without popups."
       },
       impact: {
-        ar: "اختفاء نوافذ الطباعة اليدوية بالكامل، وتسريع خدمة الزبائن وضبط جرد المواد والحسابات في سجل تدقيق دقيق.",
-        en: "Eliminated print dialog delays, accelerated front-counter checkout, and automated material consumption and ledger audits."
+        ar: "انتهى التأخير أمام الكاشير تماماً، وأصبحت حسابات الورق والأرباح ومستحقات الموردين مضبوطة تلقائياً.",
+        en: "Counter queues disappeared and paper stock, wallets, and earnings stay balanced automatically."
       },
-      capabilities: ["Laravel & Livewire", "Python Print Bridge", "Linux CUPS", "MySQL", "POS & Inventory"],
+      capabilities: ["طباعة فورية تلقائية", "محافظ واشتراكات", "جرد الورق والأحبار", "كاشير بالباركود", "حساب النسب تلقائياً"],
+      capabilitiesEn: ["Zero-Click Printing", "Customer Wallets", "Paper & Ink Stock", "Barcode Cashier", "Auto Royalty Split"],
       screenshots: []
     },
     {
@@ -591,34 +597,35 @@ export const BRAND_DATA = {
       visualType: "fintech-shield",
       isPrivateClient: true,
       sector: {
-        ar: "التقنية المالية والتحويلات",
-        en: "FinTech & Currency Exchange"
+        ar: "الخدمات المالية والتحويلات",
+        en: "Money Exchange & Transfers"
       },
       title: {
-        ar: "منصة وساطة وصرافة رقمية عالية الأمان",
-        en: "High-Security Digital Exchange & Remittance Platform"
+        ar: "تطبيق تحويلات وصرافة آمن وسريع بإرفاق فوري للإيصالات",
+        en: "Secure Currency Exchange App with Instant Receipt Capture"
       },
       scopeTag: {
-        ar: "تطبيق عملاء + لوحة إدارة فورية + نواة API محصّنة",
-        en: "Mobile App + Real-Time Admin Portal + Hardened API"
+        ar: "تطبيق عملاء محمي + شاشة موظفين بتحديث لحظي للأسعار",
+        en: "Protected Customer App + Live Staff Rate Board"
       },
       symptom: {
-        ar: "تردّد العملاء في إرسال طلبات التحويل بسبب تعقيد رفع الإيصالات يدوياً، وتخوّف الإدارة من تأخر تحديث الأسعار.",
-        en: "Clients struggled with multi-step receipt uploads while staff risked quoting stale rates during volatile market swings."
+        ar: "تذمّر العملاء من كثرة خطوات إرسال صورة إيصال الدفع، وتأخر وصول تحديثات أسعار الصرف بين الموظف والزبون.",
+        en: "Customers got frustrated uploading payment receipts step-by-step while exchange rates changed mid-order."
       },
       diagnosis: {
-        ar: "ثقل مسار إرفاق إيصالات الدفع، وغياب قناة تحديث لحظية بين لوحة الموظفين وتطبيق العميل مع حاجة لتحصين المعاملات.",
-        en: "Friction-heavy file pickers, non-live rate propagation, and insufficient request integrity checks on mobile endpoints."
+        ar: "إرسال الإيصال كان يتطلب حفظه والبحث عنه في الهاتف، كما أن الأسعار لم تكن تتجدد تلقائياً أمام الجميع في نفس الثانية.",
+        en: "Manual file selection slowed users down and rate updates lacked instant synchronization and strong verification."
       },
       cure: {
-        ar: "بنَينا منظومة ثلاثية تلتقط الإيصالات تلقائياً عبر مشاركة النظام، وتحدّث الأسعار لحظياً أمام الموظفين ضمن طبقات تحقق وتشفير مشددة.",
-        en: "Engineered a 3-tier platform with instant OS share-intent receipt capture, real-time WebSocket rate feeds, and hardened transaction verification."
+        ar: "أضفنا ميزة التقاط الإيصال بضغطة مشاركة واحدة من الهاتف، مع تحديث فوري للأسعار وحماية عالية لكل معاملة مالية.",
+        en: "Added one-tap receipt sharing straight from the phone, instant live rate updates, and strict transaction protection."
       },
       impact: {
-        ar: "تقليص خطوات إنشاء الطلب وإرفاق الإيصال إلى ثوانٍ، مع موثوقية أمنية عالية وحسابات متطابقة لحظياً.",
-        en: "Cut order submission down to seconds while guaranteeing real-time rate sync and banking-grade transaction integrity."
+        ar: "تقلّص وقت إرسال الطلب إلى ثوانٍ معدودة، مع طمأنينة تامة للعملاء والإدارة على دقة وأمان كل تحويل.",
+        en: "Order submission dropped to seconds while giving clients and staff complete confidence in every transfer."
       },
-      capabilities: ["Flutter", "React Portal", "Laravel API", "Real-Time Events", "Biometric Security"],
+      capabilities: ["التقاط الإيصال بضغطة واحدة", "تحديث لحظي للأسعار", "حماية عالية للمعاملات", "دخول بالبصمة", "متابعة حالة الطلب"],
+      capabilitiesEn: ["One-Tap Receipt Share", "Live Rate Updates", "High Security", "Biometric Login", "Live Order Status"],
       screenshots: []
     },
     {
@@ -629,34 +636,35 @@ export const BRAND_DATA = {
       visualType: "offline-sync",
       isPrivateClient: true,
       sector: {
-        ar: "الضيافة والبيع بالتجزئة",
-        en: "Hospitality & Retail"
+        ar: "محلات الضيافة والمشروبات",
+        en: "Cafes, Desserts & Retail"
       },
       title: {
-        ar: "نظام نقاط بيع يعمل دون إنترنت لقطاع الضيافة",
-        en: "Zero-Downtime Offline-First Hospitality POS"
+        ar: "نظام كاشير يواصل العمل والبيع حتى عند انقطاع الإنترنت",
+        en: "Reliable Shop Cashier That Never Stops Without Internet"
       },
       scopeTag: {
-        ar: "كاشير لمسي يعمل محلياً 100% + مزامنة سحابية ذكية",
-        en: "100% Local Touchscreen POS + Conflict-Aware Sync"
+        ar: "كاشير باللمس يعمل بدون نت + مزامنة تلقائية مع الإدارة",
+        en: "Touchscreen Offline Cashier + Auto Cloud Sync"
       },
       symptom: {
-        ar: "توقّف البيع والفوترة تماماً عند أي تذبذب في شبكة الإنترنت، وصعوبة استخدام الواجهات التقليدية على شاشات اللمس.",
-        en: "Sales ground to a halt during internet dropouts while cluttered desktop UIs slowed touchscreen cashiers."
+        ar: "تعطّل البيع وتوقف إصدار الفواتير في المحلات كلما ضعف الإنترنت أو انقطعت الكهرباء عن الراوتر.",
+        en: "Shops couldn't ring up sales or print receipts whenever internet signal dropped."
       },
       diagnosis: {
-        ar: "اعتماد الأنظمة السابقة على السحابة كشرط لتسجيل كل فاتورة، دون محرك تخزين محلي يدير الحالة الصامتة.",
-        en: "Prior tools blocked every receipt on a live server response instead of maintaining an authoritative local database."
+        ar: "النظام القديم كان يرفض حفظ الفاتورة إلا إذا اتصل بالسحابة أولاً، رغم أن البيع على الصندوق يجب أن يبقى محلياً وسريعاً.",
+        en: "Previous software blocked checkout unless online, instead of storing bills locally first."
       },
       cure: {
-        ar: "ابتكرنا كاشير عربي لمسي بقاعدة بيانات محلية مدمجة تعمل دون إنترنت بالكامل، مع محرك مزامنة يعالج التعارضات آلياً في الخلفية.",
-        en: "Designed a clean Arabic touch POS backed by an embedded local SQL engine and an automatic conflict-resolving background sync worker."
+        ar: "صمّمنا واجهة كاشير عربية مريحة للمس تحفظ كل فواتيرك محلياً بسرعة فائقة، ثم ترفعها أونلاين تلقائياً فور عودة الشبكة.",
+        en: "Built an intuitive Arabic touch cashier that saves every sale locally first and syncs everything cleanly once internet returns."
       },
       impact: {
-        ar: "استمرارية بيع صفرية التوقف في ساعات الذروة مع تطابق كامل للمبيعات على السحابة فور عودة الاتصال.",
-        en: "Delivered uninterrupted peak-hour checkout throughput with clean cloud reconciliation whenever connectivity returns."
+        ar: "بيع مستمر بدون أي توقف في أوقات الذروة مع تطابق كامل لحسابات اليوم في لوحة صاحب المحل.",
+        en: "Uninterrupted rush-hour sales with accurate end-of-day totals synced for the shop owner."
       },
-      capabilities: ["Flutter 3.8+", "BLoC Architecture", "Drift SQLite", "Offline Sync Engine", "Thermal POS"],
+      capabilities: ["يعمل 100% بدون إنترنت", "مزامنة تلقائية ذكية", "واجهة لمس سريعة", "دعم التقويم الهجري والميلادي", "طباعة حرارية"],
+      capabilitiesEn: ["100% Works Offline", "Smart Auto Sync", "Fast Touch UI", "Hijri & Gregorian", "Receipt Printing"],
       screenshots: []
     },
     {
@@ -667,34 +675,35 @@ export const BRAND_DATA = {
       visualType: "multi-tenant",
       isPrivateClient: true,
       sector: {
-        ar: "الخدمات المالية والمحاسبية",
-        en: "Financial Services & Ledgers"
+        ar: "مكاتب الصرافة والحسابات",
+        en: "Exchange Desks & Ledgers"
       },
       title: {
-        ar: "منصة سحابية متعددة المكاتب لإدارة الصرافة والذمم",
-        en: "Multi-Tenant SaaS for Financial Desks & Debt Ledgers"
+        ar: "منصة أونلاين لإدارة عدة مكاتب صرافة وديون بحسابات معزولة",
+        en: "Online Platform Managing Multiple Independent Exchange Offices"
       },
       scopeTag: {
-        ar: "منصة SaaS متعددة المستأجرين بعزل تام للبيانات",
-        en: "Multi-Tenant Financial SaaS with Atomic Locking"
+        ar: "حساب مستقل لكل مكتب + حماية من تضارب الأرصدة",
+        en: "Private Workspace per Office + Conflict-Free Balances"
       },
       symptom: {
-        ar: "مخاطر تضارب الأرصدة عند تسجيل حوالتين في اللحظة نفسها، وصعوبة تشغيل عدة مكاتب مستقلة داخل منصة واحدة.",
-        en: "Balance discrepancies under simultaneous ledger entries and risk of cross-office data overlap in shared deployments."
+        ar: "خوف أصحاب المكاتب من اختلاط بياناتهم أو حدوث خطأ في الرصيد إذا أدخل موظفان عمليتين في اللحظة نفسها.",
+        en: "Offices worried about mixed data across desks or wrong balances when two clerks entered transfers simultaneously."
       },
       diagnosis: {
-        ar: "غياب آليات القفل الذري للعمليات المتزامنة (Race Conditions) وافتقار البنية لعزلٍ حقيقي لكل مكتب على مستوى قاعدة البيانات.",
-        en: "Missing concurrency locks on balance mutations and lack of strict tenant-level isolation at the data layer."
+        ar: "النظام لم يكن يفصل حسابات كل مكتب بوضوح، ولم يكن ينظّم الدور عند تزامن حركتين على نفس الرصيد.",
+        en: "Desks lacked strict workspace isolation and simultaneous entries risked overwriting each other."
       },
       cure: {
-        ar: "طوّرنا خلفية متزامنة بلغة Go مع عزلٍ كامل لبيانات كل مكتب في PostgreSQL وقفل فوري عبر Redis لحماية كل قيد محاسبي.",
-        en: "Engineered a concurrent Go backend enforcing strict PostgreSQL tenant isolation paired with Redis distributed locks for ACID ledger safety."
+        ar: "أنشأنا منصة سريعة تعزل كل مكتب في مساحة خاصة به لا يراها غيره، وتمنع حساب أي عمليتين متزامنتين بشكل خاطئ.",
+        en: "Built a fast online system giving every office its own isolated workspace while locking balances against simultaneous conflicts."
       },
       impact: {
-        ar: "دقة محاسبية صارمة تمنع الأخطاء المزدوجة وتتيح توسّع المنصة لعشرات المكاتب المستقلة بثقة.",
-        en: "Guaranteed rock-solid ledger accuracy across concurrent transactions, enabling safe scaling across independent offices."
+        ar: "إدارة مطمئنة للعملات والديون اليومية مع إمكانية تشغيل عشرات المكاتب في منصة واحدة بأمان تام.",
+        en: "Accurate daily currency and debt tracking that safely scales across dozens of separate offices."
       },
-      capabilities: ["Go (Golang)", "React & Vite", "PostgreSQL", "Redis Locking", "Docker"],
+      capabilities: ["عزل تام لكل مكتب", "دقة حسابية فائقة", "إدارة الديون والعملات", "صلاحيات مخصصة للموظفين", "سريع تحت الضغط"],
+      capabilitiesEn: ["Isolated Per Office", "Strict Ledger Accuracy", "Multi-Currency & Debts", "Staff Permissions", "High Speed"],
       screenshots: []
     },
     {
@@ -705,34 +714,35 @@ export const BRAND_DATA = {
       visualType: "nutrition-hub",
       isPrivateClient: true,
       sector: {
-        ar: "الصحة والتغذية والاشتراكات",
-        en: "Health, Wellness & Subscriptions"
+        ar: "الأكل الصحي والاشتراكات",
+        en: "Healthy Meals & Wellness"
       },
       title: {
-        ar: "منصة تغذية ذكية واشتراكات وجبات صحية",
-        en: "Smart Nutrition & Healthy Meal Subscription Platform"
+        ar: "تطبيق متكامل للوجبات الصحية والاشتراكات والمتابعة مع الأخصائيين",
+        en: "Healthy Meal Subscriptions, Nutritionists & Daily Challenges App"
       },
       scopeTag: {
-        ar: "تطبيق اشتراكات + متابعة أخصائيين + تحديات تفاعلية",
-        en: "Subscription App + Specialist Portal + AI Guidance"
+        ar: "طلب وجبات + استشارة أخصائيين + تحديات ونقاط مكافأة",
+        en: "Meal Ordering + Nutritionists + Rewards & Challenges"
       },
       symptom: {
-        ar: "انقطاع التزام المشتركين بعد الأسبوع الأول بسبب تشتّتهم بين تطبيق طلب طعام وملف حمية منفصل ومحادثات متفرقة.",
-        en: "High subscriber churn as users bounced between meal delivery apps, static diet PDFs, and scattered chat threads."
+        ar: "ملل المشتركين وتوقّفهم عن نظامهم الصحي سريعاً بسبب تنقلهم بين تطبيق طعام وملفات حمية ومحادثات متفرقة.",
+        en: "Subscribers lost motivation quickly while juggling separate food apps, static diet sheets, and chats."
       },
       diagnosis: {
-        ar: "التجربة كانت مجزّأة بلا حلقة تحفيز ومتابعة تربط الوجبة اليومية بالهدف الصحي والمكافأة الفورية.",
-        en: "Disconnected user journeys lacked an integrated loop connecting daily meals, specialist guidance, and habit rewards."
+        ar: "كان ينقص التجربة مكان واحد يربط الوجبة اليومية بنصيحة أخصائي التغذية ويحفّز المشترك على الاستمرار.",
+        en: "The experience lacked one hub connecting daily healthy meals with expert guidance and fun habit rewards."
       },
       cure: {
-        ar: "وحّدنا التجربة في تطبيقٍ واحد يجمع طلب الوجبات، الطهاة، أخصائيي التغذية، المحفظة، التحديات الذكية، ومساعدة التغذية بالذكاء الاصطناعي.",
-        en: "Unified healthy meal ordering, chef & nutritionist discovery, digital wallets, interactive challenges, and AI nutrition tools in one app."
+        ar: "جمعنا طلب الوجبات الصحية، التواصل مع الطهاة والأخصائيين، المحفظة الرقمية، والتحديات اليومية في تطبيق واحد ممتع.",
+        en: "Brought healthy meal plans, chefs, nutritionists, digital wallets, and motivational challenges together in one app."
       },
       impact: {
-        ar: "رفع معدل استمرارية العملاء عبر التحديات اليومية وتسهيل إدارة الاشتراكات الصحية من نقطة واحدة.",
-        en: "Boosted customer retention through gamified wellness challenges and seamless subscription management."
+        ar: "ارتفاع التزام العملاء بالاشتراكات الأسبوعية والشهرية بفضل سهولة الطلب وروح التحدي والمكافآت.",
+        en: "Higher subscriber retention driven by effortless meal ordering and engaging daily rewards."
       },
-      capabilities: ["Flutter", "AI Assistance", "Firebase", "Digital Wallet", "Order Tracking"],
+      capabilities: ["اشتراكات وجبات مرنة", "محفظة إلكترونية", "تحديات ومكافآت", "تواصل مع الأخصائيين", "تتبّع مباشر للطلب"],
+      capabilitiesEn: ["Flexible Meal Plans", "Digital Wallet", "Daily Challenges", "Nutritionist Access", "Live Order Tracking"],
       screenshots: []
     },
     {
@@ -743,54 +753,55 @@ export const BRAND_DATA = {
       visualType: "screenshots",
       isPrivateClient: false,
       sector: {
-        ar: "مراكز الفحص الفني للسيارات",
-        en: "Automotive Inspection Centers"
+        ar: "مراكز فحص السيارات",
+        en: "Car Inspection Centers"
       },
       title: {
-        ar: "منصة الفحص الفني الرقمي للمركبات وإصدار التقارير",
-        en: "Digital Vehicle Inspection SaaS & Certified PDF Reports"
+        ar: "منصة الفحص الذكي للسيارات وإصدار التقرير الفني المعتمد فوراً",
+        en: "Smart Vehicle Inspection & Instant Certified PDF Reports"
       },
       scopeTag: {
-        ar: "منصة ويب SaaS + تطبيق فاحصين + توليد تقارير PDF",
-        en: "SaaS Web Platform + Inspector App + Certified PDF"
+        ar: "فحص تفاعلي لهيكل السيارة + عداد قوة المحرك + تقارير PDF",
+        en: "Interactive Body Diagram + Dyno Gauge + Instant PDF"
       },
       symptom: {
-        ar: "اعتماد مراكز الفحص على استمارات ورقية بطيئة وأخطاء في توثيق صدمات الهيكل ونتائج قوة المحرك قبل تسليم التقرير.",
-        en: "Inspection centers relied on slow paper checklists with inconsistent body damage notes and delayed final reports."
+        ar: "بطء فحص السيارات بالورق والقلم، وصعوبة شرح حالة الطلاء والهيكل للمشتري بشكل واضح وموثوق.",
+        en: "Slow paper inspection sheets made it hard to clearly document body paint conditions and engine power for buyers."
       },
       diagnosis: {
-        ar: "غياب أداة بصرية تفاعلية لتعليم أجزاء السيارة ميدانياً، وتكرار إعادة كتابة أكثر من 126 بنداً في كل مركبة.",
-        en: "Lack of an interactive visual body diagram and repetitive manual entry across 126+ vehicle inspection checkpoints."
+        ar: "كتابة أكثر من 126 بند فحص يدوياً ثم إعادة تنسيقها للطباعة كانت تستغرق وقتاً طويلاً وتكثر فيها الأخطاء.",
+        en: "Filling out 126+ checkpoints on paper and retyping them for printing wasted hours and caused mistakes."
       },
       cure: {
-        ar: "ابتكرنا منصة فحص متكاملة تضم مخطط هيكل تفاعلي للسمكرة والدهان، عداد فحص قوة المحرك (Dyno)، محرر قوالب مرن، وتصدير PDF فوري.",
-        en: "Engineered a complete inspection SaaS with an interactive exterior body/paint diagram, live Dyno horsepower gauge, dynamic template builder, and instant PDF export."
+        ar: "صمّمنا منصة يلمس فيها الفاحص أجزاء السيارة على رسم تفاعلي، ويسجل قوة المحرك، ليصدر التقرير النهائي منسقاً بضغطة زر.",
+        en: "Created a digital inspection system with a clickable car diagram, engine power meter, custom templates, and one-click PDF reports."
       },
       impact: {
-        ar: "تحويل الفحص الكامل من الأوراق إلى مسار رقمي منظم بأرشفة سحابية وتقرير فني موثّق خلال دقائق.",
-        en: "Transformed paper inspections into a structured 126+ checkpoint digital workflow delivering print-ready certificates in minutes."
+        ar: "اختصار وقت الفحص وإصدار التقرير إلى دقائق، مع أرشيف محفوظ يمكن الرجوع إليه في أي وقت.",
+        en: "Cut inspection and reporting time down to minutes with a searchable digital archive."
       },
-      capabilities: ["Go (Golang)", "React PWA", "Flutter", "Dynamic PDF Engine", "Interactive SVG"],
+      capabilities: ["رسم تفاعلي لهيكل السيارة", "قياس قوة المحرك", "قوالب فحص مخصصة", "تقرير PDF جاهز فوراً", "أرشيف محفوظ"],
+      capabilitiesEn: ["Clickable Body Diagram", "Engine Power Meter", "Custom Templates", "Instant PDF Report", "Saved Archive"],
       screenshots: [
         {
           src: "/images/projects/car-inspection/body_inspection.png",
           caption: {
-            ar: "مخطط فحص الهيكل الخارجي والدهان التفاعلي لتوثيق حالة كل جزء من المركبة بدقة",
-            en: "Interactive exterior body & paint inspection diagram for pinpointing every vehicle panel"
+            ar: "رسم تفاعلي لهيكل السيارة يحدد فيه الفاحص حالة كل قطعة بضغطة واحدة",
+            en: "Interactive vehicle body diagram to mark each panel's paint and condition in one tap"
           }
         },
         {
           src: "/images/projects/car-inspection/dyno_inspection.png",
           caption: {
-            ar: "وحدة قياس قوة المحرك (Dyno Test) مع مقارنة القوة المقاسة بقوة المصنع الأصلية",
-            en: "Dyno engine horsepower module comparing measured output against factory baseline"
+            ar: "شاشة قياس قوة المحرك ومقارنتها بقوة السيارة الأصلية من المصنع",
+            en: "Engine horsepower testing screen comparing measured output vs factory spec"
           }
         },
         {
           src: "/images/projects/car-inspection/templates_builder.png",
           caption: {
-            ar: "محرر القوالب الديناميكي لتخصيص باقات الفحص والبنود والخيارات المتعددة بمرونة تامة",
-            en: "Dynamic inspection template builder for configuring custom packages and checkpoints"
+            ar: "أداة مرنة لترتيب باقات الفحص وتخصيص البنود حسب حاجة كل مركز",
+            en: "Flexible builder to customize inspection packages and checkpoints"
           }
         }
       ]
@@ -803,34 +814,35 @@ export const BRAND_DATA = {
       visualType: "commerce-rtl",
       isPrivateClient: true,
       sector: {
-        ar: "التجارة الإلكترونية والتجزئة",
-        en: "E-Commerce & Retail"
+        ar: "المتاجر الإلكترونية والأزياء",
+        en: "Online Shopping & Fashion"
       },
       title: {
-        ar: "تطبيق تجارة إلكترونية عربي عالي الأداء",
-        en: "Arabic-First High-Speed Mobile Commerce App"
+        ar: "تطبيق متجر إلكتروني عربي سريع وأنيق للتسوّق من الهاتف",
+        en: "Fast, Modern Arabic Shopping App Built for Mobile Buyers"
       },
       scopeTag: {
-        ar: "تطبيق تسوّق حديث بـ Flutter ومعمارية نظيفة",
-        en: "Modern Flutter Storefront • Clean Architecture"
+        ar: "تطبيق تسوّق خفيف + عرض صور سريع + تجربة عربية متكاملة",
+        en: "Smooth Storefront App + Fast Photo Browsing + Arabic Native"
       },
       symptom: {
-        ar: "تسرّب المتسوقين من واجهات الويب البطيئة على الجوال وارتباك اتجاه العناصر عند تعريب قوالب أجنبية جاهزة.",
-        en: "Shopper drop-off on sluggish mobile web views and broken visual alignment from poorly localized foreign templates."
+        ar: "خروج الزبائن من المتجر بسرعة بسبب ثقل التصفح على الهاتف أو تشوّه شكل القوالب الأجنبية عند تعريبها.",
+        en: "Shoppers left quickly due to slow mobile pages and awkward layouts from poorly translated templates."
       },
       diagnosis: {
-        ar: "الواجهات المترجمة سطحياً تُشعر المشتري بعدم الثقة، بينما يسبّب إعادة تحميل الصور كل مرة استهلاكاً وبطئاً واضحاً.",
-        en: "Superficially translated LTR layouts eroded user trust while uncached product imagery degraded browsing speed."
+        ar: "المتاجر المعرّبة بشكل سطحي تبدو مربكة للعين، وتحميل صور المنتجات من الصفر في كل مرة يستهلك الوقت والباقة.",
+        en: "Rushed translations confuse shoppers, and reloading product photos repeatedly slows down browsing."
       },
       cure: {
-        ar: "صمّمنا تطبيق متجر عربي الأصالة من الصفر بمعمارية نظيفة، تخزين ذكي للصور، وحالات تحميل سلسة تهيّئ العين بسلاسة.",
-        en: "Crafted an Arabic-native shopping app using Clean Architecture, BLoC state management, smart image caching, and smooth skeleton transitions."
+        ar: "بنينا تطبيق تسوّق عربي الأصالة يحفظ الصور بذكاء لتفتح فوراً، مع تصميم مريح يسهل التصفح والطلب بخطوات بسيطة.",
+        en: "Built a true Arabic-first shopping app that caches product photos for instant browsing and smooth checkout."
       },
       impact: {
-        ar: "تجربة تصفّح خفيفة وموثوقة ترفع ثقة المتسوق وتُجهّز العلامة التجارية لنمو المبيعات عبر الجوال.",
-        en: "Delivered a crisp, responsive storefront elevating buyer confidence and mobile checkout readiness."
+        ar: "تجربة تسوّق راقية وسريعة تزيد ثقة المشتري وتشجعه على إتمام الطلب بسهولة.",
+        en: "A crisp, trustworthy shopping experience that makes discovering and ordering products effortless."
       },
-      capabilities: ["Flutter", "Clean Architecture", "BLoC", "Smart Image Cache", "Arabic RTL"],
+      capabilities: ["مصمم للعربية أولاً", "تصفح فوري للصور", "سلة وشراء سلس", "خفيف على الإنترنت", "تنظيم واضح للأقسام"],
+      capabilitiesEn: ["Arabic-First Design", "Instant Photo Cache", "Smooth Checkout", "Data-Friendly", "Clean Categories"],
       screenshots: []
     },
     {
@@ -841,34 +853,35 @@ export const BRAND_DATA = {
       visualType: "loyalty-audit",
       isPrivateClient: true,
       sector: {
-        ar: "تجزئة الاتصالات وبرامج الولاء",
-        en: "Telecom Retail & Loyalty"
+        ar: "عروض المتاجر وبرامج الولاء",
+        en: "Retail Rewards & Loyalty"
       },
       title: {
-        ar: "منظومة ولاء ومكافآت تفاعلية برقابة مركزية",
-        en: "Interactive Retail Loyalty System with Audit Control"
+        ar: "نظام مكافآت وعجلة هدايا تفاعلية برقابة كاملة للإدارة",
+        en: "Interactive In-Store Prize Wheel with Full Owner Control"
       },
       scopeTag: {
-        ar: "تطبيق تفاعلي داخل المتجر + لوحة تحكم ورقابة للموظفين",
-        en: "In-Store Interactive App + Audited Admin Control"
+        ar: "تطبيق تفاعلي للزبائن + سجل رقابة كامل للهدايا والموظفين",
+        en: "Customer Prize Wheel + Complete Gift & Staff Audit Log"
       },
       symptom: {
-        ar: "رغبة الإدارة في تنشيط مبيعات الصالة بمسابقات وجوائز فورية، مقابل قلق دائم من سحوبات غير مصرح بها أو ضياع الجرد.",
-        en: "Management wanted interactive in-store prize engagement but feared unauthorized draws and untracked gift inventory."
+        ar: "رغبة المتجر في جذب الزبائن بعجلة جوائز ممتعة، مقابل خوف الإدارة من التلاعب بالهدايا أو منحها دون رقابة.",
+        en: "Shop owners wanted a fun prize wheel to attract buyers, but feared unauthorized spins or lost gift stock."
       },
       diagnosis: {
-        ar: "ترك تحديد الجائزة بيد جهاز العرض أو الموظف يفتح ثغرة للتلاعب؛ الحل يتطلب أن يكون القرار والرصيد بيد الخادم وحده.",
-        en: "Client-side prize selection left room for abuse; reward probability and stock deduction had to be enforced server-side."
+        ar: "عندما يتحكم الجهاز نفسه بالهدية دون ربط مركزي بالإدارة، يسهل تكرار السحب أو نفاد الجوائز دون تسجيل.",
+        en: "Leaving prize logic on the store tablet allowed untracked draws without management oversight."
       },
       cure: {
-        ar: "طوّرنا عجلة جوائز تفاعلية مربوطة بخادم مركزي يضبط أرصدة الجوائز وصلاحيات الموظفين ويسجّل كل حركة في سجل تدقيق محمي.",
-        en: "Built a custom interactive prize wheel governed by server-side reward pools, employee authentication, and immutable audit logs."
+        ar: "ربطنا عجلة الهدايا التفاعلية بلوحة تحكم مركزية تحدّد رصيد الجوائز وصلاحية كل موظف وتسجّل كل سحب بالوقت والاسم.",
+        en: "Connected the interactive prize wheel to a central owner portal controlling prize stock, staff access, and full logs."
       },
       impact: {
-        ar: "ارتفاع تفاعل الزبائن داخل المتجر مع شفافية ورقابة إدارية كاملة على كل مكافأة تُمنح.",
-        en: "Boosted in-store customer engagement while giving leadership full transparency and tamper-resistant prize governance."
+        ar: "تفاعل وبهجة للزبائن داخل الصالة مع اطمئنان تام للإدارة على كل هدية تُصرف.",
+        en: "Higher in-store excitement for shoppers alongside transparent, tamper-proof gift control for owners."
       },
-      capabilities: ["Flutter Custom Canvas", "PHP & MySQL", "Role Audit Trails", "REST API"],
+      capabilities: ["عجلة جوائز تفاعلية", "ضبط رصيد الهدايا", "صلاحيات للموظفين", "سجل مراقبة كامل", "توثيق بالوقت والتاريخ"],
+      capabilitiesEn: ["Interactive Wheel", "Prize Pool Limits", "Staff Permissions", "Full Audit Log", "Timestamped Records"],
       screenshots: []
     },
     {
@@ -879,34 +892,35 @@ export const BRAND_DATA = {
       visualType: "kitchen-pos",
       isPrivateClient: true,
       sector: {
-        ar: "المطاعم السريعة والمشروبات",
-        en: "Quick-Service Beverage Chains"
+        ar: "المطاعم السريعة ومحلات العصائر",
+        en: "Juice Bars & Quick-Service Cafes"
       },
       title: {
-        ar: "نظام كاشير ومطبخ فوري لسلاسل المشروبات",
-        en: "Fast-Counter Cashier & Kitchen Sync for Beverage Chains"
+        ar: "نظام كاشير ومطبخ فوري لتسريع الطلبات وتقليل الأخطاء",
+        en: "Fast Cashier & Kitchen Sync for Beverage & Snack Shops"
       },
       scopeTag: {
-        ar: "تطبيق كاشير متعدد المنصات + إدارة مركزية للمنيو والمخزون",
-        en: "Cross-Platform Cashier Terminal + Central Menu Portal"
+        ar: "كاشير سريع للصندوق + ربط مباشر بشاشة التحضير والإدارة",
+        en: "Fast Front Counter + Direct Prep Screen & Owner Portal"
       },
       symptom: {
-        ar: "تأخر تسجيل الطلبات وكثرة أخطاء الإضافات والأحجام أثناء ساعات الازدحام، مع انقطاع الرؤية اليومية لصافي المبيعات.",
-        en: "Order mix-ups on sizes and add-ons during rush hours, paired with delayed end-of-day sales visibility."
+        ar: "اختلاط الأحجام والإضافات في أوقات الزحام وتأخر معرفة صاحب المحل بمبيعاته اليومية الحقيقية.",
+        en: "Mix-ups on drink sizes and add-ons during rush hours, plus unclear end-of-day sales figures."
       },
       diagnosis: {
-        ar: "القوائم الورقية أو الأنظمة المعقدة تستهلك وقت الكاشير في البحث بدلاً من تمرير الطلب فوراً لنقطة التحضير.",
-        en: "Clunky multi-step menus slowed order entry instead of dispatching clear preparation tickets straight to the bar."
+        ar: "بطء البحث داخل القوائم الورقية أو الأنظمة المزدحمة كان يؤخر الكاشير ويربك فريق التحضير.",
+        en: "Slow manual order taking delayed the cashier and created miscommunication with the prep counter."
       },
       cure: {
-        ar: "بنينا تطبيق كاشير سريع التعلم متصلاً بلوحة إدارة سحابية لضبط الأصناف والأسعار ومتابعة حركة المبيعات اليومية لحظياً.",
-        en: "Created an intuitive cross-platform cashier app synced with a cloud management portal for live menu updates and daily reporting."
+        ar: "صمّمنا شاشة كاشير واضحة ومرتبة تصل طلباتها فوراً لنقطة التحضير، مع تقارير يومية واضحة لصاحب المحل.",
+        en: "Built a clean, fast cashier connected straight to the prep station and an easy daily sales report for the owner."
       },
       impact: {
-        ar: "تسريع خدمة الصندوق وتقليص أخطاء التحضير ومنح الإدارة رؤية واضحة لحركة كل صنف يومياً.",
-        en: "Sped up front-counter throughput, minimized prep errors, and gave owners clear daily product movement insights."
+        ar: "خدمة أسرع للزبائن، أخطاء أقل عند التحضير، ومتابعة مريحة لمبيعات كل صنف يومياً.",
+        en: "Faster counter service, fewer prep mistakes, and effortless daily tracking of top-selling items."
       },
-      capabilities: ["Flutter Desktop", "Laravel & Livewire", "MySQL", "Live Sales Reports"],
+      capabilities: ["تسجيل الطلب بثوانٍ", "ربط الصندوق بالتحضير", "تعديل الأسعار بسهولة", "تقارير مبيعات يومية", "سهل التعلّم للموظفين"],
+      capabilitiesEn: ["Seconds-Fast Entry", "Counter-to-Bar Sync", "Easy Menu Updates", "Daily Sales Summary", "Zero Training Hassle"],
       screenshots: []
     }
   ]

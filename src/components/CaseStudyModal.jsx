@@ -139,7 +139,7 @@ export default function CaseStudyModal({
             <div className="space-y-1 min-w-0">
               <div className="flex flex-wrap items-center gap-2 text-xs">
                 <span className="font-mono-code font-semibold text-cure">
-                  CASE {project.caseNumber}
+                  {t.projects.case_prefix} {project.caseNumber}
                 </span>
                 <span className="text-ink-muted">•</span>
                 <span className="text-ink-secondary font-medium">{project.sector[lang]}</span>
@@ -305,10 +305,13 @@ export default function CaseStudyModal({
                 {t.projects.labels.capabilities}
               </span>
               <div className="flex flex-wrap gap-2">
-                {project.capabilities.map((cap, idx) => (
+                {(lang === 'en' && project.capabilitiesEn
+                  ? project.capabilitiesEn
+                  : project.capabilities
+                ).map((cap, idx) => (
                   <span
                     key={idx}
-                    className="font-mono-code text-xs px-2.5 py-1 rounded-lg bg-canvas border border-line text-ink-secondary"
+                    className="text-xs font-medium px-2.5 py-1 rounded-lg bg-canvas border border-line text-ink-secondary"
                   >
                     {cap}
                   </span>
