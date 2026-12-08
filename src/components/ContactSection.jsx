@@ -70,7 +70,7 @@ export default function ContactSection({
       replyChannel === 'whatsapp' ? t.contact.channel_whatsapp : t.contact.channel_email;
 
     if (lang === 'ar') {
-      return `السلام عليكم فريق عالِج،
+      return `السلام عليكم فريق عالِج ديف،
 أرغب في استشارة حول مشروع عبر aalij.dev:
 
 • الاسم / المشروع: ${clientName.trim()}
@@ -79,7 +79,7 @@ export default function ContactSection({
 • وصف المشكلة أو الفكرة: ${notes.trim()}`;
     }
 
-    return `Hello Aalij Team,
+    return `Hello Aalij Dev Team,
 I would like to discuss a project via aalij.dev:
 
 • Name / Business: ${clientName.trim()}
@@ -102,8 +102,8 @@ I would like to discuss a project via aalij.dev:
     } else {
       const subject = encodeURIComponent(
         lang === 'ar'
-          ? `طلب تشخيص هندسي — فريق عالِج (${clientName.trim()})`
-          : `Diagnosis Request — Aalij Studio (${clientName.trim()})`
+          ? `طلب استشارة مشروع — عالِج ديف (${clientName.trim()})`
+          : `Project Consultation — Aalij Dev (${clientName.trim()})`
       );
       const body = encodeURIComponent(getFormattedMessage());
       window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;

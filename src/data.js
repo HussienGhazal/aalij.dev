@@ -3,8 +3,8 @@
 export const BRAND_DATA = {
   studio: {
     name: {
-      ar: "فريق عالِج",
-      en: "Aalij Studio"
+      ar: "عالِج ديف",
+      en: "Aalij Dev"
     },
     subtitle: {
       ar: "نحل مشاكل عملك ببساطة وذكاء",
@@ -24,7 +24,7 @@ export const BRAND_DATA = {
 
   i18n: {
     ar: {
-      metaTitle: "aalij.dev | فريق عالِج — نكتشف المشكلة ونبتكر لها الحل",
+      metaTitle: "aalij.dev | عالِج ديف — نكتشف المشكلة ونبتكر لها الحل",
       nav: {
         philosophy: "كيف نعمل",
         projects: "أعمالنا وحلولنا",
@@ -35,7 +35,7 @@ export const BRAND_DATA = {
         themeDark: "الوضع الليلي"
       },
       hero: {
-        kicker: "فريق عالِج • aalij.dev",
+        kicker: "فريق عالِج ديف • aalij.dev",
         title_line: "نوجدُ المشكلة من جذورها… ونبتكرُ لها العلاج الذي يُريح عملك.",
         subtitle:
           "نحن فريقٌ متكامل؛ لا نبدأ بصنع البرامج قبل أن نفهم كيف يسير شغلك يومياً وأين يضيع وقتك ومالك. نكتشف العقبات التي اعتدتَ عليها، ونبتكر لك تطبيقاً أو نظاماً سهلاً يُنهي المشكلة من أصلها.",
@@ -46,7 +46,7 @@ export const BRAND_DATA = {
           sub: "اختر مشكلة تمرّ بها يومياً وشاهد كيف نحلّها:",
           symptom_label: "المشكلة اليومية",
           diagnosis_label: "أين السبب الحقيقي؟",
-          cure_label: "الحل من فريق عالِج",
+          cure_label: "الحل من عالِج ديف",
           cases: [
             {
               id: "fragmented",
@@ -77,7 +77,7 @@ export const BRAND_DATA = {
         manifesto: {
           quote:
             "التقنية الناجحة هي التي تريحك من التعب، لا التي تزيد عملك تعقيداً. نعرف أين الألم في شغلك، ونصنع لك العلاج المناسب على مقاسه.",
-          tag: "رؤية فريق عالِج"
+          tag: "رؤية عالِج ديف"
         },
         pillars: [
           { value: "10+", label: "مشاريع حقيقية حلّت مشاكل يومية" },
@@ -90,7 +90,7 @@ export const BRAND_DATA = {
         badge: "كيف نشتغل معك؟",
         title: "لا نضع مسكّناً مؤقتاً… نعالج المشكلة من أصلها.",
         subtitle:
-          "البرامج الجاهزة تفرض عليك طريقة عمل قد لا تناسبك. أما نحن في فريق عالِج، فنفصّل لك الحل على مقاس مشروعك تماماً وبأبسط واجهة يفهمها أي موظف.",
+          "البرامج الجاهزة تفرض عليك طريقة عمل قد لا تناسبك. أما نحن في فريق عالِج ديف، فنفصّل لك الحل على مقاس مشروعك تماماً وبأبسط واجهة يفهمها أي موظف.",
         stages: [
           {
             number: "01",
@@ -125,7 +125,7 @@ export const BRAND_DATA = {
             "لا يمكنك بيعها بسهولة للآخرين كخدمة باشتراكات شهرية.",
             "كل تعديل أو تحديث يحتاج زيارة فني وتوقيف العمل."
           ],
-          aalij_title: "الأنظمة الحديثة من فريق عالِج",
+          aalij_title: "الأنظمة الحديثة من عالِج ديف",
           aalij_items: [
             "تتابع عملك لحظة بلحظة من هاتفك أو حاسوبك في أي مكان.",
             "كل فرع أو عميل يملك حساباً مستقلاً ومحمياً داخل نظام واحد.",
@@ -174,7 +174,7 @@ export const BRAND_DATA = {
         badge: "خدماتنا",
         title: "كيف نساعدك في تطوير عملك؟",
         subtitle:
-          "بدلاً من التعامل مع عدة أشخاص كلٌّ في وادٍ، فريق عالِج يجمع لك التصميم والتطبيقات ولوحات الإدارة والتشغيل السحابي في مكان واحد.",
+          "بدلاً من التعامل مع عدة أشخاص كلٌّ في وادٍ، فريق عالِج ديف يجمع لك التصميم والتطبيقات ولوحات الإدارة والتشغيل السحابي في مكان واحد.",
         pain_label: "المشكلة التي نحلها:",
         deliverable_label: "ما تستلمه فعلياً:",
         items: [
@@ -220,10 +220,10 @@ export const BRAND_DATA = {
         badge: "تواصل معنا",
         title: "احكِ لنا عن المشكلة… ونقترح عليك الحل المناسب",
         subtitle:
-          "تواصل مباشرة مع فريق عالِج. أخبرنا باختصار عن المشكلة التي تواجهها في عملك أو الفكرة التي تحلم بها، وسنردّ عليك بخطة واضحة وبسيطة.",
+          "تواصل مباشرة مع فريق عالِج ديف. أخبرنا باختصار عن المشكلة التي تواجهها في عملك أو الفكرة التي تحلم بها، وسنردّ عليك بخطة واضحة وبسيطة.",
         channels_title: "طرق التواصل المباشر",
         channels_desc: "اختر الطريقة الأنسب لك للتحدث مباشرة مع فريقنا:",
-        channel_whatsapp_title: "واتساب فريق عالِج",
+        channel_whatsapp_title: "واتساب عالِج ديف",
         channel_email_title: "البريد الإلكتروني",
         channel_linkedin_title: "صفحة الفريق المهنية",
         channel_github_title: "معرض الأعمال البرمجية",
@@ -259,15 +259,15 @@ export const BRAND_DATA = {
         ref_attached_label: "المشروع المشابه المختار:"
       },
       footer: {
-        brand_tag: "فريق عالِج — نوجد المشكلة من جذورها ونبتكر لها العلاج الرقمي",
+        brand_tag: "عالِج ديف — نوجد المشكلة من جذورها ونبتكر لها العلاج الرقمي",
         nav_title: "روابط سريعة",
-        rights: "جميع الحقوق محفوظة © {year} فريق عالِج (aalij.dev).",
+        rights: "جميع الحقوق محفوظة © {year} فريق عالِج ديف (aalij.dev).",
         motto: "تقنية بسيطة ومصممة لتريح عملك."
       }
     },
 
     en: {
-      metaTitle: "aalij.dev | Aalij Studio — Spot the Problem, Craft the Simple Cure",
+      metaTitle: "aalij.dev | Aalij Dev — Spot the Problem, Craft the Simple Cure",
       nav: {
         philosophy: "How We Work",
         projects: "Our Solutions",
@@ -278,7 +278,7 @@ export const BRAND_DATA = {
         themeDark: "Dark Mode"
       },
       hero: {
-        kicker: "Aalij Team • aalij.dev",
+        kicker: "Aalij Dev Team • aalij.dev",
         title_line: "We find the root of the problem—and build the solution that makes work effortless.",
         subtitle:
           "We are a unified product team. Before building anything, we listen to how your day-to-day business runs and pinpoint where time and money leak—then craft an intuitive app or online system that fixes the real issue.",
@@ -320,7 +320,7 @@ export const BRAND_DATA = {
         manifesto: {
           quote:
             "Great software should lift weight off your shoulders—never add complexity. We find where your business hurts and craft the exact remedy.",
-          tag: "The Aalij Promise"
+          tag: "The Aalij Dev Promise"
         },
         pillars: [
           { value: "10+", label: "Real business headaches turned into working systems" },
@@ -333,7 +333,7 @@ export const BRAND_DATA = {
         badge: "How We Work With You",
         title: "No temporary bandages—we fix the root of the problem.",
         subtitle:
-          "Ready-made templates force your team to change how they work. At Aalij, we tailor simple, clear software around your real workflow so anyone on your staff can use it right away.",
+          "Ready-made templates force your team to change how they work. At Aalij Dev, we tailor simple, clear software around your real workflow so anyone on your staff can use it right away.",
         stages: [
           {
             number: "01",
@@ -368,7 +368,7 @@ export const BRAND_DATA = {
             "Cannot easily be sold to customers on monthly plans.",
             "Every update requires manual installation and downtime."
           ],
-          aalij_title: "Modern Aalij Online Systems",
+          aalij_title: "Modern Aalij Dev Online Systems",
           aalij_items: [
             "Check sales and operations live from phone or laptop anywhere.",
             "Every branch or subscriber has its own private, safe workspace.",
@@ -463,10 +463,10 @@ export const BRAND_DATA = {
         badge: "Contact Us",
         title: "Tell Us What's Slowing You Down—We'll Propose the Right Fix",
         subtitle:
-          "Reach the Aalij team directly. Share the daily problem you want solved or the app you want to build, and we'll reply with a clear plan.",
+          "Reach the Aalij Dev team directly. Share the daily problem you want solved or the app you want to build, and we'll reply with a clear plan.",
         channels_title: "Direct Contact Channels",
         channels_desc: "Choose the easiest way to reach our team directly:",
-        channel_whatsapp_title: "Aalij Team WhatsApp",
+        channel_whatsapp_title: "Aalij Dev WhatsApp",
         channel_email_title: "Email Address",
         channel_linkedin_title: "Professional Profile",
         channel_github_title: "Code Portfolio",
@@ -502,9 +502,9 @@ export const BRAND_DATA = {
         ref_attached_label: "Selected similar project:"
       },
       footer: {
-        brand_tag: "Aalij Team — Finding the root problem and building software that makes work easier",
+        brand_tag: "Aalij Dev — Finding the root problem and building software that makes work easier",
         nav_title: "Quick Links",
-        rights: "All rights reserved © {year} Aalij Team (aalij.dev).",
+        rights: "All rights reserved © {year} Aalij Dev (aalij.dev).",
         motto: "Simple, reliable software designed around real work."
       }
     }

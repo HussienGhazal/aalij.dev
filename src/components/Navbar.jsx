@@ -114,13 +114,13 @@ export default function Navbar({ lang, setLang, theme, toggleTheme, t, profile }
             <a
               href="#"
               className="group flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-cure rounded-lg"
-              aria-label={lang === 'ar' ? 'عالِج — الصفحة الرئيسية' : 'Aalij Studio — Home'}
+              aria-label={lang === 'ar' ? 'عالِج ديف — الصفحة الرئيسية' : 'Aalij Dev — Home'}
             >
               <AalijLogoMark className="w-9 h-9 shrink-0 transition-transform duration-300 group-hover:scale-105" />
               <div className="flex flex-col leading-tight">
                 <div className="flex items-center gap-2">
                   <span className="text-base sm:text-lg font-bold tracking-tight text-ink">
-                    {lang === 'ar' ? 'عالِج' : 'Aalij'}
+                    {profile.name[lang]}
                   </span>
                   <span className="text-ink-muted/50 text-xs">/</span>
                   <span className="font-mono-code text-xs sm:text-sm font-medium text-cure">
@@ -243,7 +243,7 @@ export default function Navbar({ lang, setLang, theme, toggleTheme, t, profile }
                 <AalijLogoMark className="w-8 h-8" />
                 <div>
                   <span className="text-base font-bold text-ink block">
-                    {lang === 'ar' ? 'فريق عالِج' : 'Aalij Studio'}
+                    {profile.name[lang]}
                   </span>
                   <span className="font-mono-code text-[11px] text-cure">aalij.dev</span>
                 </div>
