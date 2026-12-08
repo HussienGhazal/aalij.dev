@@ -19,19 +19,20 @@ export function AalijLogoMark({ className = 'w-8 h-8' }) {
         strokeWidth="1.25"
       />
       <path
-        d="M20 9.5V30.5M9.5 20H30.5"
+        d="M25.2 12.6C22.2 9.8 16.0 10.4 15.1 14.5C14.2 18.1 18.2 19.5 24.2 19.3"
         className="stroke-cure"
         strokeWidth="3.2"
         strokeLinecap="round"
+        strokeLinejoin="round"
       />
-      <circle
-        cx="20"
-        cy="20"
-        r="4.2"
-        className="fill-surface stroke-cure"
-        strokeWidth="2.2"
+      <path
+        d="M18.4 19.3C12.8 20.5 11.5 25.5 14.3 29.1C16.9 32.3 23.6 31.6 28.2 28.2"
+        className="stroke-cure"
+        strokeWidth="3.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
-      <circle cx="30" cy="10" r="2.7" className="fill-symptom" />
+      <circle cx="30.0" cy="10.8" r="2.3" className="fill-symptom" />
     </svg>
   );
 }

@@ -11,9 +11,9 @@ export const BRAND_DATA = {
       en: "Turning Business Headaches into Simple Software"
     },
     brandDomain: "aalij.dev",
-    email: "hussien.ghazal98@gmail.com",
-    phone: "+963949359837",
-    whatsappUrl: "https://wa.me/963949359837",
+    email: "info@aalij.dev",
+    phone: "+963939451386",
+    whatsappUrl: "https://wa.me/963939451386",
     linkedinUrl: "https://www.linkedin.com/in/hussien-ghazal-548813286",
     githubUrl: "https://github.com/HussienGhazal",
     location: {
