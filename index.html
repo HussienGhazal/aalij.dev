@@ -1,71 +1,88 @@
 <!doctype html>
-<html lang="ar" dir="rtl" class="scroll-smooth dark">
+<html lang="ar" dir="rtl" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href="https://aalij.dev/" />
 
+    <!-- Prevent theme flash before hydration -->
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('aalij-theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
     <!-- Primary SEO Meta Tags -->
-    <title>aalij.dev | حسين غزال — بناء تطبيقك أو نظامك بنظام SaaS حسب الطلب</title>
-    <meta name="title" content="aalij.dev | حسين غزال — بناء تطبيقك أو نظامك بنظام SaaS حسب الطلب" />
-    <meta name="description" content="حسين غزال — مهندس برمجيات ومطور أنظمة متكاملة (aalij.dev). أبني لك منتجك الرقمي بنظام SaaS (تطبيق، برنامج، أو نظام متكامل حسب طلبك) عبر Flutter وتقنيات الويب والسيرفرات السحابية الجاهزة للإنتاج." />
-    <meta name="author" content="حسين غزال | Hussien Ghazal" />
+    <title>aalij.dev | عالِج — نشخّص المشكلة ونبتكر لها العلاج الرقمي</title>
+    <meta name="title" content="aalij.dev | عالِج — نشخّص المشكلة ونبتكر لها العلاج الرقمي" />
+    <meta
+      name="description"
+      content="فريق عالِج الهندسي (aalij.dev) — لا نبني برمجيات جاهزة فحسب، بل نغوص في تفاصيل عملك لنرصد الخلل الجذري ونبتكر له العلاج الرقمي الأدق: تطبيقات، أنظمة سحابية، ونقاط بيع."
+    />
+    <meta name="author" content="فريق عالِج | aalij.dev" />
     <meta name="robots" content="index, follow" />
-    <meta name="keywords" content="حسين غزال, Hussien Ghazal, aalij.dev, بناء نظام SaaS, تطوير تطبيقات Flutter, برمجة أنظمة سحابية, تطوير برنامج خاص, لوحات تحكم, نقاط البيع POS, Laravel, Go, React, Docker, Coolify" />
+    <meta
+      name="keywords"
+      content="aalij.dev, عالِج, فريق هندسة برمجيات, تشخيص مشاكل الأعمال, بناء أنظمة SaaS, تطوير تطبيقات, أنظمة نقاط البيع, حلول برمجية مخصصة"
+    />
 
     <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="aalij.dev — حسين غزال" />
+    <meta property="og:site_name" content="aalij.dev — عالِج" />
     <meta property="og:locale" content="ar_SY" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:url" content="https://aalij.dev/" />
-    <meta property="og:title" content="aalij.dev | حسين غزال — بناء منتجك الرقمي بنظام SaaS حسب الطلب" />
-    <meta property="og:description" content="تطبيق، برنامج، أو نظام متكامل بنظام SaaS — حلول برمجية سحابية عبر Flutter وGo وLaravel جاهزة للعمل والاشتراكات والتوسع." />
+    <meta property="og:title" content="aalij.dev | عالِج — نكتشف العِلّة ونبتكر العلاج الرقمي" />
+    <meta
+      property="og:description"
+      content="فريق هندسي متكامل يكتشف الأعطال التشغيلية في الأعمال التجارية ويصمّم لها أنظمة وتطبيقات سحابية تُعالج الجذر لا العَرَض."
+    />
     <meta property="og:image" content="https://aalij.dev/favicon.svg" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://aalij.dev/" />
-    <meta name="twitter:title" content="aalij.dev | حسين غزال — بناء تطبيقك أو نظامك بنظام SaaS" />
-    <meta name="twitter:description" content="منظومتك الرقمية بنظام SaaS حسب طلبك: تطبيقات Flutter، لوحات تحكم، أنظمة إدارة، واستضافة سحابية مستقرة." />
+    <meta name="twitter:title" content="aalij.dev | عالِج — تشخيص هندسي وعلاج رقمي متكامل" />
+    <meta
+      name="twitter:description"
+      content="نرصد الخلل حيث يعتاده الآخرون، نشخّص جذوره، ثم نصمّم له العلاج الرقمي الأدق."
+    />
     <meta name="twitter:image" content="https://aalij.dev/favicon.svg" />
 
     <!-- Theme Color -->
-    <meta name="theme-color" content="#090B10" />
+    <meta name="theme-color" content="#F6F4EE" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)" />
 
-    <!-- Structured Data (JSON-LD) for Search Engines -->
+    <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "ProfessionalService",
-        "name": "aalij.dev — حسين غزال",
-        "alternateName": "Hussien Ghazal Software Engineering",
+        "@type": "Organization",
+        "name": "فريق عالِج — aalij.dev",
+        "alternateName": "Aalij Engineering Studio",
         "url": "https://aalij.dev/",
         "email": "mailto:hussien.ghazal98@gmail.com",
         "telephone": "+963949359837",
-        "description": "مهندس برمجيات ومطور أنظمة متكاملة: بناء منتجك الرقمي بنظام SaaS (تطبيق، برنامج، أو نظام سحابي حسب الطلب) باستخدام Flutter وتقنيات الويب والخوادم الحديثة.",
-        "founder": {
-          "@type": "Person",
-          "name": "Hussien Ghazal",
-          "alternateName": "حسين غزال",
-          "jobTitle": "Software Engineer & SaaS Systems Architect",
-          "sameAs": [
-            "https://www.linkedin.com/in/hussien-ghazal-548813286",
-            "https://github.com/HussienGhazal"
-          ]
-        },
+        "description": "فريق هندسة برمجيات وتصميم أنظمة متكاملة متخصص في تشخيص المشكلات التشغيلية وبناء الحلول الرقمية السحابية وتطبيقات الجوال ونقاط البيع.",
         "areaServed": "Worldwide",
         "availableLanguage": ["Arabic", "English"]
       }
     </script>
 
-    <!-- Google Fonts: Cairo, Inter, JetBrains Mono -->
+    <!-- Google Fonts: IBM Plex Sans Arabic, Plus Jakarta Sans, IBM Plex Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
   </head>
-  <body class="bg-[#090B10] text-slate-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-300 min-h-screen relative overflow-x-hidden font-ar">
+  <body class="bg-canvas text-ink antialiased selection:bg-cure/20 selection:text-cure min-h-[100dvh] relative overflow-x-hidden font-ar">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

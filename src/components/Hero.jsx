@@ -1,174 +1,178 @@
-import React from 'react';
-import {
-  ArrowDown,
-  ArrowUpRight,
-  CheckCircle2,
-  Shield,
-  Layers,
-  Smartphone,
-  Server,
-  Printer,
-  Cloud
-} from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowDown, ArrowUpRight, Stethoscope, Search, Activity, CheckCircle2 } from 'lucide-react';
 
-export default function Hero({ lang, t, profile }) {
-  const layerIcons = [Cloud, Smartphone, Server, Printer];
+export default function Hero({ lang, t }) {
+  const [selectedLensIndex, setSelectedLensIndex] = useState(0);
+  const lensCases = t.hero.lens.cases;
+  const activeCase = lensCases[selectedLensIndex] || lensCases[0];
 
   return (
     <section
       id="hero"
       aria-labelledby="hero-heading"
-      className="relative pt-32 pb-20 md:pt-40 md:pb-24 overflow-hidden bg-subtle-grid"
+      className="relative pt-28 pb-16 sm:pt-32 md:pt-36 md:pb-24"
     >
-      {/* Ambient background glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-6xl h-96 bg-ambient-glow pointer-events-none" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Asymmetric Editorial Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Primary Editorial Typography Column */}
+          <div className="lg:col-span-7 pt-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-line bg-surface text-ink-secondary text-xs font-medium mb-6">
+              <span className="w-2 h-2 rounded-full bg-symptom shrink-0" />
+              <span>{t.hero.kicker}</span>
+            </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Top Availability Badge */}
-        <div className="flex justify-center md:justify-start mb-6">
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#111520] border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm font-medium shadow-glow-subtle">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-            <span>{t.hero.badge}</span>
-          </div>
-        </div>
-
-        {/* Main Hero Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
-          {/* Primary Value Column */}
-          <div className="lg:col-span-7 text-center md:text-start">
             <h1
               id="hero-heading"
-              className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-[1.4] sm:leading-[1.32] mb-6"
+              className="text-display-hero font-bold text-ink tracking-tight mb-6"
             >
-              <span className="block text-slate-400 text-lg sm:text-xl md:text-2xl font-bold mb-2.5">
-                {t.hero.title_prefix}{' '}
-                <span dir="ltr" className="inline-block font-mono-code text-emerald-400 font-bold">
-                  &lt;{t.hero.title_tag} /&gt;
-                </span>
-              </span>
-              <span className="bg-gradient-to-l from-white via-slate-100 to-slate-300 bg-clip-text text-transparent">
-                {t.hero.title_highlight}
-              </span>
+              {t.hero.title_line}
             </h1>
 
-            <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto md:mx-0 mb-8 font-normal">
-              {t.hero.description}
+            <p className="text-base sm:text-lg text-ink-secondary leading-relaxed max-w-2xl mb-8">
+              {t.hero.subtitle}
             </p>
 
-            {/* Primary & Secondary CTAs */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center md:justify-start gap-3.5 mb-12">
+            {/* Primary & Secondary Actions */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-12">
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-sm sm:text-base hover:bg-emerald-400 active:scale-95 transition-all duration-200 shadow-glow-emerald"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-cure text-cure-ink font-semibold text-sm sm:text-base hover:opacity-90 active:scale-[0.98] transition-all shadow-editorial"
               >
                 <span>{t.hero.cta_primary}</span>
-                <ArrowUpRight className="w-4 h-4 rtl:-scale-x-100" />
+                <ArrowUpRight className="w-4 h-4 rtl:-scale-x-100 shrink-0" />
               </a>
 
               <a
                 href="#projects"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#111520] border border-white/[0.1] text-slate-200 font-semibold text-sm sm:text-base hover:text-white hover:border-emerald-500/40 hover:bg-[#161B29] transition-all duration-200"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-surface border border-line-strong text-ink font-semibold text-sm sm:text-base hover:bg-elevated/60 transition-colors"
               >
                 <span>{t.hero.cta_secondary}</span>
-                <ArrowDown className="w-4 h-4 text-emerald-400" />
+                <ArrowDown className="w-4 h-4 text-cure shrink-0" />
               </a>
             </div>
 
-            {/* Grounded Value & Capability Pillars */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-8 border-t border-white/[0.08]">
-              {t.hero.trust_points.map((item, idx) => (
-                <div key={idx} className="flex flex-col">
+            {/* 4 Grounded Team Pillars */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-5 pt-7 border-t border-line">
+              {t.hero.pillars.map((pillar, idx) => (
+                <div key={idx} className="space-y-1">
                   <span
-                    className={`font-mono-code text-xl sm:text-2xl font-extrabold ${
-                      idx % 2 === 1 ? 'text-emerald-400' : 'text-white'
+                    className={`font-mono-code text-xl sm:text-2xl font-semibold block ${
+                      idx % 2 === 0 ? 'text-cure' : 'text-ink'
                     }`}
                   >
-                    {item.value}
+                    {pillar.value}
                   </span>
-                  <span className="text-xs text-slate-400 font-medium mt-1 leading-snug">
-                    {item.label}
+                  <span className="text-xs text-ink-muted leading-snug block">
+                    {pillar.label}
                   </span>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Right Column: Business Delivery Blueprint Card */}
+          {/* Interactive Diagnostic Lens Card */}
           <div className="lg:col-span-5">
-            <div className="surface-card rounded-2xl overflow-hidden shadow-2xl relative border border-white/[0.09]">
-              {/* Card Header */}
-              <div className="bg-[#111520] px-5 py-3.5 border-b border-white/[0.08] flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-                  <span className="text-xs font-semibold text-slate-200">
-                    {t.hero.blueprint.header}
-                  </span>
+            <aside
+              aria-label={t.hero.lens.header}
+              className="editorial-card rounded-2xl overflow-hidden shadow-editorial"
+            >
+              {/* Lens Header */}
+              <div className="px-5 py-4 bg-elevated/70 border-b border-line flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-8 h-8 rounded-lg bg-surface border border-line flex items-center justify-center text-cure">
+                    <Stethoscope className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h2 className="text-sm font-bold text-ink leading-tight">
+                      {t.hero.lens.header}
+                    </h2>
+                    <p className="text-[11px] text-ink-muted leading-tight mt-0.5">
+                      {t.hero.lens.sub}
+                    </p>
+                  </div>
                 </div>
-                <span className="text-[10px] font-mono-code px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-semibold">
-                  {t.hero.blueprint.status}
+                <span className="font-mono-code text-[11px] text-ink-muted shrink-0">
+                  RX-0{selectedLensIndex + 1}
                 </span>
               </div>
 
-              {/* Delivery Layers */}
-              <div className="p-5 sm:p-6 space-y-3 bg-[#0A0D14]/95">
-                {t.hero.blueprint.layers.map((layer, index) => {
-                  const LayerIcon = layerIcons[index] || Layers;
-                  return (
-                    <div
-                      key={index}
-                      className="flex items-start gap-3.5 p-3.5 rounded-xl bg-[#111520] border border-white/[0.06] hover:border-emerald-500/30 transition-colors"
-                    >
-                      <div className="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400 shrink-0 mt-0.5">
-                        <LayerIcon className="w-4 h-4" />
-                      </div>
-                      <div className="space-y-0.5 min-w-0">
-                        <div className="flex items-center gap-1.5">
-                          <h2 className="text-sm font-bold text-white leading-snug">
-                            {layer.title}
-                          </h2>
-                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                        </div>
-                        <p className="text-xs text-slate-400 leading-relaxed">
-                          {layer.sub}
-                        </p>
-                      </div>
-                    </div>
-                  );
-                })}
+              {/* Interactive Symptom Selector Tabs */}
+              <div className="px-5 pt-4 pb-3 border-b border-line bg-surface">
+                <div role="tablist" aria-label={t.hero.lens.header} className="grid grid-cols-3 gap-2">
+                  {lensCases.map((item, idx) => {
+                    const isSelected = idx === selectedLensIndex;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={isSelected}
+                        onClick={() => setSelectedLensIndex(idx)}
+                        className={`px-2.5 py-2 rounded-lg text-xs font-semibold transition-all text-center border ${
+                          isSelected
+                            ? 'bg-ink text-canvas border-ink'
+                            : 'bg-canvas text-ink-secondary border-line hover:border-line-strong hover:text-ink'
+                        }`}
+                      >
+                        {item.tab}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
-              {/* Bottom Guarantee Strip */}
-              <div className="px-5 py-3.5 bg-[#111520] border-t border-white/[0.08] flex items-center justify-between text-xs text-slate-300">
-                <span className="flex items-center gap-2 font-medium">
-                  <Shield className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>{t.hero.blueprint.footer_left}</span>
-                </span>
-                <span className="font-mono-code text-slate-400 text-[11px] shrink-0">
-                  {t.hero.blueprint.footer_right}
-                </span>
+              {/* Live Diagnosis Breakdown */}
+              <div className="p-5 space-y-3.5 bg-surface">
+                {/* 1. Surface Symptom */}
+                <div className="p-3.5 rounded-xl bg-symptom/5 border border-symptom/20 space-y-1">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-symptom">
+                    <Activity className="w-3.5 h-3.5 shrink-0" />
+                    <span>{t.hero.lens.symptom_label}</span>
+                  </div>
+                  <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
+                    {activeCase.symptom}
+                  </p>
+                </div>
+
+                {/* 2. Root Diagnosis */}
+                <div className="p-3.5 rounded-xl bg-canvas border border-line space-y-1">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-ink">
+                    <Search className="w-3.5 h-3.5 text-ink-muted shrink-0" />
+                    <span>{t.hero.lens.diagnosis_label}</span>
+                  </div>
+                  <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
+                    {activeCase.diagnosis}
+                  </p>
+                </div>
+
+                {/* 3. Aalij Digital Cure */}
+                <div className="p-3.5 rounded-xl bg-cure/10 border border-cure/25 space-y-1.5">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-cure">
+                    <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                    <span>{t.hero.lens.cure_label}</span>
+                  </div>
+                  <p className="text-xs sm:text-sm text-ink font-medium leading-relaxed">
+                    {activeCase.cure}
+                  </p>
+                  <div className="pt-1.5 border-t border-cure/15 text-[11px] font-semibold text-cure">
+                    {activeCase.outcome}
+                  </div>
+                </div>
               </div>
-            </div>
+            </aside>
           </div>
         </div>
 
-        {/* Value Manifesto Banner */}
-        <div id="philosophy" className="mt-16 pt-6 scroll-mt-24">
-          <div className="surface-card rounded-2xl p-6 sm:p-8 relative overflow-hidden">
-            <div className="absolute top-0 end-0 w-64 h-64 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
-            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative z-10">
-              <div className="space-y-2 max-w-4xl">
-                <div className="inline-flex items-center gap-2 text-xs font-mono-code uppercase tracking-wider text-emerald-400 font-bold">
-                  <Layers className="w-3.5 h-3.5" />
-                  <span>{t.manifesto.tag}</span>
-                </div>
-                <blockquote className="text-base sm:text-lg font-medium text-slate-200 leading-relaxed">
-                  &ldquo;{t.manifesto.quote}&rdquo;
-                </blockquote>
-              </div>
-              <div className="flex flex-col shrink-0 text-start md:text-end border-s-2 md:border-s-0 md:border-e-2 border-emerald-500/60 ps-4 md:ps-0 md:pe-4">
-                <span className="font-bold text-white text-sm sm:text-base">{t.manifesto.author}</span>
-                <span className="text-xs text-emerald-400/90 font-mono-code mt-1">{profile.brandDomain}</span>
-              </div>
+        {/* Editorial Manifesto Strip */}
+        <div className="mt-14 pt-8 border-y border-line py-7">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <blockquote className="text-base sm:text-xl font-semibold text-ink leading-relaxed max-w-4xl">
+              &ldquo;{t.hero.manifesto.quote}&rdquo;
+            </blockquote>
+            <div className="shrink-0 flex items-center gap-2 text-xs font-mono-code text-ink-muted">
+              <span className="w-5 h-px bg-cure inline-block" />
+              <span>{t.hero.manifesto.tag}</span>
             </div>
           </div>
         </div>
