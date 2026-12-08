@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 :root {
+  color-scheme: light;
   --canvas: 246 244 238;       /* #F6F4EE Warm Alabaster Paper */
   --surface: 255 253 249;      /* #FFFDF9 Crisp Ivory */
   --elevated: 236 232 223;     /* #ECE8DF Warm Stone */
@@ -15,6 +16,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --canvas: 17 18 20;          /* #111214 Matte Obsidian */
   --surface: 25 27 30;         /* #191B1E Warm Graphite */
   --elevated: 34 37 42;        /* #22252A Stone Dark */

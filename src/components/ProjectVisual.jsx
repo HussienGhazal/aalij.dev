@@ -216,7 +216,7 @@ export default function ProjectVisual({
       {/* Top Stamp Row */}
       <div className="flex items-center justify-between gap-2 z-10">
         <span className="font-mono-code text-[11px] font-semibold text-ink-muted px-2 py-0.5 rounded bg-surface border border-line">
-          CASE {project.caseNumber}
+          {t.projects.case_prefix} {project.caseNumber}
         </span>
 
         {project.isPrivateClient && (

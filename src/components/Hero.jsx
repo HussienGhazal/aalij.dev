@@ -93,7 +93,7 @@ export default function Hero({ lang, t }) {
                   </div>
                 </div>
                 <span className="font-mono-code text-[11px] text-ink-muted shrink-0">
-                  RX-0{selectedLensIndex + 1}
+                  0{selectedLensIndex + 1} / 0{lensCases.length}
                 </span>
               </div>
 
