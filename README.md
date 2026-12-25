@@ -25,5 +25,5 @@ docker run -p 8080:80 aalij-dev
 ## Links
 
 - Website: [https://aalij.dev](https://aalij.dev)
-- LinkedIn: [hussien-ghazal-548813286](https://www.linkedin.com/in/hussien-ghazal-548813286/)
+- LinkedIn: [hussien-ghazal](https://www.linkedin.com/in/hussien-ghazal/)
 - Email: hussien.ghazal98@gmail.com
