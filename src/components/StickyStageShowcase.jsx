@@ -10,11 +10,20 @@ import {
   MessageSquare,
   Sparkles,
   UserCheck,
-  AlertCircle
+  AlertCircle,
+  Database,
+  Car
 } from 'lucide-react';
 import OfflineSyncPlayground from './OfflineSyncPlayground';
 
-function PrintRouterScene({ lang, t }) {
+const TAB_ICONS = {
+  'offline-playground': Database,
+  'print-router': Printer,
+  'car-gallery': Car,
+  'ai-workflow': Sparkles
+};
+
+function PrintRouterScene({ t }) {
   const [mode, setMode] = useState('lan');
   const pr = t.printRouter;
 
@@ -47,11 +56,11 @@ function PrintRouterScene({ lang, t }) {
           <p className="text-xs text-ink-muted mt-0.5">{pr.subtitle}</p>
         </div>
 
-        <div className="inline-flex p-1 rounded-xl bg-canvas border border-line gap-1">
+        <div className="flex flex-wrap p-1 rounded-xl bg-canvas border border-line gap-1">
           <button
             type="button"
             onClick={() => setMode('lan')}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+            className={`inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-[36px] px-3 rounded-lg text-xs font-semibold transition-colors ${
               mode === 'lan'
                 ? 'bg-ink text-canvas'
                 : 'text-ink-secondary hover:text-ink'
@@ -63,7 +72,7 @@ function PrintRouterScene({ lang, t }) {
           <button
             type="button"
             onClick={() => setMode('cloud')}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+            className={`inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-[36px] px-3 rounded-lg text-xs font-semibold transition-colors ${
               mode === 'cloud'
                 ? 'bg-cure text-cure-ink'
                 : 'text-ink-secondary hover:text-ink'
@@ -85,7 +94,7 @@ function PrintRouterScene({ lang, t }) {
               className={`rounded-xl border px-3.5 py-3 flex items-center justify-between gap-3 transition-all ${
                 isActive
                   ? 'bg-cure/10 border-cure/40'
-                  : 'bg-canvas/60 border-line opacity-50'
+                  : 'bg-canvas/60 border-line opacity-55'
               }`}
             >
               <div className="min-w-0">
@@ -120,7 +129,7 @@ function CarGalleryScene({ lang, project, onOpenModal }) {
 
   return (
     <div className="h-full flex flex-col justify-between gap-3">
-      {/* Screen Switcher */}
+      {/* Screen Switcher (>=44px tap targets on mobile) */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5">
           {shots.map((s, idx) => (
@@ -128,7 +137,7 @@ function CarGalleryScene({ lang, project, onOpenModal }) {
               key={s.id}
               type="button"
               onClick={() => setShotIdx(idx)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+              className={`min-h-[44px] lg:min-h-[36px] px-3 rounded-lg text-xs font-semibold border transition-colors ${
                 idx === shotIdx
                   ? 'bg-ink text-canvas border-ink'
                   : 'bg-canvas text-ink-secondary border-line hover:text-ink'
@@ -142,14 +151,14 @@ function CarGalleryScene({ lang, project, onOpenModal }) {
         <button
           type="button"
           onClick={() => onOpenModal(project, shotIdx)}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-cure hover:underline"
+          className="inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-[36px] px-2 text-xs font-semibold text-cure hover:underline"
         >
           <Maximize2 className="w-3.5 h-3.5" />
           <span>{lang === 'ar' ? 'تكبير' : 'Expand'}</span>
         </button>
       </div>
 
-      {/* Responsive WebP Frame */}
+      {/* Focused readable 16:10 crop on card (full 1440w opens in Modal) */}
       <button
         type="button"
         onClick={() => onOpenModal(project, shotIdx)}
@@ -157,17 +166,21 @@ function CarGalleryScene({ lang, project, onOpenModal }) {
         aria-label={active?.caption?.[lang] || project.title[lang]}
       >
         <picture>
-          <source type="image/webp" srcSet={active?.srcSet} sizes="(max-width: 1024px) 92vw, 620px" />
+          <source
+            type="image/webp"
+            srcSet={active?.cardSrcSet || active?.srcSet}
+            sizes="(max-width: 1024px) 92vw, 620px"
+          />
           <img
-            src={active?.src}
-            srcSet={active?.srcSet}
+            src={active?.cardSrc || active?.src}
+            srcSet={active?.cardSrcSet || active?.srcSet}
             sizes="(max-width: 1024px) 92vw, 620px"
             alt=""
-            width={1440}
-            height={900}
+            width={720}
+            height={450}
             loading="lazy"
             decoding="async"
-            className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+            className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
           />
         </picture>
       </button>
@@ -248,7 +261,7 @@ export default function StickyStageShowcase({
   const stationRefs = useRef([]);
   const activeProject = featuredProjects[activeIdx] || featuredProjects[0];
 
-  // Observe desktop scroll stations to update the sticky Living Stage
+  // Observe desktop scroll stations to update the single sticky Living Stage
   useEffect(() => {
     if (typeof window === 'undefined' || !window.IntersectionObserver) return;
     const mq = window.matchMedia('(min-width: 1024px)');
@@ -281,7 +294,7 @@ export default function StickyStageShowcase({
       case 'offline-playground':
         return <OfflineSyncPlayground lang={lang} t={t} />;
       case 'print-router':
-        return <PrintRouterScene lang={lang} t={t} />;
+        return <PrintRouterScene t={t} />;
       case 'car-gallery':
         return <CarGalleryScene lang={lang} project={proj} onOpenModal={onOpenModal} />;
       case 'ai-workflow':
@@ -294,11 +307,11 @@ export default function StickyStageShowcase({
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="py-12 sm:py-16 lg:py-24 border-t border-line scroll-mt-20"
+      className="py-10 sm:py-16 lg:py-24 border-t border-line scroll-mt-20"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Compact Header */}
-        <div className="max-w-2xl mb-10 space-y-2">
+        <div className="max-w-2xl mb-7 sm:mb-10 space-y-2">
           <p className="text-xs font-semibold text-cure">{t.work.eyebrow}</p>
           <h2 id="projects-heading" className="text-display-section font-bold text-ink">
             {t.work.title}
@@ -306,107 +319,51 @@ export default function StickyStageShowcase({
           <p className="text-sm sm:text-base text-ink-secondary">{t.work.subtitle}</p>
         </div>
 
-        {/* MOBILE & TABLET: Compact Tab Switcher + Single Shared Stage (< 1024px) */}
-        <div className="lg:hidden space-y-4">
+        {/* UNIFIED SINGLE-DOM GRID (zero duplicate scene markup!) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10 items-start">
+          {/* Mobile & Tablet: Named 2x2 Tab Grid (>=44px tap targets) */}
           <div
             role="tablist"
             aria-label={t.work.eyebrow}
-            className="grid grid-cols-4 gap-1.5 p-1 rounded-xl bg-surface border border-line"
+            className="grid lg:hidden grid-cols-2 gap-2"
           >
             {featuredProjects.map((proj, idx) => {
               const selected = idx === activeIdx;
+              const Icon = TAB_ICONS[proj.sceneType] || Database;
               return (
                 <button
                   key={proj.id}
-                  id={`mobile-stage-tab-${proj.id}`}
+                  id={`stage-tab-${proj.id}`}
                   type="button"
                   role="tab"
                   aria-selected={selected}
-                  aria-controls="mobile-stage-panel"
+                  aria-controls="living-stage-panel"
                   onClick={() => setActiveIdx(idx)}
-                  className={`py-2 px-1 rounded-lg text-xs font-mono-code font-semibold transition-colors ${
+                  className={`min-h-[44px] px-3 py-2 rounded-xl border text-xs font-semibold flex items-center justify-between gap-2 transition-colors ${
                     selected
-                      ? 'bg-cure text-cure-ink'
-                      : 'text-ink-secondary hover:text-ink'
+                      ? 'bg-cure text-cure-ink border-cure'
+                      : 'bg-surface text-ink-secondary border-line hover:text-ink'
                   }`}
                 >
-                  {proj.num}
+                  <span className="inline-flex items-center gap-2 min-w-0">
+                    <Icon className="w-3.5 h-3.5 shrink-0" />
+                    <span className="truncate">{proj.shortTab[lang]}</span>
+                  </span>
+                  <span
+                    dir="ltr"
+                    className={`font-mono-code text-[11px] shrink-0 ${
+                      selected ? 'opacity-90' : 'text-ink-muted'
+                    }`}
+                  >
+                    {proj.num}
+                  </span>
                 </button>
               );
             })}
           </div>
 
-          <div
-            id="mobile-stage-panel"
-            role="tabpanel"
-            aria-labelledby={`mobile-stage-tab-${activeProject.id}`}
-            className="editorial-card rounded-2xl p-4 sm:p-5 space-y-4"
-          >
-            {/* Mobile Project Summary */}
-            <div className="space-y-2">
-              <div className="flex flex-wrap items-center gap-2">
-                <span
-                  className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${
-                    activeProject.isStaging
-                      ? 'bg-symptom/10 text-symptom border-symptom/30'
-                      : 'bg-cure/10 text-cure border-cure/25'
-                  }`}
-                >
-                  {activeProject.badge[lang]}
-                </span>
-              </div>
-              <h3 className="text-lg font-bold text-ink">{activeProject.title[lang]}</h3>
-              <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
-                {activeProject.outcome[lang]}
-              </p>
-            </div>
-
-            {/* Interactive Scene */}
-            <div key={activeProject.id} className="stage-scene-enter pt-3 border-t border-line">
-              {renderScene(activeProject)}
-            </div>
-
-            {/* Tags & Actions */}
-            <div className="pt-3 border-t border-line flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap gap-1.5">
-                {activeProject.stack.slice(0, 4).map((tag) => (
-                  <span
-                    key={tag}
-                    dir="ltr"
-                    className="font-mono-code text-[11px] px-2 py-0.5 rounded bg-canvas border border-line text-ink-muted"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => onOpenModal(activeProject, 0)}
-                  className="text-xs font-semibold text-ink hover:text-cure px-2.5 py-1.5 rounded-lg border border-line-strong bg-surface"
-                >
-                  {t.work.openDetails}
-                </button>
-                {activeProject.repoUrl && (
-                  <a
-                    href={activeProject.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-semibold bg-cure text-cure-ink px-3 py-1.5 rounded-lg"
-                  >
-                    <span>{t.work.viewRepo}</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* DESKTOP: Sticky Split Stage (lg+) */}
-        <div className="hidden lg:grid lg:grid-cols-12 gap-10 items-start">
-          {/* Scrolling Stations Rail */}
-          <div className="lg:col-span-5 space-y-4">
+          {/* Desktop: Scrolling Stations Rail with depth scaling */}
+          <div className="hidden lg:block lg:col-span-5 space-y-4">
             {featuredProjects.map((proj, idx) => {
               const isActive = idx === activeIdx;
               return (
@@ -418,10 +375,10 @@ export default function StickyStageShowcase({
                   }}
                   data-station-idx={idx}
                   onClick={() => setActiveIdx(idx)}
-                  className={`cursor-pointer rounded-2xl p-5 border-s-2 transition-all min-h-[195px] flex flex-col justify-between ${
+                  className={`cursor-pointer rounded-2xl p-5 border-s-2 transition-all duration-300 min-h-[195px] flex flex-col justify-between ${
                     isActive
-                      ? 'bg-surface border-s-cure border border-line shadow-editorial opacity-100'
-                      : 'bg-transparent border-s-line border border-transparent hover:bg-surface/50 opacity-75 hover:opacity-100'
+                      ? 'bg-surface border-s-cure border border-line shadow-editorial opacity-100 scale-100'
+                      : 'bg-transparent border-s-line border border-transparent hover:bg-surface/50 opacity-70 hover:opacity-100 scale-[0.985]'
                   }`}
                 >
                   <div className="space-y-2.5">
@@ -466,7 +423,7 @@ export default function StickyStageShowcase({
                           e.stopPropagation();
                           onOpenModal(proj, 0);
                         }}
-                        className="text-xs font-semibold text-ink-secondary hover:text-cure"
+                        className="text-xs font-semibold text-ink-secondary hover:text-cure px-1 py-1"
                       >
                         {t.work.openDetails}
                       </button>
@@ -489,13 +446,17 @@ export default function StickyStageShowcase({
             })}
           </div>
 
-          {/* Sticky Living Stage Frame */}
+          {/* SINGLE Shared Living Stage Frame (rendered ONCE in DOM!) */}
           <div className="lg:col-span-7 lg:sticky lg:top-24 self-start">
             <div
+              id="living-stage-panel"
+              role="tabpanel"
+              aria-labelledby={`stage-tab-${activeProject.id}`}
               onPointerMove={handleSpotlight}
-              className="spotlight-card editorial-card rounded-2xl p-6 min-h-[455px] flex flex-col justify-between shadow-editorial-lg"
+              className="spotlight-card editorial-card rounded-2xl p-4 sm:p-6 min-h-[420px] lg:min-h-[455px] flex flex-col justify-between gap-4 shadow-editorial-lg"
             >
-              <div className="flex items-center justify-between pb-3 mb-4 border-b border-line">
+              {/* Desktop Stage Header */}
+              <div className="hidden lg:flex items-center justify-between pb-3 border-b border-line">
                 <div className="flex items-center gap-2 min-w-0">
                   <span dir="ltr" className="font-mono-code text-xs font-semibold text-cure">
                     {activeProject.num} / 0{featuredProjects.length}
@@ -518,21 +479,74 @@ export default function StickyStageShowcase({
                 )}
               </div>
 
+              {/* Mobile Project Summary */}
+              <div className="lg:hidden space-y-2 pb-3 border-b border-line">
+                <span
+                  className={`inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${
+                    activeProject.isStaging
+                      ? 'bg-symptom/10 text-symptom border-symptom/30'
+                      : 'bg-cure/10 text-cure border-cure/25'
+                  }`}
+                >
+                  {activeProject.badge[lang]}
+                </span>
+                <h3 className="text-lg font-bold text-ink">{activeProject.title[lang]}</h3>
+                <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
+                  {activeProject.outcome[lang]}
+                </p>
+              </div>
+
+              {/* Interactive Scene (Single DOM instance!) */}
               <div key={activeProject.id} className="stage-scene-enter flex-1 flex flex-col">
                 {renderScene(activeProject)}
+              </div>
+
+              {/* Mobile Footer Tags & Actions (>=44px tap targets) */}
+              <div className="lg:hidden pt-3 border-t border-line flex flex-wrap items-center justify-between gap-2.5">
+                <div className="flex flex-wrap gap-1.5">
+                  {activeProject.stack.slice(0, 4).map((tag) => (
+                    <span
+                      key={tag}
+                      dir="ltr"
+                      className="font-mono-code text-[11px] px-2 py-0.5 rounded bg-canvas border border-line text-ink-muted"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => onOpenModal(activeProject, 0)}
+                    className="inline-flex items-center justify-center min-h-[44px] px-3.5 text-xs font-semibold text-ink hover:text-cure rounded-lg border border-line-strong bg-surface"
+                  >
+                    {t.work.openDetails}
+                  </button>
+                  {activeProject.repoUrl && (
+                    <a
+                      href={activeProject.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 text-xs font-semibold bg-cure text-cure-ink rounded-lg"
+                    >
+                      <span>{t.work.viewRepo}</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                </div>
               </div>
             </div>
           </div>
         </div>
 
         {/* Compact Expandable Archive Rows (3 NDA-safe high-level systems) */}
-        <div className="mt-10 pt-8 border-t border-line">
-          <h3 className="text-xs font-semibold text-ink-muted mb-3">{t.work.archiveTitle}</h3>
+        <div className="mt-8 sm:mt-10 pt-6 sm:pt-8 border-t border-line">
+          <h3 className="text-xs font-semibold text-ink-muted mb-2">{t.work.archiveTitle}</h3>
           <div className="divide-y divide-line border-y border-line">
             {archiveProjects.map((item) => (
               <details key={item.id} className="group">
-                <summary className="cursor-pointer list-none py-3.5 flex items-center justify-between gap-4 hover:text-cure transition-colors">
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0">
+                <summary className="cursor-pointer list-none min-h-[48px] py-2.5 flex items-center justify-between gap-4 hover:text-cure transition-colors">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 min-w-0">
                     <span dir="ltr" className="font-semibold text-sm text-ink group-hover:text-cure">
                       {item.title[lang]}
                     </span>
@@ -545,13 +559,8 @@ export default function StickyStageShowcase({
                     <ChevronDown className="w-4 h-4 text-ink-muted transition-transform group-open:rotate-180" />
                   </div>
                 </summary>
-                <div className="pb-4 pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm text-ink-secondary">
+                <div className="pb-3.5 pt-1 text-xs sm:text-sm text-ink-secondary">
                   <p className="max-w-2xl">{item.summary[lang]}</p>
-                  {item.date && (
-                    <span dir="ltr" className="font-mono-code text-[11px] text-ink-muted shrink-0">
-                      {item.date}
-                    </span>
-                  )}
                 </div>
               </details>
             ))}

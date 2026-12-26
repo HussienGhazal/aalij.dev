@@ -67,6 +67,12 @@ export default function App({ locale = 'en' }) {
 
   return (
     <div className="min-h-[100dvh] bg-canvas text-ink flex flex-col">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-xl focus:bg-cure focus:text-cure-ink focus:font-semibold focus:text-sm"
+      >
+        {lang === 'ar' ? 'تخطّي إلى المحتوى الرئيسي' : 'Skip to main content'}
+      </a>
       <Navbar
         lang={lang}
         t={t}
@@ -76,7 +82,7 @@ export default function App({ locale = 'en' }) {
         onOpenCmd={() => setCmdOpen(true)}
       />
 
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <Hero
           lang={lang}
           t={t}

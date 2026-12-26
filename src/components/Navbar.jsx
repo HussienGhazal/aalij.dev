@@ -89,7 +89,7 @@ export default function Navbar({ lang, t, studio, theme, toggleTheme, onOpenCmd 
             {/* Brand */}
             <a
               href="#"
-              className="flex items-center gap-2.5 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-cure shrink-0"
+              className="flex items-center gap-2.5 min-h-[44px] px-1 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-cure shrink-0"
             >
               <AalijLogoMark className="w-8 h-8 shrink-0" />
               <span dir="ltr" className="font-mono-code text-sm font-semibold text-ink">
@@ -130,7 +130,7 @@ export default function Navbar({ lang, t, studio, theme, toggleTheme, onOpenCmd 
               <button
                 type="button"
                 onClick={toggleTheme}
-                className="p-2 rounded-lg border border-line bg-surface/90 text-ink-secondary hover:text-ink hover:border-line-strong transition-colors"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg border border-line bg-surface/90 text-ink-secondary hover:text-ink hover:border-line-strong transition-colors"
                 aria-label={theme === 'dark' ? t.nav.themeLight : t.nav.themeDark}
                 title={theme === 'dark' ? t.nav.themeLight : t.nav.themeDark}
               >
@@ -141,7 +141,7 @@ export default function Navbar({ lang, t, studio, theme, toggleTheme, onOpenCmd 
                 href={t.nav.switchHref}
                 hrefLang={targetLang}
                 onClick={handleLangClick}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-line bg-surface/90 text-ink-secondary hover:text-ink hover:border-line-strong text-xs font-semibold transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 rounded-lg border border-line bg-surface/90 text-ink-secondary hover:text-ink hover:border-line-strong text-xs font-semibold transition-colors whitespace-nowrap"
               >
                 <Globe className="w-3.5 h-3.5 text-cure" />
                 <span>{t.nav.switchLang}</span>
@@ -150,7 +150,7 @@ export default function Navbar({ lang, t, studio, theme, toggleTheme, onOpenCmd 
               <button
                 type="button"
                 onClick={openDrawer}
-                className="md:hidden p-2 rounded-lg border border-line bg-surface/90 text-ink hover:border-line-strong transition-colors"
+                className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg border border-line bg-surface/90 text-ink hover:border-line-strong transition-colors"
                 aria-label={t.nav.menu}
                 aria-expanded={drawerOpen}
               >

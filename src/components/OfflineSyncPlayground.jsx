@@ -124,7 +124,7 @@ export default function OfflineSyncPlayground({ lang, t }) {
           <button
             type="button"
             onClick={handleToggleConnection}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+            className={`inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-[36px] px-3.5 rounded-lg text-xs font-semibold border transition-colors ${
               online
                 ? 'bg-surface border-line-strong text-ink hover:border-symptom/50 hover:text-symptom'
                 : 'bg-cure text-cure-ink border-cure hover:opacity-90'
@@ -137,7 +137,7 @@ export default function OfflineSyncPlayground({ lang, t }) {
           <button
             type="button"
             onClick={handleQueueWrite}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-ink text-canvas hover:opacity-90 transition-opacity"
+            className="inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-[36px] px-3.5 rounded-lg text-xs font-semibold bg-ink text-canvas hover:opacity-90 transition-opacity"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>{pg.queueWrite}</span>
@@ -147,7 +147,7 @@ export default function OfflineSyncPlayground({ lang, t }) {
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-ink-muted hover:text-ink border border-line bg-surface transition-colors"
+              className="inline-flex items-center gap-1 min-h-[44px] lg:min-h-[36px] px-3 rounded-lg text-xs font-medium text-ink-muted hover:text-ink border border-line bg-surface transition-colors"
               aria-label={pg.reset}
             >
               <RotateCcw className="w-3 h-3" />

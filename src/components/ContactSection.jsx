@@ -137,7 +137,7 @@ export default function ContactSection({ lang, t, studio, onCopyEmail }) {
 
           {/* Collapsed Optional 2-Field Draft Helper (no fake backend submit) */}
           <details className="pt-4 border-t border-line group">
-            <summary className="cursor-pointer list-none inline-flex items-center gap-2 text-xs font-semibold text-ink-secondary hover:text-cure transition-colors">
+            <summary className="cursor-pointer list-none inline-flex items-center gap-2 min-h-[44px] text-xs font-semibold text-ink-secondary hover:text-cure transition-colors">
               <span>{t.contact.draftSummary}</span>
               <ChevronDown className="w-3.5 h-3.5 transition-transform group-open:rotate-180" />
             </summary>
@@ -155,7 +155,7 @@ export default function ContactSection({ lang, t, studio, onCopyEmail }) {
                     value={draftName}
                     onChange={(e) => setDraftName(e.target.value)}
                     placeholder={t.contact.draftNamePh}
-                    className="w-full rounded-xl bg-canvas border border-line px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted focus:outline-none focus:border-cure"
+                    className="w-full min-h-[44px] rounded-xl bg-canvas border border-line px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted focus:outline-none focus:border-cure"
                   />
                 </div>
                 <div className="space-y-1">
@@ -169,7 +169,7 @@ export default function ContactSection({ lang, t, studio, onCopyEmail }) {
                     value={draftNote}
                     onChange={(e) => setDraftNote(e.target.value)}
                     placeholder={t.contact.draftNotePh}
-                    className="w-full rounded-xl bg-canvas border border-line px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted focus:outline-none focus:border-cure"
+                    className="w-full min-h-[44px] rounded-xl bg-canvas border border-line px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted focus:outline-none focus:border-cure"
                   />
                 </div>
               </div>
@@ -178,7 +178,7 @@ export default function ContactSection({ lang, t, studio, onCopyEmail }) {
                 <button
                   type="button"
                   onClick={handleOpenDraftMail}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-ink text-canvas text-xs font-semibold hover:opacity-90 transition-opacity"
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-[38px] px-4 rounded-lg bg-ink text-canvas text-xs font-semibold hover:opacity-90 transition-opacity"
                 >
                   <Mail className="w-3.5 h-3.5" />
                   <span>{t.contact.openMail}</span>
@@ -186,7 +186,7 @@ export default function ContactSection({ lang, t, studio, onCopyEmail }) {
                 <button
                   type="button"
                   onClick={handleCopyDraft}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-canvas border border-line-strong text-ink text-xs font-semibold hover:bg-elevated transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-[38px] px-4 rounded-lg bg-canvas border border-line-strong text-ink text-xs font-semibold hover:bg-elevated transition-colors"
                 >
                   <Copy className="w-3.5 h-3.5 text-cure" />
                   <span>{t.contact.copyDraft}</span>

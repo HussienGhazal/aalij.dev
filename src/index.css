@@ -56,6 +56,11 @@
     color: rgb(var(--ink));
   }
 
+  :focus-visible {
+    outline: 2px solid rgb(var(--cure));
+    outline-offset: 2px;
+  }
+
   /* Strict per-script font binding: EN never fetches Arabic, AR never fetches Plus Jakarta Sans */
   html[lang="en"],
   html[dir="ltr"] {
@@ -112,12 +117,41 @@ html[dir="rtl"] .text-display-section {
   line-height: clamp(2.45rem, 1.95rem + 1.8vw, 3.35rem);
 }
 
-/* Subtle architectural dot grid behind Hero */
+/* Subtle architectural dot grid + faint brand wash behind Hero */
 .hero-grid-bg {
-  background-image: radial-gradient(rgb(var(--ink) / 0.11) 1px, transparent 1px);
-  background-size: 24px 24px;
-  mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, #000 35%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, #000 35%, transparent 100%);
+  background-image:
+    radial-gradient(circle at 65% 18%, rgb(var(--cure) / 0.08), transparent 52%),
+    radial-gradient(rgb(var(--ink) / 0.14) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
+  mask-image: radial-gradient(ellipse 80% 72% at 50% 28%, #000 38%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 72% at 50% 28%, #000 38%, transparent 100%);
+}
+
+/* Scroll-linked subtle parallax handoff for desktop Hero rail */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    @keyframes hero-rail-handoff {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-18px); opacity: 0.72; }
+    }
+
+    .hero-rail-parallax {
+      animation: hero-rail-handoff auto linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 420px;
+    }
+  }
+
+  @keyframes arch-dot-travel {
+    0% { transform: translateX(0); opacity: 0; }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { transform: translateX(100%); opacity: 0; }
+  }
+
+  .arch-pulse-dot {
+    animation: arch-dot-travel 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
 }
 
 /* Editorial Cards & Surfaces */

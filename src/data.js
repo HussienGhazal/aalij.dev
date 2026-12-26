@@ -2,18 +2,26 @@
 import body480 from './assets/images/car-inspection/body-480.webp';
 import body720 from './assets/images/car-inspection/body-720.webp';
 import body1440 from './assets/images/car-inspection/body-1440.webp';
+import cardBody480 from './assets/images/car-inspection/card-body-480.webp';
+import cardBody720 from './assets/images/car-inspection/card-body-720.webp';
 import dyno480 from './assets/images/car-inspection/dyno-480.webp';
 import dyno720 from './assets/images/car-inspection/dyno-720.webp';
 import dyno1440 from './assets/images/car-inspection/dyno-1440.webp';
+import cardDyno480 from './assets/images/car-inspection/card-dyno-480.webp';
+import cardDyno720 from './assets/images/car-inspection/card-dyno-720.webp';
 import templates480 from './assets/images/car-inspection/templates-480.webp';
 import templates720 from './assets/images/car-inspection/templates-720.webp';
 import templates1440 from './assets/images/car-inspection/templates-1440.webp';
+import cardTemplates480 from './assets/images/car-inspection/card-templates-480.webp';
+import cardTemplates720 from './assets/images/car-inspection/card-templates-720.webp';
 
 export const CAR_INSPECTION_SHOTS = [
   {
     id: 'body',
     src: body1440,
     srcSet: `${body480} 480w, ${body720} 720w, ${body1440} 1440w`,
+    cardSrc: cardBody720,
+    cardSrcSet: `${cardBody480} 480w, ${cardBody720} 720w`,
     label: { ar: 'مخطط الهيكل', en: 'Body Diagram' },
     caption: {
       ar: 'مخطط تفاعلي لهيكل السيارة لتحديد حالة الطلاء وكل قطعة بنقرة واحدة',
@@ -24,6 +32,8 @@ export const CAR_INSPECTION_SHOTS = [
     id: 'dyno',
     src: dyno1440,
     srcSet: `${dyno480} 480w, ${dyno720} 720w, ${dyno1440} 1440w`,
+    cardSrc: cardDyno720,
+    cardSrcSet: `${cardDyno480} 480w, ${cardDyno720} 720w`,
     label: { ar: 'قوة المحرك', en: 'Dyno Gauge' },
     caption: {
       ar: 'مقارنة قوة المحرك المقاسة بالقوة الأصلية من المصنع',
@@ -34,6 +44,8 @@ export const CAR_INSPECTION_SHOTS = [
     id: 'templates',
     src: templates1440,
     srcSet: `${templates480} 480w, ${templates720} 720w, ${templates1440} 1440w`,
+    cardSrc: cardTemplates720,
+    cardSrcSet: `${cardTemplates480} 480w, ${cardTemplates720} 720w`,
     label: { ar: 'منشئ القوالب', en: 'Templates Builder' },
     caption: {
       ar: 'أداة مرنة لتخصيص باقات وبنود الفحص حسب احتياج كل مركز',
@@ -306,6 +318,7 @@ export const SITE_DATA = {
     {
       id: 'offline-first-sync-kit',
       num: '01',
+      shortTab: { en: 'Sync Kit', ar: 'المزامنة' },
       sceneType: 'offline-playground',
       repoUrl: 'https://github.com/HussienGhazal/offline-first-sync-kit',
       badge: { en: 'Open Source · MIT', ar: 'مفتوح المصدر · MIT' },
@@ -339,6 +352,7 @@ export const SITE_DATA = {
     {
       id: 'laravel-print-fallback',
       num: '02',
+      shortTab: { en: 'Print Route', ar: 'الطباعة' },
       sceneType: 'print-router',
       repoUrl: 'https://github.com/HussienGhazal/laravel-print-fallback',
       badge: { en: 'Open Source · MIT', ar: 'مفتوح المصدر · MIT' },
@@ -372,6 +386,7 @@ export const SITE_DATA = {
     {
       id: 'car-inspection',
       num: '03',
+      shortTab: { en: 'Car UI', ar: 'الفحص' },
       sceneType: 'car-gallery',
       repoUrl: null,
       badge: { en: 'Aalij.dev · Web UI', ar: 'Aalij.dev · واجهة ويب' },
@@ -406,6 +421,7 @@ export const SITE_DATA = {
     {
       id: 'chatwoot-gemini',
       num: '04',
+      shortTab: { en: 'AI Flow', ar: 'الذكاء' },
       sceneType: 'ai-workflow',
       repoUrl: null,
       badge: { en: 'Staging · In Progress', ar: 'بيئة تجريبية · قيد التطوير' },
@@ -447,8 +463,7 @@ export const SITE_DATA = {
         en: 'Touch-friendly Arabic cashier persisting orders locally in SQLite with thermal printing and automatic sync on reconnect.',
         ar: 'واجهة كاشير عربية باللمس تحفظ المبيعات محلياً في SQLite مع طباعة حرارية ومزامنة تلقائية.'
       },
-      stack: ['Flutter', 'Dart', 'SQLite'],
-      date: 'Jun 2026 – Jul 2026'
+      stack: ['Flutter', 'Dart', 'SQLite']
     },
     {
       id: 'zd-delivery',
@@ -458,8 +473,7 @@ export const SITE_DATA = {
         en: 'Customer app, driver dispatch app, and merchant dashboard with map pinning, distance pricing, and push notifications.',
         ar: 'تطبيق للعملاء وآخر للسائقين ولوحة متاجر مع تحديد الموقع وحساب المسافة وإشعارات فورية.'
       },
-      stack: ['Flutter', 'Laravel', 'Maps'],
-      date: 'Oct 2026'
+      stack: ['Flutter', 'Laravel', 'Maps']
     },
     {
       id: 'exchanger-pro',
@@ -469,8 +483,7 @@ export const SITE_DATA = {
         en: 'Mobile exchange app with direct receipt sharing, live WebSocket rate updates, and biometric login.',
         ar: 'تطبيق صرافة يدعم مشاركة الإيصال مباشرة وتحديث الأسعار لحظياً والدخول بالبصمة.'
       },
-      stack: ['Flutter', 'Go', 'WebSockets'],
-      date: null
+      stack: ['Flutter', 'Go', 'WebSockets']
     }
   ],
 
@@ -483,11 +496,11 @@ export const SITE_DATA = {
       bullets: {
         en: [
           'Built end-to-end mobile, web, and offline-first POS applications using Flutter, Go, Laravel, React, and Docker.',
-          'Prepared standardized technical design and CCTV implementation documentation for institutional projects.'
+          'Designed REST APIs, management dashboards, and repeatable Docker/Nginx CI/CD deployments.'
         ],
         ar: [
           'بناء تطبيقات جوال وويب وأنظمة نقاط بيع تعمل دون اتصال باستخدام Flutter وGo وLaravel وReact وDocker.',
-          'إعداد أدلة تصميم وتوثيق فني موحّد لمشاريع أنظمة ومراقبة.'
+          'تصميم واجهات REST API ولوحات إدارة وتجهيز النشر الآلي عبر Docker وNginx وCI/CD.'
         ]
       }
     },

@@ -96,13 +96,13 @@ export default function Hero({ lang, t, studio, featuredProjects, onCopyEmail, o
               </a>
             </div>
 
-            {/* Beat 5: Quiet Utility Links */}
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs sm:text-sm font-medium text-ink-secondary">
+            {/* Beat 5: Quiet Utility Links (>=44px tap targets on mobile) */}
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 pt-1 text-xs sm:text-sm font-medium text-ink-secondary">
               <a
                 href={studio.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 hover:text-cure transition-colors"
+                className="inline-flex items-center gap-1.5 min-h-[44px] px-2.5 -ms-2.5 rounded-lg hover:text-cure transition-colors"
               >
                 <LinkedInIcon className="w-4 h-4 text-cure" />
                 <span>LinkedIn</span>
@@ -111,7 +111,7 @@ export default function Hero({ lang, t, studio, featuredProjects, onCopyEmail, o
               <button
                 type="button"
                 onClick={handleCopy}
-                className="inline-flex items-center gap-1.5 hover:text-cure transition-colors"
+                className="inline-flex items-center gap-1.5 min-h-[44px] px-2.5 rounded-lg hover:text-cure transition-colors"
                 aria-live="polite"
               >
                 {copied ? (
@@ -125,7 +125,7 @@ export default function Hero({ lang, t, studio, featuredProjects, onCopyEmail, o
               <button
                 type="button"
                 onClick={onOpenCmd}
-                className="hidden lg:inline-flex items-center gap-1.5 text-ink-muted hover:text-ink transition-colors"
+                className="hidden lg:inline-flex items-center gap-1.5 min-h-[44px] px-2 rounded-lg text-ink-muted hover:text-ink transition-colors"
               >
                 <Terminal className="w-3.5 h-3.5" />
                 <kbd dir="ltr" className="font-mono-code text-xs px-1.5 py-0.5 rounded bg-surface border border-line">
@@ -136,20 +136,37 @@ export default function Hero({ lang, t, studio, featuredProjects, onCopyEmail, o
             </div>
           </div>
 
-          {/* Desktop-Only Compact Proof Index Card (hidden on mobile to keep fold <= 620px) */}
+          {/* Desktop-Only Live Architecture Pulse Card (hidden on mobile to keep fold tight) */}
           <aside
             onPointerMove={handleSpotlight}
             aria-label={t.hero.quickTitle}
-            className="hidden lg:block lg:col-span-5 spotlight-card editorial-card rounded-2xl p-6 shadow-editorial"
+            className="hidden lg:block lg:col-span-5 hero-rail-parallax spotlight-card editorial-card rounded-2xl p-6 shadow-editorial"
           >
-            <div className="flex items-center justify-between pb-4 mb-4 border-b border-line">
+            <div className="flex items-center justify-between pb-3.5 mb-3.5 border-b border-line">
               <div>
-                <h2 className="text-sm font-bold text-ink">{t.hero.quickTitle}</h2>
+                <p className="text-sm font-bold text-ink">{t.hero.quickTitle}</p>
                 <p className="text-xs text-ink-muted mt-0.5">{t.hero.quickSub}</p>
               </div>
               <span dir="ltr" className="font-mono-code text-xs text-cure font-semibold">
                 {studio.brand}
               </span>
+            </div>
+
+            {/* Minimal GPU-animated architecture pulse pipeline */}
+            <div
+              dir="ltr"
+              aria-hidden="true"
+              className="mb-4 px-3 py-2.5 rounded-xl bg-canvas border border-line space-y-2"
+            >
+              <div className="flex items-center justify-between text-[11px] font-mono-code font-semibold text-ink-secondary">
+                <span>Flutter</span>
+                <span>SQLite</span>
+                <span>Go</span>
+                <span className="text-cure">Docker</span>
+              </div>
+              <div className="relative h-1 rounded-full bg-line overflow-hidden">
+                <div className="arch-pulse-dot absolute inset-y-0 start-0 w-1/3 rounded-full bg-cure" />
+              </div>
             </div>
 
             <ul className="divide-y divide-line">
