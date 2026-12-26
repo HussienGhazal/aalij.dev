@@ -1,6 +1,26 @@
+@import '@fontsource/plus-jakarta-sans/latin-400.css';
+@import '@fontsource/plus-jakarta-sans/latin-600.css';
+@import '@fontsource/plus-jakarta-sans/latin-700.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-700.css';
+@import '@fontsource/ibm-plex-sans-arabic/latin-400.css';
+@import '@fontsource/ibm-plex-sans-arabic/latin-600.css';
+@import '@fontsource/ibm-plex-sans-arabic/latin-700.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Metric-matched Latin fallback to eliminate font-swap CLS */
+@font-face {
+  font-family: 'Plus Jakarta Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Roboto');
+  size-adjust: 103%;
+  ascent-override: 97%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
 
 :root {
   color-scheme: light;
@@ -9,68 +29,221 @@
   --elevated: 236 232 223;     /* #ECE8DF Warm Stone */
   --ink: 20 21 23;             /* #141517 Deep Charcoal Ink */
   --ink-secondary: 72 78 88;   /* #484E58 Graphite */
-  --ink-muted: 84 91 102;      /* #545B66 Muted Editorial (>6:1 WCAG AA) */
+  --ink-muted: 82 88 85;       /* #525855 >=6.5:1 on light surfaces */
   --cure: 15 92 77;            /* #0F5C4D Deep Botanical Teal */
   --cure-ink: 255 253 249;     /* #FFFDF9 */
-  --symptom: 194 65 45;        /* #C2412D Warm Terracotta */
+  --symptom: 184 59 40;        /* #B83B28 Deep Terracotta */
+  --spot-rgb: 15 92 77;
 }
 
-.dark {
+:root.dark {
   color-scheme: dark;
   --canvas: 17 18 20;          /* #111214 Matte Obsidian */
   --surface: 25 27 30;         /* #191B1E Warm Graphite */
   --elevated: 34 37 42;        /* #22252A Stone Dark */
   --ink: 243 239 230;          /* #F3EFE6 Warm Bone */
   --ink-secondary: 184 180 172;/* #B8B4AC */
-  --ink-muted: 160 156 148;    /* #A09C94 (>5.5:1 WCAG AA on dark) */
-  --cure: 79 209 181;          /* #4FD1B5 Matte Mint Teal */
-  --cure-ink: 17 18 20;        /* #111214 */
-  --symptom: 240 123 103;      /* #F07B67 Soft Coral Clay */
+  --ink-muted: 165 172 168;    /* #A5ACA8 >=7.5:1 on dark surfaces */
+  --cure: 79 209 181;          /* #4FD1B5 Lifted Mint Teal */
+  --cure-ink: 11 22 19;        /* #0B1613 (9.8:1 AAA on #4FD1B5) */
+  --symptom: 240 123 103;      /* #F07B67 Lifted Coral Clay (>=6.4:1) */
+  --spot-rgb: 79 209 181;
 }
 
 @layer base {
-  html[dir="rtl"] {
-    font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  html {
+    background-color: rgb(var(--canvas));
+    color: rgb(var(--ink));
   }
 
+  /* Strict per-script font binding: EN never fetches Arabic, AR never fetches Plus Jakarta Sans */
+  html[lang="en"],
   html[dir="ltr"] {
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Plus Jakarta Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+
+  html[lang="ar"],
+  html[dir="rtl"] {
+    font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+
+  html[dir="rtl"] body {
+    line-height: 1.78;
+  }
+
+  html[dir="rtl"] h1,
+  html[dir="rtl"] h2,
+  html[dir="rtl"] h3,
+  html[dir="rtl"] h4,
+  html[dir="rtl"] span,
+  html[dir="rtl"] a,
+  html[dir="rtl"] button {
+    letter-spacing: 0 !important;
   }
 
   .font-mono-code {
-    font-family: 'IBM Plex Mono', 'IBM Plex Sans Arabic', ui-monospace, monospace;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
     unicode-bidi: isolate;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
   }
 }
 
-/* Fluid Typography complying with WCAG 1.4.4 (max <= 2.5 * min) */
+/* Explicit rem line-heights lock vertical boxes to eliminate CLS */
 .text-display-hero {
-  font-size: clamp(1.95rem, 1.35rem + 2.3vw, 3.55rem);
-  line-height: 1.24;
+  font-size: clamp(2.05rem, 1.4rem + 2.5vw, 3.65rem);
+  line-height: clamp(2.55rem, 1.9rem + 2.75vw, 4.1rem);
+}
+
+html[dir="rtl"] .text-display-hero {
+  font-size: clamp(1.95rem, 1.35rem + 2.3vw, 3.35rem);
+  line-height: clamp(2.85rem, 2.15rem + 2.85vw, 4.45rem);
 }
 
 .text-display-section {
-  font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.65rem);
-  line-height: 1.28;
+  font-size: clamp(1.65rem, 1.25rem + 1.4vw, 2.45rem);
+  line-height: clamp(2.15rem, 1.7rem + 1.6vw, 3rem);
+}
+
+html[dir="rtl"] .text-display-section {
+  line-height: clamp(2.45rem, 1.95rem + 1.8vw, 3.35rem);
+}
+
+/* Subtle architectural dot grid behind Hero */
+.hero-grid-bg {
+  background-image: radial-gradient(rgb(var(--ink) / 0.11) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, #000 35%, transparent 100%);
 }
 
 /* Editorial Cards & Surfaces */
 .editorial-card {
   background-color: rgb(var(--surface));
   border: 1px solid rgb(var(--ink) / 0.11);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .editorial-card:hover {
-  border-color: rgb(var(--ink) / 0.24);
-  box-shadow: 0 12px 32px -14px rgb(20 21 23 / 0.12);
+  border-color: rgb(var(--ink) / 0.22);
 }
 
-.dark .editorial-card:hover {
-  box-shadow: 0 14px 34px -14px rgb(0 0 0 / 0.55);
+/* Cursor Hairline Spotlight (desktop fine pointer only) */
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card {
+    position: relative;
+  }
+
+  .spotlight-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(
+      340px circle at var(--mx, 50%) var(--my, 50%),
+      rgb(var(--spot-rgb) / 0.42),
+      transparent 42%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.28s ease;
+    pointer-events: none;
+  }
+
+  .spotlight-card:hover::before {
+    opacity: 1;
+  }
 }
 
-/* Native <dialog> Modals (Modern Web Guidance) */
+/* Scroll Progress Hairline (CSS Scroll-Driven Animation, zero JS listener) */
+.scroll-progress-bar {
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+html[dir="rtl"] .scroll-progress-bar {
+  transform-origin: right center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    @keyframes aalij-scroll-progress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    .scroll-progress-bar {
+      animation: aalij-scroll-progress auto linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0% 100%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress-bar {
+    display: none;
+  }
+}
+
+/* Scroll-Drawn Experience Timeline Rail */
+.timeline-draw-line {
+  transform-origin: top center;
+  transform: scaleY(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+    @keyframes aalij-timeline-draw {
+      from { transform: scaleY(0.08); }
+      to { transform: scaleY(1); }
+    }
+
+    .timeline-draw-line {
+      animation: aalij-timeline-draw auto linear both;
+      animation-timeline: view();
+      animation-range: entry 15% cover 70%;
+    }
+  }
+}
+
+/* Living Stage Crossfade (compositor-only opacity + translate) */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes stage-fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .stage-scene-enter {
+    animation: stage-fade-in 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes packet-pulse {
+    0% { opacity: 0.25; transform: translateX(0); }
+    50% { opacity: 1; transform: translateX(10px); }
+    100% { opacity: 0.25; transform: translateX(20px); }
+  }
+
+  .packet-flow {
+    animation: packet-pulse 0.8s ease-in-out infinite;
+  }
+}
+
+/* Native <dialog> Modals */
 dialog:modal {
   overscroll-behavior: contain;
 }
@@ -78,7 +251,7 @@ dialog:modal {
 dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background: rgba(17, 18, 20, 0.58);
+  background: rgba(14, 15, 17, 0.62);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
 }
@@ -98,21 +271,11 @@ dialog::backdrop {
       transform: translateY(0) scale(1);
     }
   }
+}
 
-  dialog.mobile-drawer[open] .drawer-sheet {
-    animation: drawer-slide-in 0.26s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  @keyframes drawer-slide-in {
-    from {
-      opacity: 0;
-      transform: translateY(-8px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
+/* Smooth accordion indicator */
+details summary::-webkit-details-marker {
+  display: none;
 }
 
 /* Subtle Custom Scrollbar */

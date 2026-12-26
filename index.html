@@ -1,120 +1,19 @@
 <!doctype html>
-<html lang="ar" dir="rtl" class="scroll-smooth">
+<html lang="en" dir="ltr" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="canonical" href="https://aalij.dev/" />
-
-    <!-- Automatic OS Dark/Light detection with manual override support -->
-    <script>
-      (function () {
-        try {
-          var saved = localStorage.getItem('aalij-theme');
-          var prefersDark =
-            window.matchMedia &&
-            window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (saved === 'dark' || (!saved && prefersDark)) {
-            document.documentElement.classList.add('dark');
-          } else {
-            document.documentElement.classList.remove('dark');
-          }
-        } catch (e) {}
-      })();
-    </script>
-
-    <!-- Primary SEO Meta Tags -->
-    <title>Aalij.dev | حسين غزال — مطوّر برمجيات (Flutter, Go, Laravel, React)</title>
-    <meta name="title" content="Aalij.dev | حسين غزال — مطوّر برمجيات (Flutter, Go, Laravel, React)" />
-    <meta
-      name="description"
-      content="الموقع الشخصي لحسين غزال (Aalij.dev) — مطوّر برمجيات أبني تطبيقات الجوال والويب وأنظمة نقاط البيع التي تعمل دون اتصال بالإنترنت باستخدام Flutter وGo وLaravel وReact وDocker."
-    />
-    <meta name="author" content="Hussien Ghazal | Aalij.dev" />
-    <meta name="robots" content="index, follow" />
-
-    <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Aalij.dev" />
-    <meta property="og:locale" content="ar_SY" />
-    <meta property="og:locale:alternate" content="en_US" />
-    <meta property="og:url" content="https://aalij.dev/" />
-    <meta property="og:title" content="Aalij.dev | حسين غزال — مطوّر برمجيات" />
-    <meta
-      property="og:description"
-      content="أكتشف أصل المشكلة في عملك وأبني لها الحل البرمجي الأبسط والأوضح — تطبيقات جوال، أنظمة ويب، ومشاريع مفتوحة المصدر."
-    />
-    <meta property="og:image" content="https://aalij.dev/og-image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Aalij.dev — Hussien Ghazal, Software Developer (Flutter, Go, Laravel, React, Docker)" />
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://aalij.dev/" />
-    <meta name="twitter:title" content="Aalij.dev | حسين غزال — مطوّر برمجيات" />
-    <meta
-      name="twitter:description"
-      content="تطوير تطبيقات الجوال والويب وأنظمة نقاط البيع باستخدام Flutter وGo وLaravel وReact وDocker."
-    />
-    <meta name="twitter:image" content="https://aalij.dev/og-image.png" />
-
-    <!-- Theme Color -->
+    <!--THEME_SCRIPT_START-->
+    <script>(function(){try{var s=localStorage.getItem('aalij-theme');var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;if(s==='dark'||(!s&&d)){document.documentElement.classList.add('dark');}else{document.documentElement.classList.remove('dark');}}catch(e){}})();</script>
+    <!--THEME_SCRIPT_END-->
+    <!--SEO_HEAD-->
     <meta name="theme-color" content="#F6F4EE" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)" />
-
-    <!-- Structured Data (JSON-LD) -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Person",
-            "name": "Hussien Ghazal",
-            "alternateName": "حسين غزال",
-            "jobTitle": "Software Developer",
-            "url": "https://aalij.dev/",
-            "email": "mailto:info@aalij.dev",
-            "sameAs": [
-              "https://www.linkedin.com/in/hussien-ghazal/",
-              "https://github.com/HussienGhazal"
-            ],
-            "knowsAbout": [
-              "Flutter",
-              "Dart",
-              "Go",
-              "Laravel",
-              "React",
-              "TypeScript",
-              "Docker",
-              "CI/CD"
-            ]
-          },
-          {
-            "@type": "WebSite",
-            "name": "Aalij.dev",
-            "url": "https://aalij.dev/",
-            "inLanguage": ["ar", "en"],
-            "author": {
-              "@type": "Person",
-              "name": "Hussien Ghazal"
-            }
-          }
-        ]
-      }
-    </script>
-
-    <!-- Google Fonts: IBM Plex Sans Arabic, Plus Jakarta Sans, IBM Plex Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
   </head>
-  <body class="bg-canvas text-ink antialiased selection:bg-cure/20 selection:text-cure min-h-[100dvh] relative overflow-x-hidden font-ar">
-    <div id="root"></div>
+  <body class="bg-canvas text-ink antialiased selection:bg-cure/20 selection:text-cure min-h-[100dvh] relative overflow-x-hidden">
+    <div id="root"><!--APP_HTML--></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
