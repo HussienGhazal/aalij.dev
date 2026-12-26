@@ -15,7 +15,7 @@ export default function DiagnosisPhilosophy({ lang, t, onSelectSaas }) {
         {/* Asymmetric Editorial Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-14">
           <div className="lg:col-span-7 space-y-3">
-            <span className="inline-block text-xs font-mono-code font-semibold text-cure tracking-wide">
+            <span className="inline-block text-xs font-semibold text-cure tracking-wide">
               {philosophy.badge}
             </span>
             <h2
@@ -40,7 +40,7 @@ export default function DiagnosisPhilosophy({ lang, t, onSelectSaas }) {
               className="py-6 sm:p-6 flex flex-col justify-between gap-4 hover:bg-canvas/70 transition-colors"
             >
               <div className="flex items-center justify-between">
-                <span className="font-mono-code text-sm font-semibold text-cure">
+                <span dir="ltr" className="font-mono-code text-sm font-semibold text-cure">
                   {stage.number}
                 </span>
                 <span className="w-8 h-px bg-line-strong" />
@@ -61,7 +61,7 @@ export default function DiagnosisPhilosophy({ lang, t, onSelectSaas }) {
         <div className="editorial-card rounded-2xl p-6 sm:p-8 lg:p-10">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-8 border-b border-line">
             <div className="space-y-2 max-w-2xl">
-              <span className="text-xs font-mono-code font-semibold text-cure block">
+              <span className="text-xs font-semibold text-cure block">
                 {comparison.tag}
               </span>
               <h3 className="text-xl sm:text-2xl font-bold text-ink">

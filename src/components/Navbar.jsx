@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Globe, ArrowUpRight, Menu, X, Sun, Moon, MessageSquare } from 'lucide-react';
+import { Globe, ArrowUpRight, Menu, X, Sun, Moon, Mail } from 'lucide-react';
 
 export function AalijLogoMark({ className = 'w-8 h-8' }) {
   return (
@@ -99,6 +99,10 @@ export default function Navbar({ lang, setLang, theme, toggleTheme, t, profile }
     { href: '#contact', label: t.nav.contact }
   ];
 
+  const langToggleLabel = lang === 'ar' ? 'EN' : 'عربي';
+  const langToggleAria =
+    lang === 'ar' ? 'EN — Switch to English' : 'عربي — التبديل إلى العربية';
+
   return (
     <>
       <header
@@ -114,7 +118,6 @@ export default function Navbar({ lang, setLang, theme, toggleTheme, t, profile }
             <a
               href="#"
               className="group flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-cure rounded-lg"
-              aria-label={lang === 'ar' ? 'عالِج ديف — الصفحة الرئيسية' : 'Aalij Dev — Home'}
             >
               <AalijLogoMark className="w-9 h-9 shrink-0 transition-transform duration-300 group-hover:scale-105" />
               <div className="flex flex-col leading-tight">
@@ -122,10 +125,16 @@ export default function Navbar({ lang, setLang, theme, toggleTheme, t, profile }
                   <span className="text-base sm:text-lg font-bold tracking-tight text-ink">
                     {profile.name[lang]}
                   </span>
-                  <span className="text-ink-muted/50 text-xs">/</span>
-                  <span className="font-mono-code text-xs sm:text-sm font-medium text-cure">
-                    aalij.dev
-                  </span>
+                  {lang === 'ar' && (
+                    <>
+                      <span className="text-ink-muted text-xs" aria-hidden="true">
+                        /
+                      </span>
+                      <span dir="ltr" className="font-mono-code text-xs sm:text-sm font-medium text-cure">
+                        aalij.dev
+                      </span>
+                    </>
+                  )}
                 </div>
                 <span className="text-[11px] text-ink-muted font-medium hidden sm:block">
                   {profile.subtitle[lang]}
@@ -165,10 +174,12 @@ export default function Navbar({ lang, setLang, theme, toggleTheme, t, profile }
                 type="button"
                 onClick={() => setLang((prev) => (prev === 'ar' ? 'en' : 'ar'))}
                 className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-line bg-surface text-ink-secondary hover:text-ink hover:border-line-strong transition-colors"
-                aria-label={lang === 'ar' ? 'Switch to English' : 'التحويل إلى العربية'}
+                aria-label={langToggleAria}
               >
                 <Globe className="w-3.5 h-3.5 text-cure" />
-                <span className="font-mono-code">{lang === 'ar' ? 'EN' : 'عربي'}</span>
+                <span className={lang === 'ar' ? 'font-mono-code' : ''} dir={lang === 'ar' ? 'ltr' : 'rtl'}>
+                  {langToggleLabel}
+                </span>
               </button>
 
               <a
@@ -195,10 +206,12 @@ export default function Navbar({ lang, setLang, theme, toggleTheme, t, profile }
                 type="button"
                 onClick={() => setLang((prev) => (prev === 'ar' ? 'en' : 'ar'))}
                 className="px-2.5 py-2 text-xs font-semibold rounded-lg border border-line bg-surface text-ink-secondary hover:text-ink flex items-center gap-1"
-                aria-label="Switch Language"
+                aria-label={langToggleAria}
               >
                 <Globe className="w-3.5 h-3.5 text-cure" />
-                <span className="font-mono-code">{lang === 'ar' ? 'EN' : 'ع'}</span>
+                <span className={lang === 'ar' ? 'font-mono-code' : ''} dir={lang === 'ar' ? 'ltr' : 'rtl'}>
+                  {langToggleLabel}
+                </span>
               </button>
 
               <button
@@ -245,7 +258,9 @@ export default function Navbar({ lang, setLang, theme, toggleTheme, t, profile }
                   <span className="text-base font-bold text-ink block">
                     {profile.name[lang]}
                   </span>
-                  <span className="font-mono-code text-[11px] text-cure">aalij.dev</span>
+                  <span dir="ltr" className="font-mono-code text-[11px] text-cure">
+                    aalij.dev
+                  </span>
                 </div>
               </div>
 
@@ -272,7 +287,9 @@ export default function Navbar({ lang, setLang, theme, toggleTheme, t, profile }
                   className="flex items-center justify-between px-4 py-3.5 rounded-xl text-base font-semibold text-ink hover:bg-surface border border-transparent hover:border-line transition-colors"
                 >
                   <span>{link.label}</span>
-                  <span className="font-mono-code text-xs text-ink-muted">0{idx + 1}</span>
+                  <span dir="ltr" className="font-mono-code text-xs text-ink-muted">
+                    0{idx + 1}
+                  </span>
                 </a>
               ))}
             </nav>
@@ -289,15 +306,13 @@ export default function Navbar({ lang, setLang, theme, toggleTheme, t, profile }
             </button>
 
             <a
-              href={profile.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={`mailto:${profile.email}`}
               onClick={closeDrawer}
               className="flex items-center justify-center gap-2 w-full py-3 text-sm font-medium rounded-xl border border-line bg-surface text-ink hover:border-line-strong transition-colors"
             >
-              <MessageSquare className="w-4 h-4 text-cure" />
+              <Mail className="w-4 h-4 text-cure" />
               <span dir="ltr" className="font-mono-code text-xs">
-                {profile.phone}
+                {profile.email}
               </span>
             </a>
           </div>

@@ -1,0 +1,27 @@
+# Aalij.dev
+
+> Personal portfolio of Hussien Ghazal — Software Developer building end-to-end mobile and web applications with Flutter, Go, Laravel, React, TypeScript, and Docker.
+
+## About
+
+- **Developer:** Hussien Ghazal (Software Developer)
+- **Brand:** Aalij.dev
+- **Location:** Hama, Syria — available for local, regional, and remote collaboration
+- **Core Stack:** Flutter, Dart, Go, Laravel, PHP, React, TypeScript, PostgreSQL, MySQL, Docker, CI/CD
+- **AI Workflows:** AI automation and workflow integration (pre-production/staging projects explicitly labeled)
+
+## Selected Projects & Open Source
+
+- [Car Inspection Web Platform](https://aalij.dev/#projects): Digital vehicle inspection workflow with interactive body diagram, dyno test comparison, custom templates, and PDF report generation (React, Laravel, MySQL).
+- [Farawla POS](https://aalij.dev/#projects): Offline-first point-of-sale cashier built with Flutter/Dart and SQLite for uninterrupted local operation and automatic sync.
+- [ZD Delivery System](https://aalij.dev/#projects): Multi-app delivery workflow connecting customer orders, driver dispatch, and merchant control panels (Flutter, Laravel).
+- [Exchanger Pro](https://aalij.dev/#projects): Mobile currency exchange application with live rate sync, receipt sharing, and biometric authentication (Flutter, Go).
+- [offline-first-sync-kit](https://github.com/HussienGhazal/offline-first-sync-kit): Open-source MIT starter combining Go 1.22, Pure Dart, and Flutter BLoC/Cubit for offline-first synchronization with Docker and CI.
+- [laravel-print-fallback](https://github.com/HussienGhazal/laravel-print-fallback): Open-source MIT PHP/Laravel package demonstrating server-side LAN print routing (RAW TCP 9100 / Spooler / CUPS) with a client-side iframe fallback for cloud deployments.
+
+## Contact & Links
+
+- Website: https://aalij.dev/
+- Email: info@aalij.dev
+- GitHub: https://github.com/HussienGhazal
+- LinkedIn: https://www.linkedin.com/in/hussien-ghazal/

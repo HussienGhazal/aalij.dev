@@ -1,10 +1,44 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { ArrowDown, ArrowUpRight, Stethoscope, Search, Activity, CheckCircle2 } from 'lucide-react';
 
-export default function Hero({ lang, t }) {
+const LinkedInIcon = ({ className = 'w-4 h-4' }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+    <rect x="2" y="9" width="4" height="12" />
+    <circle cx="4" cy="4" r="2" />
+  </svg>
+);
+
+const GitHubIcon = ({ className = 'w-4 h-4' }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+  </svg>
+);
+
+export default function Hero({ lang, t, profile }) {
   const [selectedLensIndex, setSelectedLensIndex] = useState(0);
+  const tabRefs = useRef([]);
   const lensCases = t.hero.lens.cases;
   const activeCase = lensCases[selectedLensIndex] || lensCases[0];
+
+  const handleTabKeyDown = (e, idx) => {
+    const count = lensCases.length;
+    let nextIdx = null;
+    if (e.key === 'ArrowRight') {
+      nextIdx = lang === 'ar' ? (idx - 1 + count) % count : (idx + 1) % count;
+    } else if (e.key === 'ArrowLeft') {
+      nextIdx = lang === 'ar' ? (idx + 1) % count : (idx - 1 + count) % count;
+    } else if (e.key === 'Home') {
+      nextIdx = 0;
+    } else if (e.key === 'End') {
+      nextIdx = count - 1;
+    }
+    if (nextIdx !== null) {
+      e.preventDefault();
+      setSelectedLensIndex(nextIdx);
+      tabRefs.current[nextIdx]?.focus();
+    }
+  };
 
   return (
     <section
@@ -29,12 +63,28 @@ export default function Hero({ lang, t }) {
               {t.hero.title_line}
             </h1>
 
-            <p className="text-base sm:text-lg text-ink-secondary leading-relaxed max-w-2xl mb-8">
+            <p className="text-base sm:text-lg text-ink-secondary leading-relaxed max-w-2xl mb-6">
               {t.hero.subtitle}
             </p>
 
+            {/* Core Stack Chips + Direct Developer Profiles */}
+            <div className="flex flex-wrap items-center gap-2 mb-8">
+              <span className="text-xs font-semibold text-ink-muted me-1">
+                {t.hero.stack_label}
+              </span>
+              {profile.stack.map((item) => (
+                <span
+                  key={item}
+                  dir="ltr"
+                  className="font-mono-code text-xs px-2.5 py-1 rounded-lg bg-surface border border-line text-ink-secondary"
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
+
             {/* Primary & Secondary Actions */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-12">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-6">
               <a
                 href="#contact"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-cure text-cure-ink font-semibold text-sm sm:text-base hover:opacity-90 active:scale-[0.98] transition-all shadow-editorial"
@@ -52,14 +102,38 @@ export default function Hero({ lang, t }) {
               </a>
             </div>
 
-            {/* 4 Grounded Team Pillars */}
+            {/* Quiet Profile Links */}
+            <div className="flex flex-wrap items-center gap-4 mb-10 text-xs font-semibold text-ink-secondary">
+              <a
+                href={profile.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-cure transition-colors"
+              >
+                <GitHubIcon className="w-4 h-4 text-cure" />
+                <span dir="ltr" className="font-mono-code">github.com/HussienGhazal</span>
+              </a>
+              <span className="hidden sm:inline text-ink-muted" aria-hidden="true">•</span>
+              <a
+                href={profile.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-cure transition-colors"
+              >
+                <LinkedInIcon className="w-4 h-4 text-cure" />
+                <span dir="ltr" className="font-mono-code">linkedin.com/in/hussien-ghazal</span>
+              </a>
+            </div>
+
+            {/* 4 Grounded Pillars */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-5 pt-7 border-t border-line">
               {t.hero.pillars.map((pillar, idx) => (
                 <div key={idx} className="space-y-1">
                   <span
-                    className={`font-mono-code text-xl sm:text-2xl font-semibold block ${
-                      idx % 2 === 0 ? 'text-cure' : 'text-ink'
-                    }`}
+                    dir={pillar.isMono ? 'ltr' : undefined}
+                    className={`${
+                      pillar.isMono ? 'font-mono-code text-sm sm:text-base whitespace-nowrap' : 'text-lg sm:text-xl'
+                    } font-bold block ${idx % 2 === 0 ? 'text-cure' : 'text-ink'}`}
                   >
                     {pillar.value}
                   </span>
@@ -92,7 +166,7 @@ export default function Hero({ lang, t }) {
                     </p>
                   </div>
                 </div>
-                <span className="font-mono-code text-[11px] text-ink-muted shrink-0">
+                <span dir="ltr" className="font-mono-code text-[11px] text-ink-muted shrink-0">
                   0{selectedLensIndex + 1} / 0{lensCases.length}
                 </span>
               </div>
@@ -105,10 +179,17 @@ export default function Hero({ lang, t }) {
                     return (
                       <button
                         key={item.id}
+                        ref={(el) => {
+                          tabRefs.current[idx] = el;
+                        }}
+                        id={`lens-tab-${item.id}`}
                         type="button"
                         role="tab"
                         aria-selected={isSelected}
+                        aria-controls="lens-tabpanel"
+                        tabIndex={isSelected ? 0 : -1}
                         onClick={() => setSelectedLensIndex(idx)}
+                        onKeyDown={(e) => handleTabKeyDown(e, idx)}
                         className={`px-2.5 py-2 rounded-lg text-xs font-semibold transition-all text-center border ${
                           isSelected
                             ? 'bg-ink text-canvas border-ink'
@@ -123,7 +204,13 @@ export default function Hero({ lang, t }) {
               </div>
 
               {/* Live Diagnosis Breakdown */}
-              <div className="p-5 space-y-3.5 bg-surface">
+              <div
+                id="lens-tabpanel"
+                role="tabpanel"
+                aria-labelledby={`lens-tab-${activeCase.id}`}
+                tabIndex={0}
+                className="p-5 space-y-3.5 bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cure"
+              >
                 {/* 1. Surface Symptom */}
                 <div className="p-3.5 rounded-xl bg-symptom/5 border border-symptom/20 space-y-1">
                   <div className="flex items-center gap-1.5 text-xs font-bold text-symptom">
@@ -170,8 +257,8 @@ export default function Hero({ lang, t }) {
             <blockquote className="text-base sm:text-xl font-semibold text-ink leading-relaxed max-w-4xl">
               &ldquo;{t.hero.manifesto.quote}&rdquo;
             </blockquote>
-            <div className="shrink-0 flex items-center gap-2 text-xs font-mono-code text-ink-muted">
-              <span className="w-5 h-px bg-cure inline-block" />
+            <div className="shrink-0 flex items-center gap-2 text-xs font-medium text-ink-muted">
+              <span className="w-5 h-px bg-cure inline-block" aria-hidden="true" />
               <span>{t.hero.manifesto.tag}</span>
             </div>
           </div>

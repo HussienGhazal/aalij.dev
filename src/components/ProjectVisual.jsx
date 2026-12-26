@@ -1,5 +1,5 @@
 import React from 'react';
-import { Lock, Maximize2 } from 'lucide-react';
+import { Lock, Maximize2, Code2 } from 'lucide-react';
 
 function SchematicDiagram({ visualType }) {
   switch (visualType) {
@@ -62,6 +62,7 @@ function SchematicDiagram({ visualType }) {
       );
 
     case 'multi-tenant':
+    default:
       return (
         <svg viewBox="0 0 360 190" fill="none" className="w-full h-full" aria-hidden="true">
           {[54, 146, 238].map((x, idx) => (
@@ -76,70 +77,6 @@ function SchematicDiagram({ visualType }) {
           <path d="M92 142H268" className="stroke-cure" strokeWidth="2.5" strokeLinecap="round" />
         </svg>
       );
-
-    case 'nutrition-hub':
-      return (
-        <svg viewBox="0 0 360 190" fill="none" className="w-full h-full" aria-hidden="true">
-          <circle cx="180" cy="95" r="44" className="fill-surface stroke-cure" strokeWidth="2.2" />
-          <circle cx="180" cy="95" r="24" className="fill-cure/15 stroke-cure" strokeWidth="1.8" />
-          <path d="M170 95L177 102L192 87" className="stroke-cure" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-          {[
-            { cx: 74, cy: 58, accent: false },
-            { cx: 74, cy: 132, accent: true },
-            { cx: 286, cy: 58, accent: true },
-            { cx: 286, cy: 132, accent: false }
-          ].map((node, i) => (
-            <g key={i}>
-              <path d={`M${node.cx} ${node.cy} L180 95`} className="stroke-line-strong" strokeWidth="1.6" strokeDasharray="4 4" />
-              <circle cx={node.cx} cy={node.cy} r="18" className="fill-surface stroke-line-strong" strokeWidth="1.6" />
-              <circle cx={node.cx} cy={node.cy} r="6" className={node.accent ? 'fill-symptom' : 'fill-cure'} />
-            </g>
-          ))}
-        </svg>
-      );
-
-    case 'commerce-rtl':
-      return (
-        <svg viewBox="0 0 360 190" fill="none" className="w-full h-full" aria-hidden="true">
-          <rect x="122" y="28" width="116" height="134" rx="16" className="fill-surface stroke-line-strong" strokeWidth="2" />
-          <rect x="136" y="46" width="88" height="44" rx="8" className="fill-cure/15 stroke-cure" strokeWidth="1.6" />
-          <rect x="136" y="100" width="40" height="34" rx="6" className="fill-canvas stroke-line-strong" strokeWidth="1.2" />
-          <rect x="184" y="100" width="40" height="34" rx="6" className="fill-canvas stroke-line-strong" strokeWidth="1.2" />
-          <rect x="148" y="142" width="64" height="10" rx="5" className="fill-cure" />
-          <circle cx="80" cy="70" r="14" className="fill-surface stroke-symptom" strokeWidth="2" />
-          <circle cx="280" cy="118" r="14" className="fill-surface stroke-cure" strokeWidth="2" />
-        </svg>
-      );
-
-    case 'loyalty-audit':
-      return (
-        <svg viewBox="0 0 360 190" fill="none" className="w-full h-full" aria-hidden="true">
-          <circle cx="118" cy="95" r="48" className="fill-surface stroke-cure" strokeWidth="2.2" />
-          <path d="M118 47V143M70 95H166M84 61L152 129M152 61L84 129" className="stroke-line-strong" strokeWidth="1.4" />
-          <circle cx="118" cy="95" r="12" className="fill-cure" />
-          <path d="M166 95H204" className="stroke-cure" strokeWidth="2.5" />
-          <rect x="204" y="48" width="110" height="94" rx="10" className="fill-surface stroke-line-strong" strokeWidth="1.6" />
-          <path d="M222 72H296M222 95H284M222 118H272" className="stroke-cure" strokeWidth="2.5" strokeLinecap="round" />
-          <circle cx="294" cy="118" r="5" className="fill-symptom" />
-        </svg>
-      );
-
-    case 'kitchen-pos':
-    default:
-      return (
-        <svg viewBox="0 0 360 190" fill="none" className="w-full h-full" aria-hidden="true">
-          <rect x="42" y="46" width="84" height="98" rx="10" className="fill-surface stroke-cure" strokeWidth="2" />
-          <rect x="54" y="60" width="60" height="22" rx="5" className="fill-cure/15" />
-          <rect x="54" y="92" width="26" height="20" rx="4" className="fill-canvas stroke-line-strong" strokeWidth="1.2" />
-          <rect x="88" y="92" width="26" height="20" rx="4" className="fill-canvas stroke-line-strong" strokeWidth="1.2" />
-          <path d="M126 95H166" className="stroke-cure" strokeWidth="2.5" />
-          <rect x="166" y="54" width="66" height="82" rx="10" className="fill-surface stroke-symptom" strokeWidth="2" />
-          <path d="M182 78H216M182 96H210M182 114H202" className="stroke-ink/40" strokeWidth="2.5" strokeLinecap="round" />
-          <path d="M232 95H264" className="stroke-cure" strokeWidth="2.5" />
-          <rect x="264" y="64" width="54" height="62" rx="10" className="fill-cure/15 stroke-cure" strokeWidth="2" />
-          <path d="M280 95L288 103L304 86" className="stroke-cure" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      );
   }
 }
 
@@ -152,37 +89,43 @@ export default function ProjectVisual({
 }) {
   const hasScreenshots = project.screenshots && project.screenshots.length > 0;
   const primaryShot = hasScreenshots ? project.screenshots[0] : null;
+  const isInteractive = Boolean(onClick);
+  const WrapperTag = isInteractive ? 'button' : 'div';
+  const wrapperProps = isInteractive
+    ? {
+        type: 'button',
+        onClick,
+        'aria-label': `${t.projects.open_case}: ${project.title[lang]}`
+      }
+    : {};
 
   if (hasScreenshots && primaryShot) {
     return (
-      <div
-        onClick={onClick}
-        role={onClick ? 'button' : undefined}
-        tabIndex={onClick ? 0 : undefined}
-        onKeyDown={
-          onClick
-            ? (e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  onClick();
-                }
-              }
-            : undefined
-        }
-        aria-label={onClick ? `${t.projects.open_case}: ${project.title[lang]}` : undefined}
-        className={`relative aspect-[16/10] bg-elevated overflow-hidden border-b border-line group/img ${
-          onClick ? 'cursor-pointer' : ''
-        }`}
-      >
-        <img
-          src={primaryShot.src}
-          alt={project.title[lang]}
-          className="w-full h-full object-cover object-top transition-transform duration-500 group-hover/img:scale-[1.03]"
-          decoding="async"
-        />
+      <div className="relative aspect-[16/10] bg-elevated overflow-hidden border-b border-line group/img">
+        <WrapperTag
+          {...wrapperProps}
+          className={`block w-full h-full text-start ${
+            isInteractive
+              ? 'cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cure'
+              : ''
+          }`}
+        >
+          <img
+            src={primaryShot.src}
+            alt={isInteractive ? '' : project.title[lang]}
+            width={1440}
+            height={900}
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover object-top transition-transform duration-500 group-hover/img:scale-[1.03]"
+          />
+        </WrapperTag>
 
         {!compact && (
-          <div className="absolute top-3 end-3 px-2.5 py-1 rounded-lg bg-surface/95 backdrop-blur-sm border border-line text-ink text-[11px] font-mono-code font-medium flex items-center gap-1.5 shadow-sm">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-3 end-3 px-2.5 py-1 rounded-lg bg-surface/95 backdrop-blur-sm border border-line text-ink text-[11px] font-medium flex items-center gap-1.5 shadow-sm"
+          >
             <Maximize2 className="w-3 h-3 text-cure" />
             <span>
               {t.projects.screens_count.replace('{count}', project.screenshots.length)}
@@ -194,42 +137,44 @@ export default function ProjectVisual({
   }
 
   return (
-    <div
-      onClick={onClick}
-      role={onClick ? 'button' : undefined}
-      tabIndex={onClick ? 0 : undefined}
-      onKeyDown={
-        onClick
-          ? (e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                onClick();
-              }
-            }
-          : undefined
-      }
-      aria-label={onClick ? `${t.projects.open_case}: ${project.title[lang]}` : undefined}
-      className={`relative aspect-[16/10] bg-elevated/65 overflow-hidden border-b border-line flex flex-col justify-between p-4 sm:p-5 ${
-        onClick ? 'cursor-pointer hover:bg-elevated/85 transition-colors' : ''
-      }`}
-    >
-      {/* Top Stamp Row */}
-      <div className="flex items-center justify-between gap-2 z-10">
-        <span className="font-mono-code text-[11px] font-semibold text-ink-muted px-2 py-0.5 rounded bg-surface border border-line">
-          {t.projects.case_prefix} {project.caseNumber}
+    <div className="relative aspect-[16/10] bg-elevated/65 overflow-hidden border-b border-line">
+      <WrapperTag
+        {...wrapperProps}
+        className={`w-full h-full flex flex-col justify-end p-4 sm:p-5 pt-12 text-start ${
+          isInteractive
+            ? 'cursor-pointer hover:bg-elevated/85 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cure'
+            : ''
+        }`}
+      >
+        {/* Architectural Schematic */}
+        <div className="w-full flex-1 min-h-0 flex items-center justify-center py-1">
+          <SchematicDiagram visualType={project.visualType} />
+        </div>
+      </WrapperTag>
+
+      {/* Top Stamp Row (sibling overlay so button accessible name has zero mismatch) */}
+      <div
+        aria-hidden={isInteractive ? 'true' : undefined}
+        className="pointer-events-none absolute top-4 inset-x-4 sm:top-5 sm:inset-x-5 flex items-center justify-between gap-2 z-10"
+      >
+        <span className="text-[11px] font-semibold text-ink-muted px-2 py-0.5 rounded bg-surface border border-line">
+          {t.projects.case_prefix}{' '}
+          <span dir="ltr" className="font-mono-code">
+            {project.caseNumber}
+          </span>
         </span>
 
-        {project.isPrivateClient && (
+        {project.isPrivateClient ? (
           <span className="inline-flex items-center gap-1 text-[11px] font-medium text-ink-secondary px-2 py-0.5 rounded bg-surface border border-line">
             <Lock className="w-3 h-3 text-cure shrink-0" />
             <span>{t.projects.privacy_tag}</span>
           </span>
-        )}
-      </div>
-
-      {/* Bespoke Architectural Schematic */}
-      <div className="flex-1 min-h-0 flex items-center justify-center py-1">
-        <SchematicDiagram visualType={project.visualType} />
+        ) : project.repoUrl ? (
+          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-cure px-2 py-0.5 rounded bg-surface border border-cure/30">
+            <Code2 className="w-3 h-3 shrink-0" />
+            <span>{t.projects.open_source_tag}</span>
+          </span>
+        ) : null}
       </div>
     </div>
   );

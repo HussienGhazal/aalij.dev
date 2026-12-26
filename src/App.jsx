@@ -7,7 +7,7 @@ import ProjectsShowcase from './components/ProjectsShowcase';
 import ServicesSection from './components/ServicesSection';
 import ContactSection from './components/ContactSection';
 import CaseStudyModal from './components/CaseStudyModal';
-import { ArrowUp, MessageSquare, Mail } from 'lucide-react';
+import { ArrowUp, Mail } from 'lucide-react';
 
 const LinkedInIcon = ({ className = 'w-4 h-4' }) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
@@ -23,8 +23,25 @@ const GitHubIcon = ({ className = 'w-4 h-4' }) => (
   </svg>
 );
 
+function getInitialLang() {
+  if (typeof window === 'undefined') return 'ar';
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const paramLang = params.get('lang');
+    if (paramLang === 'ar' || paramLang === 'en') {
+      return paramLang;
+    }
+    const saved = localStorage.getItem('aalij-lang');
+    if (saved === 'ar' || saved === 'en') {
+      return saved;
+    }
+  } catch {}
+  const navLang = (navigator.language || '').toLowerCase();
+  return navLang.startsWith('ar') ? 'ar' : 'en';
+}
+
 export default function App() {
-  const [lang, setLang] = useState('ar');
+  const [lang, setLang] = useState(getInitialLang);
   const [themeOverride, setThemeOverride] = useState(() => {
     try {
       const saved = localStorage.getItem('aalij-theme');
@@ -51,7 +68,7 @@ export default function App() {
   const profile = BRAND_DATA.studio;
   const projects = BRAND_DATA.projects;
 
-  // Sync HTML lang, dir, title, and font family
+  // Sync HTML lang, dir, title, font family, and persist choice
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
@@ -63,6 +80,9 @@ export default function App() {
       document.body.classList.remove('font-ar');
       document.body.classList.add('font-en');
     }
+    try {
+      localStorage.setItem('aalij-lang', lang);
+    } catch {}
   }, [lang, t.metaTitle]);
 
   // Listen to OS/browser dark-light changes automatically
@@ -138,7 +158,7 @@ export default function App() {
       />
 
       <main className="flex-1">
-        <Hero lang={lang} t={t} />
+        <Hero lang={lang} t={t} profile={profile} />
         <DiagnosisPhilosophy lang={lang} t={t} onSelectSaas={handleSelectSaas} />
         <ProjectsShowcase
           lang={lang}
@@ -193,7 +213,9 @@ export default function App() {
                 <div className="flex items-center gap-2 font-bold text-ink text-base">
                   <span>{profile.name[lang]}</span>
                   <span className="text-ink-muted text-xs">/</span>
-                  <span className="font-mono-code text-xs text-cure">aalij.dev</span>
+                  <span dir="ltr" className="font-mono-code text-xs text-cure">
+                    aalij.dev
+                  </span>
                 </div>
                 <p className="text-xs text-ink-muted">{t.footer.brand_tag}</p>
               </div>
@@ -218,17 +240,6 @@ export default function App() {
             </nav>
 
             <div className="flex items-center gap-2.5">
-              <a
-                href={profile.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded-lg bg-surface border border-line flex items-center justify-center text-ink-secondary hover:text-cure hover:border-cure/40 transition-colors"
-                title="WhatsApp"
-                aria-label="WhatsApp"
-              >
-                <MessageSquare className="w-4 h-4" />
-              </a>
-
               <a
                 href={`mailto:${profile.email}`}
                 className="w-9 h-9 rounded-lg bg-surface border border-line flex items-center justify-center text-ink-secondary hover:text-cure hover:border-cure/40 transition-colors"

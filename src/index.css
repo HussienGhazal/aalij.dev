@@ -9,7 +9,7 @@
   --elevated: 236 232 223;     /* #ECE8DF Warm Stone */
   --ink: 20 21 23;             /* #141517 Deep Charcoal Ink */
   --ink-secondary: 72 78 88;   /* #484E58 Graphite */
-  --ink-muted: 112 119 130;    /* #707782 Muted Editorial */
+  --ink-muted: 84 91 102;      /* #545B66 Muted Editorial (>6:1 WCAG AA) */
   --cure: 15 92 77;            /* #0F5C4D Deep Botanical Teal */
   --cure-ink: 255 253 249;     /* #FFFDF9 */
   --symptom: 194 65 45;        /* #C2412D Warm Terracotta */
@@ -22,7 +22,7 @@
   --elevated: 34 37 42;        /* #22252A Stone Dark */
   --ink: 243 239 230;          /* #F3EFE6 Warm Bone */
   --ink-secondary: 184 180 172;/* #B8B4AC */
-  --ink-muted: 136 132 124;    /* #88847C */
+  --ink-muted: 160 156 148;    /* #A09C94 (>5.5:1 WCAG AA on dark) */
   --cure: 79 209 181;          /* #4FD1B5 Matte Mint Teal */
   --cure-ink: 17 18 20;        /* #111214 */
   --symptom: 240 123 103;      /* #F07B67 Soft Coral Clay */
@@ -38,8 +38,7 @@
   }
 
   .font-mono-code {
-    font-family: 'IBM Plex Mono', ui-monospace, monospace !important;
-    direction: ltr !important;
+    font-family: 'IBM Plex Mono', 'IBM Plex Sans Arabic', ui-monospace, monospace;
     unicode-bidi: isolate;
   }
 }

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ShieldCheck, MessageSquare, FileText, ArrowUpRight } from 'lucide-react';
+import { ShieldCheck, MessageSquare, FileText, ArrowUpRight, ExternalLink } from 'lucide-react';
 import ProjectVisual from './ProjectVisual';
 
 export default function ProjectsShowcase({
@@ -39,7 +39,7 @@ export default function ProjectsShowcase({
         {/* Editorial Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-10">
           <div className="lg:col-span-7 space-y-3">
-            <span className="inline-block text-xs font-mono-code font-semibold text-cure tracking-wide">
+            <span className="inline-block text-xs font-semibold text-cure tracking-wide">
               {t.projects.badge}
             </span>
             <h2
@@ -62,10 +62,10 @@ export default function ProjectsShowcase({
           <p className="leading-relaxed">{t.projects.privacy_banner}</p>
         </div>
 
-        {/* Category Filter Tabs */}
+        {/* Category Filter Buttons */}
         <div
-          role="tablist"
-          aria-label={lang === 'ar' ? 'تصنيف الحالات' : 'Case file categories'}
+          role="group"
+          aria-label={lang === 'ar' ? 'تصنيف المشاريع' : 'Project categories'}
           className="flex flex-wrap items-center gap-2 mb-10 pb-6 border-b border-line"
         >
           {filterOptions.map((option) => {
@@ -74,8 +74,7 @@ export default function ProjectsShowcase({
               <button
                 key={option.id}
                 type="button"
-                role="tab"
-                aria-selected={active}
+                aria-pressed={active}
                 onClick={() => setActiveFilter(option.id)}
                 className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all ${
                   active
@@ -85,6 +84,7 @@ export default function ProjectsShowcase({
               >
                 <span>{option.label}</span>
                 <span
+                  dir="ltr"
                   className={`font-mono-code text-[11px] px-1.5 py-0.5 rounded ${
                     active ? 'bg-canvas/20 text-canvas' : 'bg-elevated text-ink-muted'
                   }`}
@@ -116,8 +116,11 @@ export default function ProjectsShowcase({
                 <div className="p-5 sm:p-6 space-y-4">
                   {/* Meta Row */}
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="font-mono-code font-semibold text-cure">
-                      {t.projects.case_prefix} {project.caseNumber}
+                    <span className="font-semibold text-cure">
+                      {t.projects.case_prefix}{' '}
+                      <span dir="ltr" className="font-mono-code">
+                        {project.caseNumber}
+                      </span>
                     </span>
                     <span className="text-ink-muted font-medium">
                       {project.sector[lang]}
@@ -157,6 +160,21 @@ export default function ProjectsShowcase({
                     </div>
                   </div>
 
+                  {/* Stack Chips */}
+                  {project.stack && project.stack.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {project.stack.map((tech) => (
+                        <span
+                          key={tech}
+                          dir="ltr"
+                          className="font-mono-code text-[11px] px-2 py-0.5 rounded-md bg-canvas border border-line text-ink-secondary"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
                   {/* Impact Highlight */}
                   <div className="pt-2 border-t border-line text-xs sm:text-sm text-ink-secondary leading-relaxed">
                     <span className="font-bold text-ink me-1.5">
@@ -178,15 +196,29 @@ export default function ProjectsShowcase({
                   <span>{t.projects.open_case}</span>
                 </button>
 
-                <button
-                  type="button"
-                  onClick={() => onRequestSimilar(project)}
-                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-cure text-cure-ink hover:opacity-90 active:scale-[0.98] text-xs sm:text-sm font-semibold transition-all"
-                >
-                  <MessageSquare className="w-3.5 h-3.5 shrink-0" />
-                  <span>{t.projects.request_similar}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 rtl:-scale-x-100 shrink-0" />
-                </button>
+                {project.repoUrl ? (
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-cure text-cure-ink hover:opacity-90 active:scale-[0.98] text-xs sm:text-sm font-semibold transition-all"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                    <span dir="ltr" className="font-mono-code">
+                      {t.projects.view_repo}
+                    </span>
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => onRequestSimilar(project)}
+                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-cure text-cure-ink hover:opacity-90 active:scale-[0.98] text-xs sm:text-sm font-semibold transition-all"
+                  >
+                    <MessageSquare className="w-3.5 h-3.5 shrink-0" />
+                    <span>{t.projects.request_similar}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 rtl:-scale-x-100 shrink-0" />
+                  </button>
+                )}
               </div>
             </article>
           ))}

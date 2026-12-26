@@ -4,7 +4,8 @@ import {
   ChevronLeft,
   ChevronRight,
   Lock,
-  MessageSquare,
+  Mail,
+  ExternalLink,
   ArrowUpRight,
   Activity,
   Search,
@@ -138,10 +139,13 @@ export default function CaseStudyModal({
           <div className="px-5 sm:px-7 py-4 bg-canvas border-b border-line flex items-start justify-between gap-4 shrink-0">
             <div className="space-y-1 min-w-0">
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="font-mono-code font-semibold text-cure">
-                  {t.projects.case_prefix} {project.caseNumber}
+                <span className="font-semibold text-cure">
+                  {t.projects.case_prefix}{' '}
+                  <span dir="ltr" className="font-mono-code">
+                    {project.caseNumber}
+                  </span>
                 </span>
-                <span className="text-ink-muted">•</span>
+                <span className="text-ink-muted" aria-hidden="true">•</span>
                 <span className="text-ink-secondary font-medium">{project.sector[lang]}</span>
                 {project.isPrivateClient && (
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface border border-line text-[11px] text-ink-muted">
@@ -150,12 +154,12 @@ export default function CaseStudyModal({
                   </span>
                 )}
               </div>
-              <h1
+              <h2
                 id="case-modal-title"
                 className="text-base sm:text-xl font-bold text-ink leading-snug"
               >
                 {project.title[lang]}
-              </h1>
+              </h2>
             </div>
 
             <button
@@ -172,19 +176,20 @@ export default function CaseStudyModal({
 
           {/* Scrollable Body */}
           <div className="flex-1 overflow-y-auto p-5 sm:p-7 space-y-6">
-            {/* Visual Showcase: Either Interactive Gallery OR NDA Schematic */}
+            {/* Visual Showcase: Either Interactive Gallery OR Schematic */}
             {total > 0 ? (
               <div className="space-y-3">
                 <div className="relative rounded-xl overflow-hidden border border-line bg-elevated">
                   <img
                     src={currentShot?.src}
                     alt={currentShot?.caption?.[lang] || project.title[lang]}
+                    width={1440}
+                    height={900}
                     className="w-full max-h-[46dvh] object-contain mx-auto bg-elevated"
                   />
 
                   {total > 1 && (
                     <>
-                      {/* Start-edge button = Previous in both LTR (left) and RTL (right) */}
                       <button
                         type="button"
                         onClick={handlePrev}
@@ -199,7 +204,6 @@ export default function CaseStudyModal({
                         )}
                       </button>
 
-                      {/* End-edge button = Next in both LTR (right) and RTL (left) */}
                       <button
                         type="button"
                         onClick={handleNext}
@@ -221,7 +225,7 @@ export default function CaseStudyModal({
                   <p className="text-xs sm:text-sm text-ink-secondary">
                     {currentShot?.caption?.[lang]}
                   </p>
-                  <span className="font-mono-code text-xs text-ink-muted shrink-0">
+                  <span className="text-xs text-ink-muted shrink-0">
                     {t.projects.modal.slide_info
                       .replace('{current}', currentIndex + 1)
                       .replace('{total}', total)}
@@ -240,11 +244,11 @@ export default function CaseStudyModal({
                             ? 'border-cure opacity-100'
                             : 'border-line opacity-60 hover:opacity-100'
                         }`}
-                        aria-label={`${t.projects.modal.slide_info
+                        aria-label={t.projects.modal.slide_info
                           .replace('{current}', idx + 1)
-                          .replace('{total}', total)}`}
+                          .replace('{total}', total)}
                       >
-                        <img src={shot.src} alt="" className="w-full h-full object-cover" />
+                        <img src={shot.src} alt="" loading="lazy" className="w-full h-full object-cover" />
                       </button>
                     ))}
                   </div>
@@ -253,10 +257,12 @@ export default function CaseStudyModal({
             ) : (
               <div className="rounded-xl overflow-hidden border border-line">
                 <ProjectVisual project={project} lang={lang} t={t} compact />
-                <div className="px-4 py-2.5 bg-canvas border-t border-line text-xs text-ink-muted flex items-center gap-2">
-                  <Lock className="w-3.5 h-3.5 text-cure shrink-0" />
-                  <span>{t.projects.modal.nda_note}</span>
-                </div>
+                {project.isPrivateClient && (
+                  <div className="px-4 py-2.5 bg-canvas border-t border-line text-xs text-ink-muted flex items-center gap-2">
+                    <Lock className="w-3.5 h-3.5 text-cure shrink-0" />
+                    <span>{t.projects.modal.nda_note}</span>
+                  </div>
+                )}
               </div>
             )}
 
@@ -287,7 +293,7 @@ export default function CaseStudyModal({
                         <Icon className="w-4 h-4 shrink-0" />
                         <span>{stage.label}</span>
                       </div>
-                      <span className="font-mono-code text-[11px] text-ink-muted">
+                      <span dir="ltr" className="font-mono-code text-[11px] text-ink-muted">
                         {stage.num}
                       </span>
                     </div>
@@ -299,7 +305,7 @@ export default function CaseStudyModal({
               })}
             </div>
 
-            {/* Engineering Capabilities */}
+            {/* Key Capabilities */}
             <div className="pt-2 space-y-2">
               <span className="text-xs font-semibold text-ink-muted block">
                 {t.projects.labels.capabilities}
@@ -325,18 +331,33 @@ export default function CaseStudyModal({
             <p className="text-xs sm:text-sm font-medium text-ink-secondary text-center sm:text-start">
               {t.projects.modal.cta_prompt}
             </p>
-            <button
-              type="button"
-              onClick={() => {
-                dialogRef.current?.close();
-                onRequestSimilar(project);
-              }}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-cure text-cure-ink font-semibold text-xs sm:text-sm hover:opacity-90 transition-opacity shrink-0"
-            >
-              <MessageSquare className="w-4 h-4 shrink-0" />
-              <span>{t.projects.modal.cta_btn}</span>
-              <ArrowUpRight className="w-4 h-4 rtl:-scale-x-100 shrink-0" />
-            </button>
+            <div className="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+              {project.repoUrl && (
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-surface border border-line-strong text-ink hover:bg-elevated font-semibold text-xs sm:text-sm transition-colors shrink-0"
+                >
+                  <ExternalLink className="w-4 h-4 text-cure shrink-0" />
+                  <span dir="ltr" className="font-mono-code">
+                    {t.projects.view_repo}
+                  </span>
+                </a>
+              )}
+              <button
+                type="button"
+                onClick={() => {
+                  dialogRef.current?.close();
+                  onRequestSimilar(project);
+                }}
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-cure text-cure-ink font-semibold text-xs sm:text-sm hover:opacity-90 transition-opacity shrink-0"
+              >
+                <Mail className="w-4 h-4 shrink-0" />
+                <span>{t.projects.modal.cta_btn}</span>
+                <ArrowUpRight className="w-4 h-4 rtl:-scale-x-100 shrink-0" />
+              </button>
+            </div>
           </div>
         </div>
       )}

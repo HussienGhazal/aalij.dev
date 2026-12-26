@@ -19,7 +19,7 @@ export default function ServicesSection({ t }) {
         {/* Asymmetric Editorial Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-12">
           <div className="lg:col-span-7 space-y-3">
-            <span className="inline-block text-xs font-mono-code font-semibold text-cure tracking-wide">
+            <span className="inline-block text-xs font-semibold text-cure tracking-wide">
               {t.services.badge}
             </span>
             <h2
@@ -48,7 +48,7 @@ export default function ServicesSection({ t }) {
                 <div className="space-y-4">
                   {/* Number + Icon Header */}
                   <div className="flex items-center justify-between">
-                    <span className="font-mono-code text-sm font-semibold text-cure">
+                    <span dir="ltr" className="font-mono-code text-sm font-semibold text-cure">
                       {service.number}
                     </span>
                     <div className="w-10 h-10 rounded-xl bg-canvas border border-line flex items-center justify-center text-cure">
@@ -92,7 +92,7 @@ export default function ServicesSection({ t }) {
                     {service.tags.map((tag, idx) => (
                       <span
                         key={idx}
-                        className="font-mono-code text-[11px] px-2.5 py-0.5 rounded-md bg-canvas border border-line text-ink-secondary"
+                        className="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-canvas border border-line text-ink-secondary"
                       >
                         {tag}
                       </span>
