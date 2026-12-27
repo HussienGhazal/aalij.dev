@@ -71,7 +71,7 @@ export default function ContactSection({ lang, t, studio, onCopyEmail }) {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
           onPointerMove={handleSpotlight}
-          className="spotlight-card editorial-card rounded-2xl p-6 sm:p-8 lg:p-10 shadow-editorial space-y-6"
+          className="mc-stage-unclip spotlight-card editorial-card rounded-2xl p-6 sm:p-8 lg:p-10 shadow-editorial space-y-6"
         >
           <div className="space-y-2">
             <p className="text-xs font-semibold text-cure">{t.contact.eyebrow}</p>

@@ -24,6 +24,7 @@
 
 :root {
   color-scheme: light;
+  --dir-sign: 1;
   --canvas: 246 244 238;       /* #F6F4EE Warm Alabaster Paper */
   --surface: 255 253 249;      /* #FFFDF9 Crisp Ivory */
   --elevated: 236 232 223;     /* #ECE8DF Warm Stone */
@@ -69,6 +70,7 @@
 
   html[lang="ar"],
   html[dir="rtl"] {
+    --dir-sign: -1;
     font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
   }
 
@@ -127,12 +129,33 @@ html[dir="rtl"] .text-display-section {
   -webkit-mask-image: radial-gradient(ellipse 80% 72% at 50% 28%, #000 38%, transparent 100%);
 }
 
-/* Scroll-linked subtle parallax handoff for desktop Hero rail */
+/* Single compositor-only atmospheric drift layer for Hero (Mode A+ / motioncraft-web) */
+.hero-cinematic-wash {
+  background: radial-gradient(
+    ellipse 58% 46% at 50% 22%,
+    rgb(var(--cure) / 0.14),
+    transparent 70%
+  );
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Scroll-linked subtle parallax handoff for desktop Hero rail & wash */
 @media (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    @keyframes hero-wash-drift {
+      from { transform: translate3d(0, 0, 0) scale(1); opacity: 0.9; }
+      to   { transform: translate3d(calc(var(--dir-sign, 1) * -28px), 42px, 0) scale(1.08); opacity: 0.25; }
+    }
+
+    .hero-cinematic-wash {
+      animation: hero-wash-drift auto linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 520px;
+    }
+
     @keyframes hero-rail-handoff {
-      from { transform: translateY(0); opacity: 1; }
-      to { transform: translateY(-18px); opacity: 0.72; }
+      from { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+      to   { transform: translate3d(calc(var(--dir-sign, 1) * 14px), -22px, 0) scale(0.97); opacity: 0.72; }
     }
 
     .hero-rail-parallax {
@@ -151,6 +174,56 @@ html[dir="rtl"] .text-display-section {
 
   .arch-pulse-dot {
     animation: arch-dot-travel 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+}
+
+/* motioncraft-web: Direction-aware progressive reveal (safe opacity: 1 default) */
+.mc-reveal {
+  opacity: 1;
+  transform: none;
+}
+
+/* motioncraft-web: Focal frame clip-path unclip (safe unclipped default) */
+.mc-stage-unclip {
+  clip-path: inset(0% round 1rem);
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+    @keyframes mc-slide-reveal {
+      from {
+        opacity: 0.25;
+        transform: translate3d(calc(var(--dir-sign, 1) * -14px), 16px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    .mc-reveal {
+      animation: mc-slide-reveal auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 26%;
+    }
+
+    @keyframes mc-unclip-frame {
+      from {
+        clip-path: inset(0% 1.8% 2% 1.8% round 1.35rem);
+        transform: scale(0.992);
+      }
+      to {
+        clip-path: inset(0% round 1rem);
+        transform: scale(1);
+      }
+    }
+
+    .mc-stage-unclip {
+      animation: mc-unclip-frame auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
   }
 }
 
@@ -254,11 +327,11 @@ html[dir="rtl"] .scroll-progress-bar {
   @keyframes stage-fade-in {
     from {
       opacity: 0;
-      transform: translateY(10px);
+      transform: translate3d(calc(var(--dir-sign, 1) * -10px), 8px, 0);
     }
     to {
       opacity: 1;
-      transform: translateY(0);
+      transform: translate3d(0, 0, 0);
     }
   }
 

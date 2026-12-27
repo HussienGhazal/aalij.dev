@@ -38,8 +38,9 @@ export default function Hero({ lang, t, studio, featuredProjects, onCopyEmail, o
       aria-labelledby="hero-heading"
       className="relative pt-24 pb-12 sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-20 overflow-hidden"
     >
-      {/* Subtle Architectural Dot Grid */}
+      {/* Subtle Architectural Dot Grid + Cinematic Scroll Wash */}
       <div aria-hidden="true" className="hero-grid-bg pointer-events-none absolute inset-0" />
+      <div aria-hidden="true" className="hero-cinematic-wash pointer-events-none absolute inset-0" />
 
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">

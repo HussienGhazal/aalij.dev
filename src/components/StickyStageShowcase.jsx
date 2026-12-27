@@ -453,7 +453,7 @@ export default function StickyStageShowcase({
               role="tabpanel"
               aria-labelledby={`stage-tab-${activeProject.id}`}
               onPointerMove={handleSpotlight}
-              className="spotlight-card editorial-card rounded-2xl p-4 sm:p-6 min-h-[420px] lg:min-h-[455px] flex flex-col justify-between gap-4 shadow-editorial-lg"
+              className="mc-stage-unclip spotlight-card editorial-card rounded-2xl p-4 sm:p-6 min-h-[420px] lg:min-h-[455px] flex flex-col justify-between gap-4 shadow-editorial-lg"
             >
               {/* Desktop Stage Header */}
               <div className="hidden lg:flex items-center justify-between pb-3 border-b border-line">
@@ -540,7 +540,7 @@ export default function StickyStageShowcase({
         </div>
 
         {/* Compact Expandable Archive Rows (3 NDA-safe high-level systems) */}
-        <div className="mt-8 sm:mt-10 pt-6 sm:pt-8 border-t border-line">
+        <div className="mc-reveal mt-8 sm:mt-10 pt-6 sm:pt-8 border-t border-line">
           <h3 className="text-xs font-semibold text-ink-muted mb-2">{t.work.archiveTitle}</h3>
           <div className="divide-y divide-line border-y border-line">
             {archiveProjects.map((item) => {

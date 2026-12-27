@@ -31,7 +31,7 @@ export default function ExperienceTimeline({ lang, t, studio, experience, educat
 
           <div className="space-y-5 sm:space-y-7">
             {experience.map((item, idx) => (
-              <article key={item.company + idx} className="relative">
+              <article key={item.company + idx} className="mc-reveal relative">
                 <span
                   aria-hidden="true"
                   className={`absolute top-1.5 -start-[19px] sm:-start-[30px] w-2.5 h-2.5 rounded-full border-2 border-canvas ${
