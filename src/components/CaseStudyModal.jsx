@@ -56,9 +56,11 @@ export default function CaseStudyModal({ project, initialIndex = 0, onClose, lan
           <div className="px-5 sm:px-6 py-4 bg-canvas border-b border-line flex items-start justify-between gap-4 shrink-0">
             <div className="space-y-1 min-w-0">
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span dir="ltr" className="font-mono-code font-semibold text-cure">
-                  {project.num}
-                </span>
+                {project.num && (
+                  <span dir="ltr" className="font-mono-code font-semibold text-cure">
+                    {project.num}
+                  </span>
+                )}
                 <span
                   className={`text-[11px] font-semibold px-2 py-0.5 rounded-full border ${
                     project.isStaging
@@ -94,9 +96,9 @@ export default function CaseStudyModal({ project, initialIndex = 0, onClose, lan
                     <img
                       src={activeShot.src}
                       alt={activeShot.caption[lang]}
-                      width={1440}
-                      height={900}
-                      className="w-full max-h-[48dvh] object-contain mx-auto bg-elevated"
+                      width={activeShot.width || 1440}
+                      height={activeShot.height || 900}
+                      className="w-full max-h-[54dvh] object-contain mx-auto bg-elevated"
                     />
                   </picture>
 

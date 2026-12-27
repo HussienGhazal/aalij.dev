@@ -14,6 +14,10 @@ import templates720 from './assets/images/car-inspection/templates-720.webp';
 import templates1440 from './assets/images/car-inspection/templates-1440.webp';
 import cardTemplates480 from './assets/images/car-inspection/card-templates-480.webp';
 import cardTemplates720 from './assets/images/car-inspection/card-templates-720.webp';
+import farawlaCashier640 from './assets/images/farawla/cashier-640.webp';
+import farawlaCashier1280 from './assets/images/farawla/cashier-1280.webp';
+import zdHome412 from './assets/images/zd-delivery/home-412.webp';
+import zdRestaurant412 from './assets/images/zd-delivery/restaurant-412.webp';
 
 export const CAR_INSPECTION_SHOTS = [
   {
@@ -459,21 +463,102 @@ export const SITE_DATA = {
       id: 'farawla-pos',
       title: { en: 'Farawla POS', ar: 'Farawla POS' },
       type: { en: 'Offline-First Cashier', ar: 'كاشير يعمل دون اتصال' },
+      badge: { en: 'Aalij.dev · Flutter POS', ar: 'Aalij.dev · نقطة بيع Flutter' },
+      isStaging: false,
+      repoUrl: null,
       summary: {
         en: 'Touch-friendly Arabic cashier persisting orders locally in SQLite with thermal printing and automatic sync on reconnect.',
         ar: 'واجهة كاشير عربية باللمس تحفظ المبيعات محلياً في SQLite مع طباعة حرارية ومزامنة تلقائية.'
       },
-      stack: ['Flutter', 'Dart', 'SQLite']
+      outcome: {
+        en: 'Built an offline-first Arabic point-of-sale app storing catalog, orders, and payments locally in SQLite/Drift with role-based screens.',
+        ar: 'طوّرتُ تطبيق نقاط بيع عربي يعمل دون اتصال ويحفظ الأصناف والطلبات والمدفوعات محلياً عبر SQLite/Drift مع واجهات بحسب الصلاحية.'
+      },
+      constraint: {
+        en: 'POS counters need uninterrupted checkout during network drops; UI capture below runs on Flutter Web with seeded demo data (zero client records).',
+        ar: 'تتطلّب نقاط البيع استمرارية العمل عند انقطاع الشبكة؛ اللقطة المعروضة مأخوذة من نسخة الويب ببيانات تجريبية وهمية فقط.'
+      },
+      solution: {
+        en: 'Separated local Drift persistence, BLoC cart state, and Bluetooth/PDF receipt printing across cashier, kitchen queue, and product views.',
+        ar: 'فصلتُ طبقة التخزين المحلي (Drift) وحالة السلة (BLoC) عن الطباعة الحرارية وPDF عبر شاشات الكاشير والمطبخ وإدارة المنتجات.'
+      },
+      impact: {
+        en: 'Fast RTL touch workflow supporting offline order queuing, cash/card splits, and clear receipt calculation.',
+        ar: 'تجربة لمس عربية واضحة تدعم تسجيل الطلبات دون اتصال وحساب الباقي وتجهيز الإيصالات.'
+      },
+      stack: ['Flutter', 'Dart', 'SQLite'],
+      screenshots: [
+        {
+          id: 'cashier',
+          src: farawlaCashier1280,
+          srcSet: `${farawlaCashier640} 640w, ${farawlaCashier1280} 1280w`,
+          width: 1280,
+          height: 800,
+          orientation: 'landscape',
+          label: { ar: 'شاشة الكاشير', en: 'Cashier Screen' },
+          caption: {
+            ar: 'شاشة الكاشير العربية مع سلة طلبات تجريبية وتصنيفات الأصناف (بيانات وهمية للعرض)',
+            en: 'Arabic cashier interface with active demo order cart and category filters (synthetic demo data)'
+          }
+        }
+      ]
     },
     {
       id: 'zd-delivery',
       title: { en: 'ZD Delivery System', ar: 'ZD Delivery System' },
       type: { en: 'Multi-App Delivery Workflow', ar: 'منظومة طلبات وتوصيل' },
+      badge: { en: 'Aalij.dev · Flutter Delivery', ar: 'Aalij.dev · منظومة توصيل Flutter' },
+      isStaging: false,
+      repoUrl: null,
       summary: {
         en: 'Customer app, driver dispatch app, and merchant dashboard with map pinning, distance pricing, and push notifications.',
         ar: 'تطبيق للعملاء وآخر للسائقين ولوحة متاجر مع تحديد الموقع وحساب المسافة وإشعارات فورية.'
       },
-      stack: ['Flutter', 'Laravel', 'Maps']
+      outcome: {
+        en: 'Built shared Flutter/Dart packages powering the customer ordering app and driver app, connected to a Laravel API and real-time order updates.',
+        ar: 'بنيتُ حزمة Flutter/Dart مشتركة تغذّي تطبيق الزبائن وتطبيق السائقين مع ربط بواجهة Laravel وتحديثات فورية لحالة الطلب.'
+      },
+      constraint: {
+        en: 'Captured against a local synthetic mock API using gradient placeholders instead of live merchant photos or customer data.',
+        ar: 'اللقطات مأخوذة مقابل خادم محاكاة محلي ببيانات وتدرّجات لونية تجريبية دون أي بيانات عملاء أو متاجر حقيقية.'
+      },
+      solution: {
+        en: 'Structured Riverpod state, active order tracking banner, custom errands flow, restaurant menus with item options, and OpenStreetMap pinning.',
+        ar: 'نظّمتُ الحالة عبر Riverpod مع شريط تتبّع الطلب النشط، ومسار الطلبات الحرّة، وقوائم المطاعم بالخيارات الإضافية، وتحديد الموقع على الخريطة.'
+      },
+      impact: {
+        en: 'Unified mobile delivery workflow sharing network, auth, and domain models across customer and driver apps.',
+        ar: 'مسار توصيل متكامل يتشارك طبقة الشبكة والمصادقة ونماذج البيانات بين تطبيقي الزبائن والسائقين.'
+      },
+      stack: ['Flutter', 'Laravel', 'Maps'],
+      screenshots: [
+        {
+          id: 'home',
+          src: zdHome412,
+          srcSet: `${zdHome412} 412w`,
+          width: 412,
+          height: 915,
+          orientation: 'portrait',
+          label: { ar: 'الرئيسية وتتبع الطلب', en: 'Home & Live Order' },
+          caption: {
+            ar: 'الشاشة الرئيسية: تتبّع الطلب النشط، الطلبات الحرّة، وتصنيفات المطاعم (بيانات محاكاة تجريبية)',
+            en: 'Customer home screen: active order tracking banner, custom errands, and restaurant feed (mock demo data)'
+          }
+        },
+        {
+          id: 'restaurant',
+          src: zdRestaurant412,
+          srcSet: `${zdRestaurant412} 412w`,
+          width: 412,
+          height: 915,
+          orientation: 'portrait',
+          label: { ar: 'قائمة المطعم', en: 'Restaurant Menu' },
+          caption: {
+            ar: 'صفحة المطعم واستعراض الأقسام والأصناف مع أزرار الإضافة السريعة (بيانات محاكاة تجريبية)',
+            en: 'Restaurant menu view with category tabs, item pricing, and quick add controls (mock demo data)'
+          }
+        }
+      ]
     },
     {
       id: 'exchanger-pro',

@@ -543,27 +543,86 @@ export default function StickyStageShowcase({
         <div className="mt-8 sm:mt-10 pt-6 sm:pt-8 border-t border-line">
           <h3 className="text-xs font-semibold text-ink-muted mb-2">{t.work.archiveTitle}</h3>
           <div className="divide-y divide-line border-y border-line">
-            {archiveProjects.map((item) => (
-              <details key={item.id} className="group">
-                <summary className="cursor-pointer list-none min-h-[48px] py-2.5 flex items-center justify-between gap-4 hover:text-cure transition-colors">
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 min-w-0">
-                    <span dir="ltr" className="font-semibold text-sm text-ink group-hover:text-cure">
-                      {item.title[lang]}
-                    </span>
-                    <span className="text-xs text-ink-muted">{item.type[lang]}</span>
+            {archiveProjects.map((item) => {
+              const hasShots = item.screenshots && item.screenshots.length > 0;
+              return (
+                <details key={item.id} className="group">
+                  <summary className="cursor-pointer list-none min-h-[48px] py-2.5 flex items-center justify-between gap-4 hover:text-cure transition-colors">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 min-w-0">
+                      <span dir="ltr" className="font-semibold text-sm text-ink group-hover:text-cure">
+                        {item.title[lang]}
+                      </span>
+                      <span className="text-xs text-ink-muted">{item.type[lang]}</span>
+                    </div>
+                    <div className="flex items-center gap-2.5 shrink-0">
+                      {hasShots && (
+                        <span
+                          dir="ltr"
+                          className="font-mono-code text-[10px] font-semibold px-1.5 py-0.5 rounded bg-cure/10 text-cure border border-cure/25"
+                        >
+                          UI
+                        </span>
+                      )}
+                      <span dir="ltr" className="hidden sm:inline font-mono-code text-[11px] text-ink-muted">
+                        {item.stack.join(' · ')}
+                      </span>
+                      <ChevronDown className="w-4 h-4 text-ink-muted transition-transform group-open:rotate-180" />
+                    </div>
+                  </summary>
+                  <div className="pb-4 pt-1.5 space-y-3.5 text-xs sm:text-sm text-ink-secondary">
+                    <p className="max-w-2xl">{item.summary[lang]}</p>
+
+                    {hasShots && (
+                      <div className="space-y-2.5">
+                        <div className="flex flex-wrap items-start gap-3">
+                          {item.screenshots.map((shot, idx) => {
+                            const isPortrait = shot.orientation === 'portrait';
+                            return (
+                              <button
+                                key={shot.id}
+                                type="button"
+                                onClick={() => onOpenModal(item, idx)}
+                                aria-label={shot.caption[lang]}
+                                className={`relative overflow-hidden rounded-xl border border-line bg-elevated group/shot focus:outline-none focus-visible:ring-2 focus-visible:ring-cure transition-colors hover:border-cure/50 ${
+                                  isPortrait
+                                    ? 'w-[148px] sm:w-[172px] aspect-[412/915]'
+                                    : 'w-full max-w-md aspect-[16/10]'
+                                }`}
+                              >
+                                <img
+                                  src={shot.src}
+                                  srcSet={shot.srcSet}
+                                  sizes={
+                                    isPortrait
+                                      ? '(max-width: 640px) 148px, 172px'
+                                      : '(max-width: 640px) 92vw, 448px'
+                                  }
+                                  alt={shot.label[lang]}
+                                  width={shot.width}
+                                  height={shot.height}
+                                  loading="lazy"
+                                  decoding="async"
+                                  className="w-full h-full object-cover object-top transition-transform duration-300 group-hover/shot:scale-[1.02]"
+                                />
+                              </button>
+                            );
+                          })}
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => onOpenModal(item, 0)}
+                          className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-lg border border-line-strong bg-surface text-xs font-semibold text-ink hover:text-cure hover:border-cure/40 transition-colors"
+                        >
+                          <Maximize2 className="w-3.5 h-3.5" />
+                          <span>{t.work.openDetails}</span>
+                        </button>
+                      </div>
+                    )}
                   </div>
-                  <div className="flex items-center gap-3 shrink-0">
-                    <span dir="ltr" className="hidden sm:inline font-mono-code text-[11px] text-ink-muted">
-                      {item.stack.join(' · ')}
-                    </span>
-                    <ChevronDown className="w-4 h-4 text-ink-muted transition-transform group-open:rotate-180" />
-                  </div>
-                </summary>
-                <div className="pb-3.5 pt-1 text-xs sm:text-sm text-ink-secondary">
-                  <p className="max-w-2xl">{item.summary[lang]}</p>
-                </div>
-              </details>
-            ))}
+                </details>
+              );
+            })}
           </div>
         </div>
       </div>
