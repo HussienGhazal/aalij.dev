@@ -15,6 +15,12 @@ const LinkedInIcon = ({ className = 'w-4 h-4' }) => (
   </svg>
 );
 
+const WhatsAppIcon = ({ className = 'w-4 h-4' }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+    <path d="M12.04 2a9.94 9.94 0 0 0-8.48 15.13L2 22l5-1.52A9.96 9.96 0 1 0 12.04 2Zm0 18.14a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-2.97.9.9-2.89-.2-.31a8.2 8.2 0 1 1 6.75 3.62Zm4.5-6.15c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.12-.17.25-.64.8-.78.97-.15.17-.29.19-.54.06a6.77 6.77 0 0 1-1.99-1.23 7.5 7.5 0 0 1-1.38-1.71c-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.34-.76-1.83-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.66.31 2.77 2.77 0 0 0-.86 2.06c0 1.21.88 2.38 1.01 2.55.12.16 1.74 2.66 4.21 3.72.59.25 1.05.4 1.4.52.59.18 1.13.16 1.55.1.47-.07 1.46-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.07-.1-.23-.16-.48-.29Z" />
+  </svg>
+);
+
 export default function ContactSection({ lang, t, studio, onCopyEmail }) {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [draftName, setDraftName] = useState('');
@@ -34,6 +40,11 @@ export default function ContactSection({ lang, t, studio, onCopyEmail }) {
       return `مرحباً حسين،\n${cleanName ? `الاسم: ${cleanName}\n` : ''}${cleanNote}`;
     }
     return `Hi Hussien,\n${cleanName ? `Name: ${cleanName}\n` : ''}${cleanNote}`;
+  };
+
+  const buildWhatsappUrl = (text) => {
+    const msg = encodeURIComponent(text || t.contact.whatsappDefaultMsg);
+    return `${studio.whatsappUrl}?text=${msg}`;
   };
 
   const handleOpenDraftMail = () => {
@@ -91,10 +102,26 @@ export default function ContactSection({ lang, t, studio, onCopyEmail }) {
 
           {/* Primary 1-Click Direct Actions */}
           <div className="flex flex-wrap items-center gap-3">
+            {lang === 'ar' && (
+              <a
+                href={buildWhatsappUrl(t.contact.whatsappDefaultMsg)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-3 rounded-xl bg-cure text-cure-ink text-sm font-semibold hover:opacity-90 active:scale-[0.98] transition-all"
+              >
+                <WhatsAppIcon className="w-4 h-4" />
+                <span>{t.contact.whatsapp}</span>
+              </a>
+            )}
+
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-cure text-cure-ink text-sm font-semibold hover:opacity-90 active:scale-[0.98] transition-all"
+              className={`inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-3 rounded-xl text-sm font-semibold active:scale-[0.98] transition-all ${
+                lang === 'ar'
+                  ? 'bg-canvas border border-line-strong text-ink hover:bg-elevated'
+                  : 'bg-cure text-cure-ink hover:opacity-90'
+              }`}
               aria-live="polite"
             >
               {copiedEmail ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
@@ -106,17 +133,29 @@ export default function ContactSection({ lang, t, studio, onCopyEmail }) {
 
             <a
               href={`mailto:${studio.email}`}
-              className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-canvas border border-line-strong text-ink text-sm font-semibold hover:bg-elevated transition-colors"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-3 rounded-xl bg-canvas border border-line-strong text-ink text-sm font-semibold hover:bg-elevated transition-colors"
             >
               <Mail className="w-4 h-4 text-cure" />
               <span>{t.contact.openMail}</span>
             </a>
 
+            {lang !== 'ar' && (
+              <a
+                href={buildWhatsappUrl(t.contact.whatsappDefaultMsg)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-3 rounded-xl bg-canvas border border-line-strong text-ink text-sm font-semibold hover:bg-elevated transition-colors"
+              >
+                <WhatsAppIcon className="w-4 h-4 text-cure" />
+                <span>{t.contact.whatsapp}</span>
+              </a>
+            )}
+
             <a
               href={studio.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-3 rounded-xl bg-canvas border border-line text-ink-secondary hover:text-ink hover:border-line-strong text-sm font-medium transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 py-3 rounded-xl bg-canvas border border-line text-ink-secondary hover:text-ink hover:border-line-strong text-sm font-medium transition-colors"
             >
               <GitHubIcon className="w-4 h-4 text-cure" />
               <span>GitHub</span>
@@ -127,7 +166,7 @@ export default function ContactSection({ lang, t, studio, onCopyEmail }) {
               href={studio.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-3 rounded-xl bg-canvas border border-line text-ink-secondary hover:text-ink hover:border-line-strong text-sm font-medium transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 py-3 rounded-xl bg-canvas border border-line text-ink-secondary hover:text-ink hover:border-line-strong text-sm font-medium transition-colors"
             >
               <LinkedInIcon className="w-4 h-4 text-cure" />
               <span>LinkedIn</span>
@@ -175,6 +214,15 @@ export default function ContactSection({ lang, t, studio, onCopyEmail }) {
               </div>
 
               <div className="flex flex-wrap items-center gap-2.5">
+                <a
+                  href={buildWhatsappUrl(buildDraft())}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-[38px] px-4 rounded-lg bg-cure text-cure-ink text-xs font-semibold hover:opacity-90 transition-opacity"
+                >
+                  <WhatsAppIcon className="w-3.5 h-3.5" />
+                  <span>{t.contact.openWhatsappDraft}</span>
+                </a>
                 <button
                   type="button"
                   onClick={handleOpenDraftMail}

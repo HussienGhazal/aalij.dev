@@ -15,8 +15,16 @@ const LinkedInIcon = ({ className = 'w-4 h-4' }) => (
   </svg>
 );
 
+const WhatsAppIcon = ({ className = 'w-4 h-4' }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+    <path d="M12.04 2a9.94 9.94 0 0 0-8.48 15.13L2 22l5-1.52A9.96 9.96 0 1 0 12.04 2Zm0 18.14a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-2.97.9.9-2.89-.2-.31a8.2 8.2 0 1 1 6.75 3.62Zm4.5-6.15c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.12-.17.25-.64.8-.78.97-.15.17-.29.19-.54.06a6.77 6.77 0 0 1-1.99-1.23 7.5 7.5 0 0 1-1.38-1.71c-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.34-.76-1.83-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.66.31 2.77 2.77 0 0 0-.86 2.06c0 1.21.88 2.38 1.01 2.55.12.16 1.74 2.66 4.21 3.72.59.25 1.05.4 1.4.52.59.18 1.13.16 1.55.1.47-.07 1.46-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.07-.1-.23-.16-.48-.29Z" />
+  </svg>
+);
+
 export default function Hero({ lang, t, studio, featuredProjects, onCopyEmail, onOpenCmd, onJumpToProject }) {
   const [copied, setCopied] = useState(false);
+
+  const whatsappHref = `${studio.whatsappUrl}?text=${encodeURIComponent(t.contact.whatsappDefaultMsg)}`;
 
   const handleCopy = async () => {
     await onCopyEmail();
@@ -99,11 +107,25 @@ export default function Hero({ lang, t, studio, featuredProjects, onCopyEmail, o
 
             {/* Beat 5: Quiet Utility Links (>=44px tap targets on mobile) */}
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 pt-1 text-xs sm:text-sm font-medium text-ink-secondary">
+              {lang === 'ar' && (
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 min-h-[44px] px-2.5 -ms-2.5 rounded-lg hover:text-cure transition-colors"
+                >
+                  <WhatsAppIcon className="w-4 h-4 text-cure" />
+                  <span>{t.hero.whatsapp}</span>
+                </a>
+              )}
+
               <a
                 href={studio.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 min-h-[44px] px-2.5 -ms-2.5 rounded-lg hover:text-cure transition-colors"
+                className={`inline-flex items-center gap-1.5 min-h-[44px] px-2.5 rounded-lg hover:text-cure transition-colors ${
+                  lang !== 'ar' ? '-ms-2.5' : ''
+                }`}
               >
                 <LinkedInIcon className="w-4 h-4 text-cure" />
                 <span>LinkedIn</span>
@@ -122,6 +144,18 @@ export default function Hero({ lang, t, studio, featuredProjects, onCopyEmail, o
                 )}
                 <span>{copied ? t.hero.copied : t.hero.copyEmail}</span>
               </button>
+
+              {lang !== 'ar' && (
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 min-h-[44px] px-2.5 rounded-lg hover:text-cure transition-colors"
+                >
+                  <WhatsAppIcon className="w-4 h-4 text-cure" />
+                  <span>{t.hero.whatsapp}</span>
+                </a>
+              )}
 
               <button
                 type="button"
